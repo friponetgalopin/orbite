@@ -49,8 +49,6 @@ gacarrere, puis le code et la mesure.
 - [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces
 - [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue
-- [ ] Bornes de vitesse : retirées le 7 déc. après essai (code au commit 82670d4), à reprendre une fois le départ
-  retravaillé (S)
 - [x] Départ : décollage à l'élastique depuis la planète de départ, direction et force choisies (au plus
   800 px/s hors attraction depuis le 7 déc. au soir, 500 avant), seulement au départ (M)
 - [x] Décollage : force max réglée en jouant (800 px/s validé le 7 déc.) (XS)

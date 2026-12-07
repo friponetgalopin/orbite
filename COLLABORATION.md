@@ -17,6 +17,11 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Bornes de vitesse abandonnées (gacarrere)
+
+- Décision (gacarrere) : on abandonne les bornes de vitesse, « ça sert à rien ». Le code testé reste consultable
+  au commit 82670d4 ; la piste est retirée de la TODO.
+
 ## 2026-12-07 — Décollage plus fort (gacarrere + Claude)
 
 - Fait : force max du décollage 500 → 800 px/s hors attraction (le lancer part à √(800² + 427²) ≈ 907 px/s).
