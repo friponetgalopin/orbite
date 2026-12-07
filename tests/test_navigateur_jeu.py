@@ -29,8 +29,6 @@ def run(page, body: str):
             const mods = await Promise.all(
                 ["gravite", "monde", "orbite", "physique"].map((m) => import("{JS}" + m + ".js")));
             const P = Object.assign({{}}, ...mods);
-            // Les lois pures se vérifient sans les bornes de vitesse ; test_bornes_vitesse les remet.
-            Object.assign(P.CFG_DEF, {{ vmin: 0, vmax: 1e9 }});
             const DT = P.PHYS.dt;
             const run = (m, s) => {{ for (let t = 0; t < s; t += DT) P.pas(m); }};
             const seule = (cfg) => P.creerMonde(1, cfg, [P.planete(0, 0, 30, 0)]);
@@ -255,28 +253,3 @@ def test_depart_stable(page):
         return stables;""",
     )
     assert stables == 100
-
-
-def test_bornes_vitesse(page):
-    """En vol comme accroché, la vitesse reste entre 150 et 650 px/s, et l'orbite tenue garde son ovale."""
-    r = run(
-        page,
-        """
-        const B = { vmin: 150, vmax: 650 }, v = (m) => P.vitesse(m), loin = [P.planete(1e6, 1e6, 30, 0)];
-        const vite = P.creerMonde(1, B, loin); Object.assign(vite.joueur, { x: 0, y: 0, vx: 1000, vy: 0 }); P.pas(vite);
-        const lent = P.creerMonde(1, B, loin); Object.assign(lent.joueur, { x: 0, y: 0, vx: 20, vy: 0 }); P.pas(lent);
-        const m = seule({ ...B, loin: 1 });
-        Object.assign(m.joueur, { x: 0, y: -200, vx: 100, vy: 400 }); P.appuyer(m);
-        const o = m.prise; let vlo = 1e9, vhi = 0, ecart = 0;
-        for (let t = 0; t < 2 * o.periode; t += DT) {
-            P.pas(m); const s = v(m); vlo = Math.min(vlo, s); vhi = Math.max(vhi, s);
-            const q = P.pointOrbite(o, o.E); ecart = Math.max(ecart, Math.hypot(q.x - m.joueur.x, q.y - m.joueur.y));
-        }
-        return { vite: v(vite), kap: P.vKepler(o, Math.PI), kpe: P.vKepler(o, 0), lent: v(lent), vlo, vhi, ecart, exact: o.exact, tenue: m.prise === o };
-        """,
-    )
-    assert abs(r["vite"] - 650) < 1e-6 and abs(r["lent"] - 150) < 1e-6
-    assert r["kap"] < 150 and r["kpe"] > 650  # sans bornes, cette orbite irait de 133 à 1282 px/s
-    assert r["tenue"] and not r["exact"]
-    assert abs(r["vlo"] - 150) < 1 and abs(r["vhi"] - 650) < 1
-    assert r["ecart"] < 1e-6

@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Bornes retirées, le départ devient le sujet (gacarrere + Claude)
+
+- Fait : retour au code d'avant les bornes de vitesse (commits 3f0bcfd et 82670d4 annulés) : plus de bornes,
+  plus de curseurs, clé des réglages revenue à `orbite-bac-cfg5`. Le tag `v1` local pointe sur 82670d4.
+- Décision : le vrai problème est le départ : on y peine longtemps à prendre de la vitesse. Les bornes
+  attendront qu'il soit retravaillé.
+- À suivre : → TODO.md
+
 ## 2026-12-07 — V1 fonctionnelle, bornes élargies (gacarrere + Claude)
 
 - Fait : bornes de vitesse élargies à 80 et 1 500 px/s (11 s et 0,6 s pour traverser l'écran) : elles ne

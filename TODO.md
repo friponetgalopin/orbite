@@ -49,10 +49,9 @@ gacarrere, puis le code et la mesure.
 - [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces
 - [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue
-- [x] Bornes de vitesse posées partout, accroché comme en vol : 80 et 1 500 px/s (larges, juste contre les
-  extrêmes), réglables dans Réglages (S)
-- [ ] Ajuster les bornes en jouant, et trancher où elles s'appliquent (partout, ou seulement accroché pour garder
-  la gravité pure en vol) (XS)
+- [ ] Bornes de vitesse : retirées le 7 déc. après essai (code au commit 82670d4), à reprendre une fois le départ
+  retravaillé (S)
+- [ ] Départ : au début on peine à prendre de la vitesse, le jeu est ennuyeux (M)
 - [ ] Dopamine : chaque effet répond à un événement physique, sa force suit sa valeur (éclair et « +120 px/s » au
   lâcher, anneau à l'accroche, étincelles au frôlement, ralenti et particules à l'objectif) ; commencer par le
   lâcher, l'accroche et l'objectif atteint
