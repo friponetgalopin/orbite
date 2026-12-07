@@ -8,10 +8,6 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Bugs
 
-- [ ] [XS] Déploiement bloqué (run du 7 déc. sur `a1f3d52`) : secrets VPS_HOST / VPS_SSH_KEY absents, car le dépôt
-  est privé (dépôt public, ou secrets posés sur le dépôt) ; et renommer le dépôt `Orbite` → `orbite`, le nom sert
-  d'utilisateur, de dossier et de domaine sur le VPS. Côté GitHub, à faire par gacarrere ; puis relancer le
-  workflow `deploy` (origine : mise en ligne)
 
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
@@ -39,7 +35,8 @@ gacarrere, puis le code et la mesure.
 - [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (origine : init)
 - [ ] [XS] Repasser le site en `public = true` dans stack.toml quand le jeu sera montrable (origine : init)
 - [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper (origine : init)
-- [ ] [XS] Vérifier https://orbite.ebgn.fr/healthz après le premier déploiement réussi (origine : init)
+- [x] [XS] Mettre en ligne sur https://orbite.ebgn.fr : dépôt renommé `orbite` et public, /healthz vérifié depuis
+  Internet par le workflow (origine : init)
 
 ## Pistes de conception (à discuter avant d'approfondir)
 

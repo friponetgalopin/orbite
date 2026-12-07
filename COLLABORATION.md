@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Mise en ligne (gacarrere + Claude)
+
+- Fait : gacarrere a renommé le dépôt `Orbite` → `orbite` et l'a rendu public (les secrets VPS de l'organisation
+  arrivent alors au workflow). Push de `f713082` sur `main` : tests verts, deux instances `orbite@8040` et
+  `orbite@8041` démarrées, DNS et `https://orbite.ebgn.fr/healthz` vérifiés depuis Internet par le workflow. Le
+  site est non indexé (`public = false`). Ce qui est en ligne : le bac à sable, identique à `95cfb27`.
+- Non vérifié par Claude : le proxy de la session bloque `orbite.ebgn.fr`, donc ni capture ni essai sur le site en
+  ligne ; seulement le contrôle du workflow.
+
+
 ## 2026-12-07 — Banc de ressenti porté (Claude)
 
 - Fait : `uv run banc` ouvre la page dans Chromium et exécute `tests/banc.js` sur les vrais modules du jeu
