@@ -55,6 +55,8 @@ gacarrere, puis le code et la mesure.
   - contraintes, combinables avec tout objectif : planètes interdites ; planètes instables (3 s accroché au
     plus) ; trou en un (un seul décollage)
   - menaces : tenir une minute face à l'onde de supernova ; X sauts parmi des trous noirs mortels
+  - poursuite : rester près d'un objet qui s'enfuit pendant X secondes (origine : gacarrere, 7 déc. : « dur mais
+    ça forme »)
 - [ ] À discuter : trouver une planète cachée (signalée de loin) ; arriver doucement sur une planète (il faut
   pouvoir se poser)
 - [ ] Fiche de fin de niveau : sauts, vitesse max, vitesse min, temps pour valider…, et une note en étoiles

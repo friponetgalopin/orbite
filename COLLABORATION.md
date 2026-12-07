@@ -20,7 +20,8 @@ Format d'une entrée :
 ## 2026-12-07 — Catalogue des objectifs (gacarrere + Claude)
 
 - Décision (gacarrere), sur une liste de 19 objectifs proposée par Claude : 16 retenus (voir TODO.md), deux à
-  discuter (planète cachée, arriver doucement), un écarté : la cible qui se déplace (« bof »).
+  discuter (planète cachée, arriver doucement), un écarté : la cible qui se déplace (« bof »). Ajout de gacarrere : poursuivre un objet qui s'enfuit
+  pendant X secondes.
 - À suivre : → TODO.md
 
 ## 2026-12-07 — Galaxies finies (gacarrere)
