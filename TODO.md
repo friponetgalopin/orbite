@@ -40,10 +40,12 @@ gacarrere, puis le code et la mesure.
 
 ## Pistes de conception (à discuter avant d'approfondir)
 
-- [ ] Galaxies : chaque galaxie est une carte fixe, quasi sans bord, partagée par plusieurs niveaux ; on change
-  de galaxie tous les X niveaux. Une galaxie a son caractère (planètes, densité, règle au bord : on meurt, on
-  dérive…), justifié à l'écran et dans le jeu. Piste de Claude : galaxie = monde sans bord à graine fixe
-  (déjà dans le code) + planètes posées à la main pour les objectifs (origine : gacarrere, 7 déc.)
+- [ ] Galaxies : chaque galaxie est une carte fixe, finie et limitée, partagée par plusieurs niveaux, pour que le
+  joueur apprenne à la connaître ; on change de galaxie tous les X niveaux. Une galaxie a son caractère
+  (planètes, densité, ce qui se passe au bord : on meurt, on dérive…), et son bord se justifie à l'écran et
+  dans le jeu (origine : gacarrere, 7 déc.)
+- [ ] Carte de la galaxie au menu principal, découverte au fil des niveaux : planètes déjà accrochées sur le
+  total ; plus tard, des planètes rares à collectionner (secondaire)
 - [ ] Niveau = un objectif dans une galaxie, après le décollage. Commencer par un seul type (s'accrocher à la
   planète cible, déjà codé), mais il en faudra beaucoup d'autres : en dresser le catalogue
 - [ ] Fiche de fin de niveau : sauts, vitesse max, vitesse min, temps pour valider…, et une note en étoiles

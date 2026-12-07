@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Galaxies finies (gacarrere)
+
+- Décision (gacarrere) : retour sur « quasi sans bord » : une galaxie est finie et limitée, pour que le joueur
+  apprenne à la connaître. Une carte au menu principal la montre et se découvre au fil des niveaux (planètes
+  déjà accrochées sur le total ; planètes rares à collectionner, secondaire).
+- Question ouverte : comment se justifie le bord, à l'écran et dans le jeu (mort, dérive…), galaxie par galaxie.
+- À suivre : → TODO.md ; prochain sujet : le catalogue des objectifs de niveau.
+
 ## 2026-12-07 — Anatomie d'un niveau (gacarrere + Claude)
 
 - Décision (gacarrere), sur la proposition de Claude (carte finie, objectif unique, score en sauts, pas de mort) :
