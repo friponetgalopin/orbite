@@ -196,16 +196,10 @@ Dans toutes les directions :
 7. **Téléphone.** On joue en portrait, d'une main. La trajectoire prédite recalcule 768 pas de physique à chaque
    image : il faut le mesurer sur un vrai téléphone avant d'ajouter des particules.
 
-## 6. Questions à trancher, dans l'ordre où elles débloquent le travail
+## 6. Pistes à discuter
 
-1. Niveaux faits main, avec le monde sans bord en mode libre ? Ou autre chose ?
-2. Pas de mort dans un niveau, seulement des bords et une relance instantanée ? La défaite seulement avec les
-   menaces ?
-3. Notation de 1 à 3 étoiles (sauts ou temps), oui ou non ?
-4. Bornes de vitesse : option A, avec 150 et 650 px/s en point de départ ?
-5. Direction graphique : A, B ou C ?
-6. Dopamine : on commence par lâcher, accroche et objectif ?
-7. Progression : niveaux à débloquer, ou tous ouverts pendant la revue ?
+Les choix de ce document sont rangés en pistes dans TODO.md (« Pistes de conception »). On décide ensemble
+lesquelles approfondir, une à la fois.
 
 ## 7. Ordre de travail proposé pour la semaine
 

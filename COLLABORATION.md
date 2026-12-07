@@ -23,7 +23,8 @@ Format d'une entrée :
   bornes de vitesse) et de sept points ajoutés. Mesure jointe, faite hors du dépôt avec les modules du jeu :
   joueur au hasard, vitesse en vol de 130 à 383 px/s (5ᵉ–95ᵉ centile), 106 px/s au plus lent accroché ; un
   joueur qui cherche la vitesse monte à 5 204 px/s en 15 sauts.
-- Question ouverte : les 7 questions de CONCEPTION.md §6, à trancher par gacarrere.
+- Décision (gacarrere) : pas de salve de questions. Les choix à faire deviennent des pistes dans TODO.md ; on
+  discute d'abord des pistes à ajouter, puis on en approfondit une à la fois.
 
 ## 2026-12-07 — Portage du bac à sable de gravité (Claude)
 

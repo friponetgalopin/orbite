@@ -42,6 +42,20 @@ gacarrere, puis le code et la mesure.
 - [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper (origine : init)
 - [ ] [XS] Vérifier https://orbite.ebgn.fr/healthz après le premier déploiement réussi (origine : init)
 
+## Pistes de conception (à discuter avant d'approfondir, détail dans CONCEPTION.md)
+
+- [ ] Niveaux faits main, chacun avec un objectif ; le monde sans bord en mode libre ou niveau du jour (§1)
+- [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces (§1)
+- [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps (§1)
+- [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue (§1)
+- [ ] Bornes de vitesse sur l'orbite tenue (point de départ : 150 et 650 px/s), vol libre en gravité pure (§2)
+- [ ] Dopamine : commencer par le lâcher, l'accroche et l'objectif atteint (§3)
+- [ ] Direction graphique : affiche d'exploration, carnet de mécanique céleste ou instruments de bord (§4)
+- [ ] Premiers niveaux qui apprennent sans texte (§5)
+- [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan (§5)
+- [ ] Caméra face à des niveaux plus grands que l'écran (§5)
+- [ ] Écrans hors jeu : liste des niveaux, fin de niveau, pause (§5)
+
 ## Améliorations
 
 - [ ] [S] Mesurer la fluidité sur un vrai téléphone : la trajectoire prédite rejoue 1,6 s de physique à chaque
