@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Accroche au maximum, bord de galaxie (gacarrere + Claude)
+
+- Fait : portée de l'accroche 20 → 30 rayons, le maximum du curseur. Clé des réglages passée à
+  `orbite-bac-cfg6`, sinon les navigateurs déjà passés gardaient 20 enregistré ; les autres réglages repartent
+  aussi des défauts.
+- Décision (gacarrere) : la limite « sert à rien, on s'accroche de toute façon à la planète la plus proche ».
+  Au max pour l'instant.
+- Décision : bord de galaxie pour le squelette des niveaux : une brume visible ; y rester quelques secondes
+  ramène au décollage. La justification viendra avec la charte graphique.
+
 ## 2026-12-07 — Catalogue des objectifs (gacarrere + Claude)
 
 - Décision (gacarrere), sur une liste de 19 objectifs proposée par Claude : 16 retenus (voir TODO.md), deux à

@@ -2,7 +2,7 @@
 // Recopié tel quel du bac à sable d'orbit-hopper (commit 95cfb27). Aucune dépendance au DOM.
 
 export const PHYS = { T: 3, portee1: 5, portee2: 9, dt: 1 / 480, rJoueur: 3 };
-export const CFG_DEF = { action: 'orbite', portee: 20, k: 2.5, taille: 'distance', marge: 0.15, treuil: 120, choc: 'rebond', loin: 0.5 };
+export const CFG_DEF = { action: 'orbite', portee: 30, k: 2.5, taille: 'distance', marge: 0.15, treuil: 120, choc: 'rebond', loin: 0.5 };
 
 // Densité constante : une orbite circulaire à 3 rayons dure T secondes, quelle que soit la planète.
 export function masse(R) { return (4 * Math.PI ** 2 * (3 * R) ** 3) / PHYS.T ** 2; }

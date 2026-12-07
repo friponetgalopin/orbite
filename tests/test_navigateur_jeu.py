@@ -202,7 +202,7 @@ def test_s_accrocher_ne_ralentit_jamais(page):
 
 
 def test_zones_mortes_de_l_accroche(page):
-    """Accroche à 20 rayons : moins de 10 % d'un carré de 16 000 px sans planète à accrocher (3 mondes)."""
+    """Accroche à 30 rayons (défaut) : moins de 10 % d'un carré de 16 000 px sans planète à accrocher (3 mondes)."""
     for part in run(
         page,
         """return [1, 2, 3].map((seed) => {
