@@ -53,8 +53,8 @@ gacarrere, puis le code et la mesure.
   retravaillé (S)
 - [x] Départ : décollage à l'élastique depuis la planète de départ, direction et force choisies (au plus
   800 px/s hors attraction depuis le 7 déc. au soir, 500 avant), seulement au départ (M)
-- [ ] Décollage : le régler en jouant (force max, sensibilité du geste : 4 px/s par px tiré) ; adapter le banc,
-  qui part encore de l'ancienne orbite de départ (S)
+- [x] Décollage : force max réglée en jouant (800 px/s validé le 7 déc.) (XS)
+- [ ] Banc : mesurer depuis le décollage, il part encore de l'ancienne orbite de départ (S)
 - [ ] Se poser sur une planète si on y arrive très lentement, au lieu de rebondir, et pouvoir redécoller (piste
   évoquée le 7 déc., jugée difficile et presque cachée) (L)
 - [ ] Dopamine : chaque effet répond à un événement physique, sa force suit sa valeur (éclair et « +120 px/s » au
