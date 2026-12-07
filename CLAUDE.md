@@ -12,6 +12,7 @@ l'une construit un prototype, la suivante l'autre personne l'utilise et écrit s
 | [TODO.md](TODO.md) | la liste cochable, du bug à la piste long terme, avec une taille XS à XL | ajouter ce que tu repères, cocher ce qui est fait et en ligne |
 | [COLLABORATION.md](COLLABORATION.md) | le journal : ce qui a été fait et décidé, et pourquoi | le lire en début de session ; ajouter une entrée en fin de session ; ne pas rouvrir une décision qui y figure sans raison nouvelle |
 | [REVIEW.md](REVIEW.md) | les retours d'utilisation de la semaine de revue | transformer chaque retour en ligne de TODO.md, puis le cocher |
+| [CONCEPTION.md](CONCEPTION.md) | la réflexion de conception en cours : options, mesures, questions à trancher | proposer ici avant de coder ; une décision prise part dans COLLABORATION.md |
 | [HISTORIQUE.md](HISTORIQUE.md) | le rapport figé d'orbit-hopper : prototypes, mesures, verdicts du 1er au 4 décembre | le consulter avant de toucher à la physique ; ne pas le modifier |
 
 ## Conversation

@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Ouverture de la réflexion sur le concept (gacarrere + Claude)
+
+- Fait : CONCEPTION.md, à partir des quatre points de gacarrere (niveaux à objectif, dopamine, charte graphique,
+  bornes de vitesse) et de sept points ajoutés. Mesure jointe, faite hors du dépôt avec les modules du jeu :
+  joueur au hasard, vitesse en vol de 130 à 383 px/s (5ᵉ–95ᵉ centile), 106 px/s au plus lent accroché ; un
+  joueur qui cherche la vitesse monte à 5 204 px/s en 15 sauts.
+- Question ouverte : les 7 questions de CONCEPTION.md §6, à trancher par gacarrere.
+
 ## 2026-12-07 — Portage du bac à sable de gravité (Claude)
 
 - Fait : la page d'accueil est le bac à sable d'orbit-hopper, version `95cfb27` (4 déc., monde sans bord sans
