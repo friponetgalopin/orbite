@@ -59,7 +59,6 @@ export function creerMonde(seed = 1, cfg = {}, planetes = null) {
   const p0 = planetes ? planetes[0] : planetesZone(m, 0, 0).find((q) => q.x === 0 && q.y === 0), r0 = 3 * p0.R;
   m.p0 = p0;
   m.joueur = { x: p0.x, y: p0.y - r0, vx: Math.sqrt(p0.mu / r0), vy: 0 };
-  m.depart = { ...m.joueur };
   actualiserMonde(m);
   m.visitees = new Set([p0]);
   m.cible = choisirCible(m, p0);

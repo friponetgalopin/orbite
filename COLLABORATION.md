@@ -17,6 +17,24 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Décollage à l'élastique (gacarrere + Claude)
+
+- Fait : au départ (et après « Retour »), le joueur est posé sur la planète de départ, immobile. On tire vers
+  l'arrière, n'importe où sur l'écran, et on relâche : la direction et la longueur du geste donnent la
+  direction et la force, avec l'élastique et la trajectoire prédite affichés pendant la visée. Au clavier : ←/→
+  pour viser (5°), ↑/↓ pour la force (25 px/s), Espace pour partir. Moins de 20 px/s : lancer annulé.
+  Données : tout dans le navigateur ; `m.decollage` et `m.force` dans l'état du monde (physique.js : `poser`,
+  `viser`, `decoller`), le geste dans main.js, l'élastique dans rendu.js. `revenir` et `m.depart` supprimés.
+- Décision : la force (au plus 500 px/s) est la vitesse qu'on a une fois sorti de l'attraction, pas la vitesse
+  au lancer. Depuis la surface, il faut 427 px/s pour s'arracher à la planète : avec 500 px/s au lancer, on
+  serait sorti à 295 au mieux, et retombé sous 427. Le joueur part donc à √(force² + 427²) et ralentit en
+  grimpant. Seulement au départ : en cours de partie, il remplacerait l'accroche.
+- Pourquoi : mesure sur 12 mondes, un joueur qui lâche au hasard reste vers 220 px/s pendant 12 sauts ; un
+  joueur qui vise au mieux met 8 sauts pour passer de 250 à 370 px/s. Le premier saut ne dépendait pas du
+  joueur (toujours 221 px/s en sortie).
+- Question ouverte : la force max et la sensibilité du geste, à régler en jouant.
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Bornes retirées, le départ devient le sujet (gacarrere + Claude)
 
 - Fait : retour au code d'avant les bornes de vitesse (commits 3f0bcfd et 82670d4 annulés) : plus de bornes,

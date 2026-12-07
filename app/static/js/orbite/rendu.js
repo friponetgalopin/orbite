@@ -40,7 +40,11 @@ export function dessiner(v) {
     for (let i = 2; i < trace.length; i += 2) ctx.lineTo(trace[i], trace[i + 1]);
     ctx.stroke();
   }
-  if (v.voirPred) {
+  if (monde.decollage) { // élastique : tendu à l'opposé du départ, sa longueur suit la force
+    ctx.strokeStyle = '#cbf35a'; ctx.lineWidth = 2 / s; ctx.beginPath();
+    ctx.moveTo(j.x, j.y); ctx.lineTo(j.x - j.vx * 0.4, j.y - j.vy * 0.4); ctx.stroke();
+  }
+  if (v.voirPred || monde.decollage) {
     const pts = prediction(monde);
     ctx.fillStyle = 'rgba(255,255,255,.55)';
     for (let i = 0; i < pts.length; i += 48) { ctx.beginPath(); ctx.arc(pts[i], pts[i + 1], 1.6 / s, 0, 7); ctx.fill(); }

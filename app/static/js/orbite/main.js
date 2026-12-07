@@ -1,7 +1,7 @@
 // Bac à sable : entrées (tenir / lâcher), menu Réglages, boucle d'animation.
 // Repris du bac à sable d'orbit-hopper (commit 95cfb27). Réglages gardés dans le navigateur (clé orbite-bac-cfg5).
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { appuyer, creerMonde, lacher, pas, revenir, vitesse } from "./physique.js";
+import { DECOLLAGE, appuyer, creerMonde, decoller, lacher, pas, poser, vitesse, viser } from "./physique.js";
 import { dessiner } from "./rendu.js";
 
 const $ = (id) => document.getElementById(id);
@@ -12,7 +12,9 @@ function demarrer() {
   let cfg = { ...CFG_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem('orbite-bac-cfg5') || '{}')); } catch {}
   const v = { ctx: cv.getContext('2d'), monde: creerMonde(1, cfg), voirPred: true, trace: [], W: 0, H: 0, dpr: 1, echelle: 1 };
-  let tenir = false;
+  let tenir = false, tir = null; // tir : point où le geste de décollage a commencé (pixels écran)
+  const AIDE_DECOLLAGE = "Tire vers l'arrière puis relâche pour décoller : plus tu tires, plus tu pars vite. Au clavier : flèches pour viser, Espace pour partir.";
+  poser(v.monde); $('info').textContent = AIDE_DECOLLAGE;
 
   function redim() {
     v.dpr = Math.min(devicePixelRatio || 1, 2); v.W = innerWidth; v.H = innerHeight;
@@ -46,15 +48,39 @@ function demarrer() {
     }
   }
   function relacher() { if (!tenir) return; tenir = false; const i = lacher(v.monde); if (i) $('info').textContent = texteLacher(i); }
-  const retour = () => { revenir(v.monde); v.trace = []; };
+  const retour = () => { poser(v.monde); tenir = false; tir = null; v.trace = []; $('info').textContent = AIDE_DECOLLAGE; };
+  // Élastique : 1 px de geste (à l'échelle du monde) donne 2,5 px/s, plafonné à DECOLLAGE.vmax.
+  function tirer(e) { if (tir) viser(v.monde, ((tir.x - e.clientX) / v.echelle) * 2.5, ((tir.y - e.clientY) / v.echelle) * 2.5); }
+  function partir() {
+    tir = null;
+    $('info').textContent = decoller(v.monde)
+      ? `Décollage : ${Math.round(v.monde.force)} px/s une fois sorti de l'attraction. Maintiens pour t'accrocher à une planète, relâche pour repartir.`
+      : AIDE_DECOLLAGE;
+  }
+  // Clavier : ←/→ tournent la visée de 5°, ↑/↓ changent la force de 25 px/s.
+  function viserClavier(code) {
+    const j = v.monde.joueur, f = v.monde.force, a = f ? Math.atan2(j.vy, j.vx) : -Math.PI / 2;
+    const da = { ArrowLeft: -1, ArrowRight: 1 }[code] || 0, df = { ArrowUp: 1, ArrowDown: -1 }[code] || 0;
+    const nf = Math.min(Math.max(f + 25 * df, da && !f ? 25 : 0), DECOLLAGE.vmax), na = a + (da * 5 * Math.PI) / 180;
+    viser(v.monde, nf * Math.cos(na), nf * Math.sin(na));
+  }
   function fermerReglages() { $('set').hidden = true; $('b-set').setAttribute('aria-expanded', 'false'); }
 
-  cv.addEventListener('pointerdown', (e) => { e.preventDefault(); fermerReglages(); presser(); });
-  addEventListener('pointerup', relacher); addEventListener('pointercancel', relacher); addEventListener('blur', relacher);
+  cv.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); fermerReglages();
+    if (v.monde.decollage) { tir = { x: e.clientX, y: e.clientY }; viser(v.monde, 0, 0); } else presser();
+  });
+  addEventListener('pointermove', tirer);
+  addEventListener('pointerup', () => (tir ? partir() : relacher()));
+  addEventListener('pointercancel', () => { if (tir) { tir = null; viser(v.monde, 0, 0); } relacher(); });
+  addEventListener('blur', relacher);
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('#set, .btns')) return; // Espace sur un bouton du menu : pas de prise
-    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) presser(); }
+    if (v.monde.decollage) {
+      if (e.code.startsWith('Arrow')) { e.preventDefault(); viserClavier(e.code); }
+      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) partir(); }
+    } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) presser(); }
     if (e.code === 'KeyR') retour();
   });
   addEventListener('keyup', (e) => { if (e.code === 'Space') relacher(); });
@@ -109,7 +135,7 @@ function demarrer() {
     v.trace.push(v.monde.joueur.x, v.monde.joueur.y); if (v.trace.length > 240) v.trace.splice(0, 2);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
     dessiner(v);
-    $('spd').textContent = Math.round(vitesse(v.monde));
+    $('spd').textContent = Math.round(v.monde.decollage ? v.monde.force : vitesse(v.monde)); // au départ : la force visée
     requestAnimationFrame(image);
   }
   requestAnimationFrame(image);

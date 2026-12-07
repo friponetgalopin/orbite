@@ -51,7 +51,12 @@ gacarrere, puis le code et la mesure.
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue
 - [ ] Bornes de vitesse : retirées le 7 déc. après essai (code au commit 82670d4), à reprendre une fois le départ
   retravaillé (S)
-- [ ] Départ : au début on peine à prendre de la vitesse, le jeu est ennuyeux (M)
+- [x] Départ : décollage à l'élastique depuis la planète de départ, direction et force choisies (au plus
+  500 px/s hors attraction), seulement au départ (M)
+- [ ] Décollage : le régler en jouant (force max, sensibilité du geste : 2,5 px/s par px tiré) ; adapter le banc,
+  qui part encore de l'ancienne orbite de départ (S)
+- [ ] Se poser sur une planète si on y arrive très lentement, au lieu de rebondir, et pouvoir redécoller (piste
+  évoquée le 7 déc., jugée difficile et presque cachée) (L)
 - [ ] Dopamine : chaque effet répond à un événement physique, sa force suit sa valeur (éclair et « +120 px/s » au
   lâcher, anneau à l'accroche, étincelles au frôlement, ralenti et particules à l'objectif) ; commencer par le
   lâcher, l'accroche et l'objectif atteint

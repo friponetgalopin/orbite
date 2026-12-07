@@ -58,6 +58,7 @@ export function collisions(m) {
 // Verlet vitesse : l'énergie dérive très peu, même sur de longues orbites.
 export function pas(m, dt = PHYS.dt) {
   actualiserMonde(m);
+  if (m.decollage) { m.t += dt; return; } // posé : immobile tant qu'on vise
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
@@ -92,7 +93,7 @@ export function planeteProche(m) {
 }
 
 export function appuyer(m) {
-  if (m.prise) return false;
+  if (m.prise || m.decollage) return false;
   const p = planeteProche(m);
   if (!p) return false;
   if (m.cfg.action === 'orbite') { m.prise = orbiteImposee(m, p); suivreOrbite(m); }
@@ -125,19 +126,40 @@ export function energie(m) {
   return E;
 }
 
-export function revenir(m) { Object.assign(m.joueur, m.depart); m.prise = null; actualiserMonde(m); }
+// ---- Décollage ----
+// Au départ, posé sur la planète de départ : on choisit la direction et la force, puis on part en vol libre.
+// La force est la vitesse qu'on aura une fois sorti de l'attraction (au plus 500 px/s) : le joueur part
+// assez vite pour s'arracher au puits (427 px/s depuis la surface) et ralentit en grimpant. C'est le seul
+// lancer libre de la partie ; « Retour » y ramène.
+export const DECOLLAGE = { vmax: 500, vmin: 20 };
+export function poser(m) {
+  const p = m.p0;
+  Object.assign(m.joueur, { x: p.x, y: p.y - p.R - PHYS.rJoueur, vx: 0, vy: 0 });
+  m.prise = null; m.decollage = true; m.force = 0; actualiserMonde(m);
+}
+// (fx, fy) : direction et force voulues ; le joueur reste immobile, sa vitesse est celle du lancer.
+export function viser(m, fx, fy) {
+  const f = Math.min(Math.hypot(fx, fy), DECOLLAGE.vmax), v = f && Math.sqrt(f * f - 2 * potentiel(m.p0, distance(m, m.p0)));
+  m.force = f; m.joueur.vx = f && (fx / Math.hypot(fx, fy)) * v; m.joueur.vy = f && (fy / Math.hypot(fx, fy)) * v;
+}
+// Trop faible, le lancer est annulé : on reste posé.
+export function decoller(m) {
+  if (!m.decollage) return false;
+  if (m.force < DECOLLAGE.vmin) { viser(m, 0, 0); return false; }
+  m.decollage = false; return true;
+}
 
 // Trajectoire en vol libre si l'on lâchait maintenant (s'arrête au premier contact).
 export function prediction(m, duree = 1.6, dt = PHYS.dt) {
-  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs };
-  m.prise = null;
+  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage };
+  m.prise = null; m.decollage = false;
   const pts = [];
   for (let t = 0; t < duree; t += dt) {
     pas(m, dt);
     if (m.chocs !== sauve.chocs) break;
     pts.push(m.joueur.x, m.joueur.y);
   }
-  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs;
+  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage;
   actualiserMonde(m);
   return pts;
 }
