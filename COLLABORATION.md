@@ -28,6 +28,9 @@ Format d'une entrée :
 - Décision (gacarrere) : pistes ajoutées — menaces comme types de niveaux (tenir une minute face à l'onde, X sauts
   sur une carte à trous noirs), variété des planètes, son, contrôle au clavier. Niveau du jour écarté (« ça vaut
   pas le coup »), alors qu'il avait été validé le 1er décembre.
+- Décision (gacarrere) : la mécanique de vitesse est figée ; seule reste prévue la piste des bornes de vitesse.
+  Genre principal : puzzle de précision (« golf orbital », niveaux courts à rejouer), avec la recherche de vitesse
+  comme ingrédient des niveaux, pas comme genre à part.
 
 ## 2026-12-07 — Portage du bac à sable de gravité (Claude)
 
