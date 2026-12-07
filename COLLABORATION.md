@@ -58,7 +58,14 @@ Format d'une entrée :
   fond noir + couleur acide).
 - Pas encore en ligne : `main` est à jour, les tests passent en CI, mais le déploiement échoue (secrets absents,
   dépôt privé ; nom du dépôt avec majuscule). gacarrere s'en occupe côté GitHub → TODO.md, Bugs.
-- Question ouverte : verdict sur le monde sans grille (`95cfb27`), jamais donné. Public du pitch.
+- Relu la passation d'orbit-hopper (`1d2c03f`, 7 déc. 9 h 29, rapport seul ; bac à sable et banc identiques à
+  `95cfb27`, donc le portage reste exact) ; HISTORIQUE.md est mis à jour avec. Ce qu'elle apporte :
+  - verdict sur l'état actuel : « carrément jouable » ;
+  - quatre questions ouvertes sur la gravité, à traiter une par une → TODO.md ;
+  - son plan « porter en TypeScript, remplacer l'ancien jeu sur GitHub Pages » est remplacé par ce dépôt ;
+  - elle note que le score est « peut-être hors sujet pour toujours ». Aujourd'hui, gacarrere l'a remis dans les
+    chantiers de la semaine : c'est la décision la plus récente, le document « Score » devra trancher.
+- Question ouverte : public du pitch.
 - À suivre : → TODO.md
 
 ## 2026-12-07 — Création
