@@ -40,14 +40,19 @@ gacarrere, puis le code et la mesure.
 
 ## Pistes de conception (à discuter avant d'approfondir)
 
-- [ ] Niveaux faits main, chacun avec un objectif : atteindre une planète, en N sauts au plus, passer par des
-  anneaux, ramasser des étoiles, franchir une porte au-dessus d'une vitesse, se poser doucement ; le monde sans
-  bord en mode libre. Le code accepte déjà une liste de planètes fixe (`creerMonde(seed, cfg, planetes)`)
+- [ ] Galaxies : chaque galaxie est une carte fixe, quasi sans bord, partagée par plusieurs niveaux ; on change
+  de galaxie tous les X niveaux. Une galaxie a son caractère (planètes, densité, règle au bord : on meurt, on
+  dérive…), justifié à l'écran et dans le jeu. Piste de Claude : galaxie = monde sans bord à graine fixe
+  (déjà dans le code) + planètes posées à la main pour les objectifs (origine : gacarrere, 7 déc.)
+- [ ] Niveau = un objectif dans une galaxie, après le décollage. Commencer par un seul type (s'accrocher à la
+  planète cible, déjà codé), mais il en faudra beaucoup d'autres : en dresser le catalogue
+- [ ] Fiche de fin de niveau : sauts, vitesse max, vitesse min, temps pour valider…, et une note en étoiles
+  calculée à partir de ces stats
+- [ ] Mort selon le niveau : certains niveaux en ont (menaces, bord de galaxie) ; retour au décollage = mort de
+  fait, on recommence le niveau
 - [ ] Critère de jouabilité mesuré pour chaque niveau : fenêtre de lâcher assez large (repère du banc : sous
   150 ms, viser devient de la chance), plusieurs chemins possibles, réussite facile et précision pour la note
   seulement (origine : gacarrere, 7 déc. : « la mécanique est TRÈS difficile »)
-- [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces
-- [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue
 - [x] Départ : décollage à l'élastique depuis la planète de départ, direction et force choisies (au plus
   800 px/s hors attraction depuis le 7 déc. au soir, 500 avant), seulement au départ (M)

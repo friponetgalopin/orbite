@@ -17,6 +17,20 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Anatomie d'un niveau (gacarrere + Claude)
+
+- Décision (gacarrere), sur la proposition de Claude (carte finie, objectif unique, score en sauts, pas de mort) :
+  - carte fixe, oui, et même la même pour plusieurs niveaux : chaque niveau se déroule dans une galaxie, on
+    change de galaxie tous les X niveaux ;
+  - pas de carte finie : quasi sans bord, ou alors un bord justifié à l'écran et dans le jeu, propre à la
+    galaxie (en sortir = mourir ou dériver) ;
+  - décollage au départ : oui ;
+  - un seul type d'objectif pour commencer, mais il en faudra beaucoup d'autres ;
+  - score : plutôt une fiche de stats (sauts, vitesse max et min, temps…) qui peut donner une note en étoiles ;
+  - la mort existe dans certains niveaux ; revenir au décollage est déjà une mort : on recommence.
+- Écarté : la carte finie de la taille d'un ou deux écrans ; « pas de mort » comme règle générale.
+- À suivre : → TODO.md (galaxies, catalogue d'objectifs, fiche de fin de niveau, mort selon le niveau)
+
 ## 2026-12-07 — Bornes de vitesse abandonnées (gacarrere)
 
 - Décision (gacarrere) : on abandonne les bornes de vitesse, « ça sert à rien ». Le code testé reste consultable
