@@ -22,7 +22,7 @@ gacarrere, puis le code et la mesure.
   joueur idéal et fenêtre de lâcher, ~4 min) : à faire avant le premier changement de physique (origine :
   raccourci du portage)
 - [ ] [M] Gravité : traiter les questions ouvertes de la passation, une seule à la fois, comparée à l'état précédent
-  (origine : HISTORIQUE.md §9, 7 déc.) :
+  (origine : passation d'orbit-hopper, §9, 7 déc.) :
   1. vitesse ressentie comme aléatoire : ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain,
      rien n'indique le bon moment (piste non validée : repère visuel du point proche) ;
   2. orbites longues : accroche à 20 rayons, tour de 17 à 20 s (plafonner la durée du tour : refusé) ;
@@ -42,22 +42,30 @@ gacarrere, puis le code et la mesure.
 - [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper (origine : init)
 - [ ] [XS] Vérifier https://orbite.ebgn.fr/healthz après le premier déploiement réussi (origine : init)
 
-## Pistes de conception (à discuter avant d'approfondir, détail dans CONCEPTION.md)
+## Pistes de conception (à discuter avant d'approfondir)
 
-- [ ] Niveaux faits main, chacun avec un objectif ; le monde sans bord en mode libre (§1)
+- [ ] Niveaux faits main, chacun avec un objectif : atteindre une planète, en N sauts au plus, passer par des
+  anneaux, ramasser des étoiles, franchir une porte au-dessus d'une vitesse, se poser doucement ; le monde sans
+  bord en mode libre. Le code accepte déjà une liste de planètes fixe (`creerMonde(seed, cfg, planetes)`)
 - [ ] Critère de jouabilité mesuré pour chaque niveau : fenêtre de lâcher assez large (repère du banc : sous
   150 ms, viser devient de la chance), plusieurs chemins possibles, réussite facile et précision pour la note
   seulement (origine : gacarrere, 7 déc. : « la mécanique est TRÈS difficile »)
-- [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces (§1)
-- [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps (§1)
-- [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue (§1)
-- [ ] Bornes de vitesse sur l'orbite tenue (point de départ : 150 et 650 px/s), vol libre en gravité pure (§2)
-- [ ] Dopamine : commencer par le lâcher, l'accroche et l'objectif atteint (§3)
-- [ ] Direction graphique : affiche d'exploration, carnet de mécanique céleste ou instruments de bord (§4)
-- [ ] Premiers niveaux qui apprennent sans texte (§5)
-- [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan (§5)
-- [ ] Caméra face à des niveaux plus grands que l'écran (§5)
-- [ ] Écrans hors jeu : liste des niveaux, fin de niveau, pause (§5)
+- [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces
+- [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps
+- [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue
+- [ ] Bornes de vitesse sur l'orbite tenue (point de départ : 150 et 650 px/s, soit 6 s et 1,4 s pour traverser
+  l'écran), vol libre en gravité pure. Mesure du 7 déc. : un joueur qui cherche la vitesse monte à 5 204 px/s en
+  15 sauts, l'emballement vient de la prise ; au plus lent, 106 px/s au point lointain des ovales
+- [ ] Dopamine : chaque effet répond à un événement physique, sa force suit sa valeur (éclair et « +120 px/s » au
+  lâcher, anneau à l'accroche, étincelles au frôlement, ralenti et particules à l'objectif) ; commencer par le
+  lâcher, l'accroche et l'objectif atteint
+- [ ] Direction graphique, sortir du fond noir + vert acide : affiche d'exploration (aplats chauds sur ciel violet,
+  recommandée), carnet de mécanique céleste (fond clair, trajectoires à l'encre) ou instruments de bord (sombre,
+  accent ambre)
+- [ ] Premiers niveaux qui apprennent sans texte
+- [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan
+- [ ] Caméra face à des niveaux plus grands que l'écran
+- [ ] Écrans hors jeu : liste des niveaux, fin de niveau, pause
 - [ ] Niveaux à menace, parmi les autres : tenir une minute face à l'onde de supernova ; faire X sauts sur une
   carte semée de trous noirs, mortels, à vraies trajectoires (origine : gacarrere, 7 déc.)
 - [ ] Variété des planètes : tailles, planètes qui bougent… (origine : 7 déc.)

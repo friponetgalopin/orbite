@@ -36,7 +36,6 @@ Lire dans cet ordre :
 | [COLLABORATION.md](COLLABORATION.md) | le journal : ce qui a été fait et décidé, et pourquoi |
 | [TODO.md](TODO.md) | ce qu'il reste à faire, avec une taille XS à XL |
 | [REVIEW.md](REVIEW.md) | les retours de la semaine de revue |
-| [HISTORIQUE.md](HISTORIQUE.md) | le rapport figé d'orbit-hopper (1er au 4 décembre) : prototypes, mesures, verdicts |
 | [STACK.md](STACK.md) | la stack technique complète ; §3 (arborescence) et §4 (commandes) pour s'y retrouver |
 | [CLAUDE.md](CLAUDE.md) | les consignes de Claude |
 

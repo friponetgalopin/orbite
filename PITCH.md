@@ -1,6 +1,7 @@
 # PITCH — Orbite
 
-<!-- Rédigé par Claude le 2026-12-07 d'après le rapport d'orbit-hopper (HISTORIQUE.md). Les lignes « À confirmer »
+<!-- Rédigé par Claude le 2026-12-07 d'après le rapport d'orbit-hopper
+     (https://github.com/gacarrere/orbit-hopper/blob/1d2c03f/collaboration.md). Les lignes « À confirmer »
      sont à trancher par la personne qui porte le projet. -->
 
 ## Auteur

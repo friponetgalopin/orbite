@@ -19,8 +19,11 @@ Format d'une entrée :
 
 ## 2026-12-07 — Ouverture de la réflexion sur le concept (gacarrere + Claude)
 
-- Fait : CONCEPTION.md, à partir des quatre points de gacarrere (niveaux à objectif, dopamine, charte graphique,
-  bornes de vitesse) et de sept points ajoutés. Mesure jointe, faite hors du dépôt avec les modules du jeu :
+- Décision (gacarrere) : pas de documentation hors du template, pour ne pas se perdre. CONCEPTION.md et
+  HISTORIQUE.md, créés plus tôt dans la journée, sont retirés : les pistes et leurs options sont dans TODO.md, les
+  décisions ici, et le rapport d'orbit-hopper se lit sur son dépôt.
+- Fait : réflexion sur le concept, à partir des quatre points de gacarrere (niveaux à objectif, dopamine, charte
+  graphique, bornes de vitesse) et de sept points ajoutés ; les options sont dans TODO.md, « Pistes de conception ». Mesure jointe, faite hors du dépôt avec les modules du jeu :
   joueur au hasard, vitesse en vol de 130 à 383 px/s (5ᵉ–95ᵉ centile), 106 px/s au plus lent accroché ; un
   joueur qui cherche la vitesse monte à 5 204 px/s en 15 sauts.
 - Décision (gacarrere) : pas de salve de questions. Les choix à faire deviennent des pistes dans TODO.md ; on
@@ -58,8 +61,9 @@ Format d'une entrée :
   ~4 min) ne sont pas portées → TODO.md.
 - Erreur corrigée : le premier portage du jour partait de `main` d'orbit-hopper, l'ancien jeu « Orbit Hopper »
   (montée verticale), sans regarder les branches. Il est remplacé ; son entrée est retirée de ce journal.
-- Décision : le rapport d'orbit-hopper est recopié tel quel dans HISTORIQUE.md (figé). Les règles de travail qui
-  en sortent valent ici :
+- Décision : le rapport d'orbit-hopper se lit sur son dépôt, au commit de la passation :
+  https://github.com/gacarrere/orbit-hopper/blob/1d2c03f/collaboration.md
+  (« le rapport » plus bas). Les règles de travail qui en sortent valent ici :
   - toute modification de la physique se compare à la version de référence, un seul réglage à la fois ;
   - mesurer ce que le joueur ressent (vitesse gagnée, à l'écran), pas seulement « jamais bloqué » ;
   - ne rien montrer sans l'avoir passé au banc, mais le banc ne remplace pas l'essai en jouant ;
@@ -76,12 +80,12 @@ Format d'une entrée :
 - Pas encore en ligne : `main` est à jour, les tests passent en CI, mais le déploiement échoue (secrets absents,
   dépôt privé ; nom du dépôt avec majuscule). gacarrere s'en occupe côté GitHub → TODO.md, Bugs.
 - Relu la passation d'orbit-hopper (`1d2c03f`, 7 déc. 9 h 29, rapport seul ; bac à sable et banc identiques à
-  `95cfb27`, donc le portage reste exact) ; HISTORIQUE.md est mis à jour avec. Ce qu'elle apporte :
+  `95cfb27`, donc le portage reste exact). Ce qu'elle apporte :
   - verdict sur l'état actuel : « carrément jouable » ;
   - quatre questions ouvertes sur la gravité, à traiter une par une → TODO.md ;
   - son plan « porter en TypeScript, remplacer l'ancien jeu sur GitHub Pages » est remplacé par ce dépôt ;
   - elle note que le score est « peut-être hors sujet pour toujours ». Aujourd'hui, gacarrere l'a remis dans les
-    chantiers de la semaine : c'est la décision la plus récente, le document « Score » devra trancher.
+    chantiers de la semaine : c'est la décision la plus récente.
 - Question ouverte : public du pitch.
 - À suivre : → TODO.md
 
@@ -96,7 +100,7 @@ Format d'une entrée :
   grille (`95cfb27`). Banc 23/23.
 - Décision : la longueur des orbites lointaines vient de leur taille, pas du ralentissement ; plafonner la durée
   du tour a été refusé.
-- Détail et mesures : HISTORIQUE.md, §8 bis, fin.
+- Détail et mesures : le rapport, §8 bis, fin.
 
 ## 2026-12-03 — Repartir d'une gravité cohérente (gacarrere + Claude, dans orbit-hopper)
 
@@ -107,7 +111,7 @@ Format d'une entrée :
 - Décision : version de référence `c0cce96` (« super, j'aime beaucoup beaucoup ») : orbite imposée en mode
   distance, attraction ×2,5, accroche à 20 rayons, s'accrocher ne ralentit jamais, monde de 28 planètes. Écartés :
   monde dense, corde à toute distance, treuil (« ont fait régresser »).
-- Détail et mesures : HISTORIQUE.md, §8 bis.
+- Détail et mesures : le rapport, §8 bis.
 
 ## 2026-12-02 — Étude mesurée de la gravité, v1 puis v2 « Fronde » (gacarrere + Claude, dans orbit-hopper)
 
@@ -115,7 +119,7 @@ Format d'une entrée :
   v1 jouable (« injouable ») puis v2 « Fronde ».
 - Décision : intégration Verlet, portée de gravité limitée, masses à densité constante (orbite à 3 rayons = 3 s).
   Le verdict sur la v2 n'a jamais été donné : le 3 décembre a repris autrement.
-- Détail et mesures : HISTORIQUE.md, §5 à §8.
+- Détail et mesures : le rapport, §5 à §8.
 
 ## 2026-12-01 — Dépôt, revue des idées, prototypes v1 à v5 (gacarrere + Claude, dans orbit-hopper)
 
@@ -123,4 +127,4 @@ Format d'une entrée :
   espace ouvert, planètes fixes, vraie gravité, tenir pour s'accrocher.
 - Décision : pas de carburant ; la précision est récompensée par la gravité elle-même, pas par un bonus abstrait.
   Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
-- Détail : HISTORIQUE.md, §2 à §5.
+- Détail : le rapport, §2 à §5.
