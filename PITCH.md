@@ -5,7 +5,7 @@
 
 ## Auteur
 
-À confirmer.
+gacarrere, qui construit cette semaine ; l'autre personne joue et écrit ses retours la semaine suivante.
 
 ## Projet
 

@@ -47,7 +47,10 @@ Format d'une entrée :
   - mesurer ce que le joueur ressent (vitesse gagnée, à l'écran), pas seulement « jamais bloqué » ;
   - ne rien montrer sans l'avoir passé au banc, mais le banc ne remplace pas l'essai en jouant ;
   - garder la portée limitée de la gravité (planètes fixes + portée infinie = orbites instables).
-- Question ouverte : verdict sur le monde sans grille (`95cfb27`), jamais donné. Auteur et public du pitch.
+- Décision (gacarrere) : gacarrere porte le projet cette semaine, l'autre personne fait la revue la semaine
+  suivante. Site en ligne mais non indexé (`public = false`) tant que c'est un bac à sable. La semaine est
+  consacrée à la conception de l'expérience de jeu, à partir de cette base.
+- Question ouverte : verdict sur le monde sans grille (`95cfb27`), jamais donné. Public du pitch.
 - À suivre : → TODO.md
 
 ## 2026-12-07 — Création

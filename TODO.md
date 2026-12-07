@@ -12,7 +12,8 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 - [ ] [XS] Jouer à la version en ligne et donner le verdict sur le monde sans grille (`95cfb27`), jamais donné
   (origine : HISTORIQUE.md, 4 déc.)
-- [ ] [XS] Confirmer auteur et public dans PITCH.md — brouillon de Claude (origine : init)
+- [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (origine : init)
+- [ ] [XS] Repasser le site en `public = true` dans stack.toml quand le jeu sera montrable (origine : init)
 - [ ] [XS] Mettre en ligne : fusionner sur `main` et vérifier https://orbite.ebgn.fr/healthz (origine : init)
 - [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper en JS natif, banc « Cohérence » compris
   (origine : init)
