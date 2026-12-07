@@ -128,10 +128,10 @@ export function energie(m) {
 
 // ---- Décollage ----
 // Au départ, posé sur la planète de départ : on choisit la direction et la force, puis on part en vol libre.
-// La force est la vitesse qu'on aura une fois sorti de l'attraction (au plus 500 px/s) : le joueur part
+// La force est la vitesse qu'on aura une fois sorti de l'attraction (au plus 800 px/s) : le joueur part
 // assez vite pour s'arracher au puits (427 px/s depuis la surface) et ralentit en grimpant. C'est le seul
 // lancer libre de la partie ; « Retour » y ramène.
-export const DECOLLAGE = { vmax: 500, vmin: 20 };
+export const DECOLLAGE = { vmax: 800, vmin: 20 };
 export function poser(m) {
   const p = m.p0;
   Object.assign(m.joueur, { x: p.x, y: p.y - p.R - PHYS.rJoueur, vx: 0, vy: 0 });

@@ -256,14 +256,14 @@ def test_depart_stable(page):
 
 
 def test_decollage(page):
-    """Posé au départ, on vise sans bouger ; la force (vitesse hors attraction) est plafonnée à 500 px/s ;
+    """Posé au départ, on vise sans bouger ; la force (vitesse hors attraction) est plafonnée à 800 px/s ;
     trop faible, on reste posé."""
     r = run(
         page,
         """
         const m = P.creerMonde(1); P.poser(m); const x0 = m.joueur.x, y0 = m.joueur.y;
         const accroche = P.appuyer(m);
-        P.viser(m, 0, -2000); const vise = m.force; run(m, 0.5);
+        P.viser(m, 0, -3000); const vise = m.force; run(m, 0.5);
         const immobile = Math.hypot(m.joueur.x - x0, m.joueur.y - y0);
         const pred = P.prediction(m).length, toujoursPose = m.decollage;
         P.viser(m, 0, -10); const faible = P.decoller(m);
@@ -275,7 +275,7 @@ def test_decollage(page):
                  surface: P.distance(m, m.p0) - m.p0.R };
         """,
     )
-    assert not r["accroche"] and r["vise"] == 500 and r["immobile"] == 0
+    assert not r["accroche"] and r["vise"] == 800 and r["immobile"] == 0
     assert r["pred"] > 0 and r["toujoursPose"]
     assert not r["faible"] and r["parti"] and r["bouge"] > 50
     assert abs(r["sortie"] - 500) < 1  # la force choisie est la vitesse une fois sorti de l'attraction

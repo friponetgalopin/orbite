@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Décollage plus fort (gacarrere + Claude)
+
+- Fait : force max du décollage 500 → 800 px/s hors attraction (le lancer part à √(800² + 427²) ≈ 907 px/s).
+  Sensibilité du geste 2,5 → 4 px/s par px tiré, pour que le plein pot demande le même geste (200 px à
+  l'échelle du monde, environ 90 px sur téléphone). L'élastique dessiné garde la longueur du geste.
+- Décision : à fond, 500 px/s ne donnait pas assez de vitesse dès le lancer (retour de gacarrere).
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Décollage à l'élastique (gacarrere + Claude)
 
 - Fait : au départ (et après « Retour »), le joueur est posé sur la planète de départ, immobile. On tire vers

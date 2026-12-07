@@ -49,8 +49,8 @@ function demarrer() {
   }
   function relacher() { if (!tenir) return; tenir = false; const i = lacher(v.monde); if (i) $('info').textContent = texteLacher(i); }
   const retour = () => { poser(v.monde); tenir = false; tir = null; v.trace = []; $('info').textContent = AIDE_DECOLLAGE; };
-  // Élastique : 1 px de geste (à l'échelle du monde) donne 2,5 px/s, plafonné à DECOLLAGE.vmax.
-  function tirer(e) { if (tir) viser(v.monde, ((tir.x - e.clientX) / v.echelle) * 2.5, ((tir.y - e.clientY) / v.echelle) * 2.5); }
+  // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné à DECOLLAGE.vmax.
+  function tirer(e) { if (tir) viser(v.monde, ((tir.x - e.clientX) / v.echelle) * 4, ((tir.y - e.clientY) / v.echelle) * 4); }
   function partir() {
     tir = null;
     $('info').textContent = decoller(v.monde)

@@ -42,7 +42,7 @@ export function dessiner(v) {
   }
   if (monde.decollage) { // élastique : tendu à l'opposé du départ, sa longueur suit la force
     ctx.strokeStyle = '#cbf35a'; ctx.lineWidth = 2 / s; ctx.beginPath();
-    ctx.moveTo(j.x, j.y); ctx.lineTo(j.x - j.vx * 0.4, j.y - j.vy * 0.4); ctx.stroke();
+    ctx.moveTo(j.x, j.y); ctx.lineTo(j.x - j.vx * 0.22, j.y - j.vy * 0.22); ctx.stroke();
   }
   if (v.voirPred || monde.decollage) {
     const pts = prediction(monde);
