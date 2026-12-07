@@ -17,6 +17,23 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Bornes de vitesse (gacarrere + Claude)
+
+- Fait : la vitesse du joueur reste entre 150 et 650 px/s (6 s et 1,4 s pour traverser l'écran). En vol libre,
+  après chaque pas, la norme de la vitesse est ramenée dans les bornes, la direction est gardée (physique.js,
+  `borner`). Accroché, la vitesse voulue le long de l'ovale est bornée (orbite.js, `vLissee`) : l'ovale ne change
+  pas, seule la cadence. Kepler pur (loin = 1) reste calculé exactement tant que les bornes ne mordent pas
+  (`o.exact`), sinon il passe par le même RK4 que le ralentissement au loin. Deux curseurs dans Réglages
+  (minimale 0–400, maximale 300–2 000 px/s) ; les réglages vivent dans le navigateur (localStorage
+  `orbite-bac-cfg5`), rien côté serveur, rien vers l'extérieur.
+- Mesures (banc) : chercheur de vitesse, 95e centile en vol 869 → 576 px/s, max 5 204 → 650 ; cibles toujours
+  12/12, médiane 2 sauts ; fenêtre de lâcher médiane 680 → 560 ms. Les modes « vitesse », gravité et corde
+  sortent souvent à 150 : leur sortie naturelle était à 60–120 px/s.
+- Décision : bornes appliquées partout faute d'avoir tranché ; les tests de cohérence tournent sans bornes
+  (lois pures), un test dédié vérifie les bornes.
+- Question ouverte : bornes seulement accroché (gravité pure en vol) ou partout ; valeurs à ajuster en jouant.
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Mise en ligne (gacarrere + Claude)
 
 - Fait : gacarrere a renommé le dépôt `Orbite` → `orbite` et l'a rendu public (les secrets VPS de l'organisation

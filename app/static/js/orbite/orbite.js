@@ -34,8 +34,10 @@ export function orbiteImposee(m, p) {
   const nu = Math.atan2(Y, X) - w;
   const E = 2 * Math.atan2(Math.sqrt(1 - e) * Math.sin(nu / 2), Math.sqrt(1 + e) * Math.cos(nu / 2));
   const o = { mode: 'orbite', p, a, e, w, sens, K, M0: E - e * Math.sin(E), n: Math.sqrt(K / a ** 3), tau: 0, v0, rmin,
-    E, vRef: v, loin: m.cfg.loin };
-  o.periode = o.loin >= 1 ? (2 * Math.PI) / o.n : periodeLissee(o);
+    E, vRef: v, loin: m.cfg.loin, vmin: m.cfg.vmin, vmax: m.cfg.vmax };
+  // Kepler pur se calcule exactement tant que les bornes de vitesse ne mordent pas (apoastre, périastre).
+  o.exact = o.loin >= 1 && vKepler(o, Math.PI) >= o.vmin && vKepler(o, 0) <= o.vmax;
+  o.periode = o.exact ? (2 * Math.PI) / o.n : periodeLissee(o);
   return o;
 }
 
@@ -45,7 +47,7 @@ export function orbiteImposee(m, p) {
 // de l'ovale vaut v_accroche × (v_Kepler / v_accroche)^s. s = 1 : Kepler pur ; s = 0 : vitesse
 // constante. Au point d'accroche, la vitesse est la même quel que soit s.
 export function vKepler(o, E) { const r = o.a * (1 - o.e * Math.cos(E)); return Math.sqrt(o.K * Math.max(2 / r - 1 / o.a, 0)); }
-export function vLissee(o, E) { return o.vRef * (vKepler(o, E) / o.vRef) ** o.loin; }
+export function vLissee(o, E) { return Math.min(Math.max(o.vRef * (vKepler(o, E) / o.vRef) ** o.loin, o.vmin), o.vmax); }
 // dE/dt : vitesse voulue divisée par la longueur d'ovale parcourue par unité de E.
 export function dEdt(o, E) { const c = Math.cos(E); return vLissee(o, E) / (o.a * Math.sqrt(1 - o.e * o.e * c * c)); }
 export function periodeLissee(o) {
@@ -78,7 +80,7 @@ export function anomalie(M, e) {
 
 export function suivreOrbite(m, dt = 0) {
   const o = m.prise;
-  if (o.loin >= 1) { Object.assign(m.joueur, pointOrbite(o, anomalie(o.M0 + o.n * o.tau, o.e))); return; }
+  if (o.exact) { Object.assign(m.joueur, pointOrbite(o, anomalie(o.M0 + o.n * o.tau, o.e))); return; }
   if (dt > 0) { // Runge-Kutta 4 sur E : on reste exactement sur l'ovale, seule la cadence est intégrée
     const k1 = dEdt(o, o.E), k2 = dEdt(o, o.E + (k1 * dt) / 2), k3 = dEdt(o, o.E + (k2 * dt) / 2), k4 = dEdt(o, o.E + k3 * dt);
     o.E += ((k1 + 2 * k2 + 2 * k3 + k4) * dt) / 6;

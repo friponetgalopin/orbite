@@ -56,6 +56,13 @@ export function collisions(m) {
 }
 
 // Verlet vitesse : l'énergie dérive très peu, même sur de longues orbites.
+// Bornes de vitesse : jamais au ralenti, jamais hallucinant. La direction est gardée, seule la norme est ramenée.
+function borner(m) {
+  const j = m.joueur, v = Math.hypot(j.vx, j.vy);
+  if (v < 1e-9) return;
+  const f = Math.min(Math.max(v, m.cfg.vmin), m.cfg.vmax) / v;
+  j.vx *= f; j.vy *= f;
+}
 export function pas(m, dt = PHYS.dt) {
   actualiserMonde(m);
   if (m.prise && m.prise.mode === 'orbite') {
@@ -73,6 +80,7 @@ export function pas(m, dt = PHYS.dt) {
   j.vx += (ax * dt) / 2; j.vy += (ay * dt) / 2;
   if (m.prise && m.prise.mode === 'corde') tendreCorde(m, dt);
   collisions(m);
+  borner(m);
   m.t += dt;
 }
 

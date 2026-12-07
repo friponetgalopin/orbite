@@ -78,6 +78,8 @@ function demarrer() {
     $('s-portee').value = cfg.portee; $('v-portee').textContent = cfg.portee + ' rayons';
     $('s-k').value = cfg.k; $('v-k').textContent = '×' + k;
     $('s-tr').value = cfg.treuil; $('v-tr').textContent = cfg.treuil + ' px/s';
+    $('s-vmin').value = cfg.vmin; $('v-vmin').textContent = cfg.vmin + ' px/s';
+    $('s-vmax').value = cfg.vmax; $('v-vmax').textContent = cfg.vmax + ' px/s';
     $('explic').textContent = cfg.action === 'orbite'
       ? `En tenant, on se place sur une orbite qui passe par sa position : un cercle si l'on arrive perpendiculairement à la planète, une ellipse si l'on arrive en biais (jamais sous la surface). On la suit exactement jusqu'au lâcher. ${cfg.loin >= 1 ? "Comme une vraie orbite, on va bien moins vite au point lointain." : cfg.loin <= 0 ? "On la parcourt à vitesse constante." : `Au point lointain, on ralentit moins qu'une vraie orbite (${Math.round(cfg.loin * 100)} % de l'écart de Kepler, en échelle logarithmique).`} ${cfg.taille === 'distance' ? "Sa taille vient de la distance à la planète." : "Sa taille vient de la vitesse d'arrivée : plus on arrive vite, plus elle est grande."} Elle tourne comme si la planète attirait ${k} fois plus fort.`
       : cfg.action === 'gravite'
@@ -99,6 +101,9 @@ function demarrer() {
   $('s-loin').addEventListener('input', (e) => { cfg.loin = +e.target.value; syncReglages(); });
   $('s-k').addEventListener('input', (e) => { cfg.k = +e.target.value; syncReglages(); });
   $('s-tr').addEventListener('input', (e) => { cfg.treuil = +e.target.value; syncReglages(); });
+  // Les deux bornes ne se croisent jamais : bouger l'une pousse l'autre.
+  $('s-vmin').addEventListener('input', (e) => { cfg.vmin = +e.target.value; cfg.vmax = Math.max(cfg.vmax, cfg.vmin); syncReglages(); });
+  $('s-vmax').addEventListener('input', (e) => { cfg.vmax = +e.target.value; cfg.vmin = Math.min(cfg.vmin, cfg.vmax); syncReglages(); });
   $('s-pred').addEventListener('change', (e) => { v.voirPred = e.target.checked; });
   syncReglages();
 
