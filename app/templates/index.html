@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}{{ config.TITLE }} : bac à sable de gravité{% endblock %}
+{% block title %}{{ config.TITLE }} : niveaux{% endblock %}
 {% block description %}Orbite : tenir pour s'accrocher à la planète la plus proche, lâcher pour repartir.{% endblock %}
 {% block vendor %}<script type="module" src="{{ static('js/orbite/main.js') }}"></script>{% endblock %}
 {% block body %}
 <main class="bac">
-  <h1 class="visually-hidden">{{ config.TITLE }} : bac à sable de gravité</h1>
-  <canvas id="cv" aria-label="Espace de jeu. Maintenir Espace pour s'accrocher, relâcher pour partir. R pour revenir au départ."></canvas>
+  <h1 class="visually-hidden">{{ config.TITLE }} : niveaux</h1>
+  <canvas id="cv" aria-label="Espace de jeu. Au départ, flèches pour viser et Espace pour décoller. Ensuite, maintenir Espace pour s'accrocher, relâcher pour partir. R pour recommencer le niveau."></canvas>
   <div class="hud">
-    <div><b id="spd" class="tabular">0</b> <span class="sub">px/s</span><div class="sub" id="mode"></div></div>
+    <div><p id="niveau"></p><b id="spd" class="tabular">0</b> <span class="sub">px/s</span><div class="sub" id="mode"></div></div>
     <div class="btns">
-      <button class="btn" id="b-back" type="button">Retour (R)</button>
+      <button class="btn" id="b-back" type="button">Recommencer (R)</button>
       <button class="btn" id="b-set" type="button" aria-expanded="false" aria-controls="set">Réglages</button>
     </div>
   </div>
@@ -33,6 +33,18 @@
     <label class="check"><input id="s-pred" type="checkbox" checked> Trajectoire si je lâche maintenant</label>
     <p class="note" id="explic"></p>
   </div>
+  <section class="fiche" id="fiche" hidden aria-labelledby="f-titre">
+    <h2 id="f-titre">Niveau réussi</h2>
+    <p class="etoiles" id="f-etoiles" role="img"></p>
+    <dl class="stats">
+      <div><dt>Sauts</dt><dd id="f-sauts"></dd></div>
+      <div><dt>Temps</dt><dd id="f-temps"></dd></div>
+      <div><dt>Vitesse max</dt><dd id="f-vmax"></dd></div>
+      <div><dt>Vitesse min</dt><dd id="f-vmin"></dd></div>
+    </dl>
+    <p class="note" id="f-objectif"></p>
+    <div class="btns"><button class="btn" id="f-rejouer" type="button">Rejouer</button><button class="btn" id="f-suivant" type="button">Niveau suivant</button></div>
+  </section>
   <p id="info" aria-live="polite">Tire vers l'arrière puis relâche pour décoller.</p>
 </main>
 {% endblock %}

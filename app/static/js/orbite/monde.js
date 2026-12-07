@@ -1,4 +1,4 @@
-// Monde sans bord généré par zones autour du joueur, et planète cible.
+// Monde généré par zones autour du joueur, sans bord ou limité à un disque (galaxie), et planète cible.
 import { CFG_DEF, planete, rngGraine } from "./gravite.js";
 
 // Monde sans bord, sans grille. Chaque zone de MONDE.zone px tire au hasard MONDE.candidats
@@ -39,8 +39,17 @@ export function estGardee(m, c) {
       if (d !== c && d.prio > c.prio && tropProches(c, d) && estGardee(m, d)) return (c.garde = false);
   return (c.garde = true);
 }
+// Une galaxie (m.rayon fini) ne garde que les planètes entièrement dans son disque, centré sur le départ.
 export function planetesZone(m, i, j) {
-  return candidatsZone(m, i, j).filter((c) => estGardee(m, c)).map((c) => c.p || (c.p = planete(c.x, c.y, c.R, c.teinte)));
+  return candidatsZone(m, i, j).filter((c) => estGardee(m, c) && Math.hypot(c.x, c.y) + c.R <= m.rayon)
+    .map((c) => c.p || (c.p = planete(c.x, c.y, c.R, c.teinte)));
+}
+// Planète la plus proche du point (x, y) : sert à désigner une planète d'un niveau par un endroit de la carte.
+export function planeteVers(m, x, y) {
+  const Z = MONDE.zone, ci = Math.round(x / Z), cj = Math.round(y / Z); let best = null, bd = Infinity;
+  for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++)
+    for (const p of planetesZone(m, i, j)) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } }
+  return best;
 }
 // Met à jour les planètes actives quand le joueur change de zone.
 export function actualiserMonde(m) {
@@ -52,9 +61,9 @@ export function actualiserMonde(m) {
   m.planetes = L;
 }
 
-// planetes fourni : monde fixe (tests) ; sinon monde sans bord.
-export function creerMonde(seed = 1, cfg = {}, planetes = null) {
-  const m = { seed, planetes: planetes || [], zones: planetes ? null : new Map(), ci: NaN, cj: NaN,
+// planetes fourni : monde fixe (tests) ; sinon monde généré, sans bord ou de rayon donné (galaxie).
+export function creerMonde(seed = 1, cfg = {}, planetes = null, rayon = Infinity) {
+  const m = { seed, rayon, planetes: planetes || [], zones: planetes ? null : new Map(), ci: NaN, cj: NaN,
     prise: null, t: 0, chocs: 0, cfg: { ...CFG_DEF, ...cfg }, sauts: 0, atteintes: [], rndCible: rngGraine(seed * 31 + 5) };
   const p0 = planetes ? planetes[0] : planetesZone(m, 0, 0).find((q) => q.x === 0 && q.y === 0), r0 = 3 * p0.R;
   m.p0 = p0;

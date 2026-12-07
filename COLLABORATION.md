@@ -17,6 +17,33 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Squelette des niveaux (gacarrere + Claude)
+
+- Fait, côté joueur : le jeu est une suite de 6 niveaux dans une première galaxie. Chaque niveau : décollage,
+  s'accrocher à la planète entourée de jaune, fiche de fin (sauts, temps, vitesse max et min, 1 à 3 étoiles
+  selon les sauts), puis « Niveau suivant » ou « Rejouer ». « Recommencer (R) » relance le niveau. La galaxie
+  est finie : au-delà de son bord (trait pointillé, puis brume), 3 s pour revenir, sinon retour au décollage.
+  Au chargement, on reprend au premier niveau sans étoile.
+- Fait, côté données : tout dans le navigateur. `niveaux.js` : galaxies (graine, rayon) et niveaux (id, nom,
+  point visé pour la cible, sauts pour 3 et 2 étoiles). `niveau.js` : `lancerNiveau` (monde de la galaxie,
+  posé au décollage, cible = planète la plus proche du point visé, `planeteVers` dans monde.js),
+  `suivreNiveau` après chaque pas (stats, bord, réussite via `m.atteintes` que remplit déjà `verifierCible`),
+  `etoiles`. `monde.js` : `creerMonde(seed, cfg, planetes, rayon)`, une galaxie ne garde que les planètes dans
+  son disque. localStorage `orbite-progression` = { id du niveau : meilleures étoiles }.
+
+  ```
+  lancerNiveau → décollage → pas() + suivreNiveau() → fin ? ─ réussi → fiche → localStorage → niveau suivant
+                                                            └ brume 3 s → lancerNiveau (même niveau)
+  ```
+- Décision : galaxie 1 = graine 1, rayon 3 500 px (50 planètes, environ 8 écrans de large) ; cibles de 980 à
+  3 000 px du départ, dans des directions différentes. Le monde sans bord et la chaîne de cibles restent dans
+  le code (tests, banc) mais ne sont plus joués. Le décollage compte pour un saut.
+- Vérifié : 16 tests navigateur (2 nouveaux : galaxie finie et cibles des niveaux ; réussite, comptage des
+  sauts, mort au bord, étoiles) ; niveau 1 joué au clavier dans Chromium jusqu'à la fiche, progression
+  gardée après rechargement ; vol jusqu'au bord, compte à rebours puis retour au décollage.
+- Question ouverte : seuils d'étoiles posés à l'estime ; jouabilité des niveaux 2 à 6 non mesurée.
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Accroche au maximum, bord de galaxie (gacarrere + Claude)
 
 - Fait : portée de l'accroche 20 → 30 rayons, le maximum du curseur. Clé des réglages passée à

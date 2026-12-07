@@ -157,6 +157,20 @@
     & button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
   }
   .note { color: var(--color-mute); line-height: 1.4; }
+  #niveau { color: var(--color-soft); font-weight: 600; margin-bottom: var(--space-1); }
+  /* Fiche de fin de niveau : au centre, par-dessus le jeu en pause. */
+  .fiche {
+    position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: min(22rem, 100% - 2 * var(--space-3));
+    display: grid; gap: var(--space-3); padding: var(--space-4); color: var(--color-soft);
+    background: var(--color-surface); border: 1px solid var(--color-line);
+    & h2 { font-size: var(--step-1); color: var(--color-ink); }
+    & .etoiles { font-size: var(--step-3); letter-spacing: .1em; color: var(--color-cible); line-height: 1; }
+    & .stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-3); }
+    & dt { color: var(--color-mute); }
+    & dd { color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    & .btns { flex-wrap: wrap; }
+  }
+  #info:empty { display: none; }
   #info {
     position: absolute; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom) + var(--space-3));
     width: max-content; max-width: calc(100% - 2 * var(--space-4)); padding: var(--space-2) var(--space-3);

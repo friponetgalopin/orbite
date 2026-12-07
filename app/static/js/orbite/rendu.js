@@ -1,4 +1,4 @@
-// Dessin sur canvas 2D : ciel en parallaxe, planètes, trace, trajectoire prédite, orbite tenue, flèche vers la cible.
+// Dessin sur canvas 2D : ciel en parallaxe, planètes, bord de galaxie, trace, trajectoire prédite, orbite tenue, flèche vers la cible.
 // Repris du bac à sable d'orbite-hopper (commit 95cfb27) ; `v` porte l'état d'affichage partagé avec main.js.
 import { rngGraine } from "./gravite.js";
 import { pointOrbite } from "./orbite.js";
@@ -33,6 +33,13 @@ export function dessiner(v) {
       ctx.strokeStyle = `rgba(255,214,90,${0.55 + 0.4 * pulse})`; ctx.lineWidth = 3 / s;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 10 + 6 * pulse, 0, 7); ctx.stroke();
     }
+  }
+  if (Number.isFinite(monde.rayon)) { // bord de galaxie : un trait, puis une brume qui s'épaissit au-delà
+    const R = monde.rayon, b = ctx.createRadialGradient(0, 0, R, 0, 0, R + 600);
+    b.addColorStop(0, 'rgba(154,163,192,0)'); b.addColorStop(1, 'rgba(154,163,192,.5)');
+    ctx.fillStyle = b; ctx.beginPath(); ctx.rect(j.x - vue, j.y - vue, 2 * vue, 2 * vue); ctx.arc(0, 0, R, 0, 7, true); ctx.fill();
+    ctx.strokeStyle = 'rgba(154,163,192,.45)'; ctx.lineWidth = 1.5 / s; ctx.setLineDash([8 / s, 8 / s]);
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   }
   const trace = v.trace;
   if (trace.length > 2) {

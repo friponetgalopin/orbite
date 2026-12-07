@@ -42,5 +42,6 @@ Lire dans cet ordre :
 
 Le code : `app/main.py` (application, en-têtes, santé), `app/routes/` (les pages et fragments HTMX),
 `app/db.py` (SQLite, migrations), `app/templates/`, `app/static/`, `tests/`.
-Le jeu : `app/static/js/orbite/` (physique dans `gravite.js`, `monde.js`, `orbite.js`, `physique.js` ; dessin dans
-`rendu.js` ; entrées et réglages dans `main.js`), testé dans Chromium par `tests/test_navigateur_jeu.py`.
+Le jeu : `app/static/js/orbite/` (physique dans `gravite.js`, `monde.js`, `orbite.js`, `physique.js` ; niveaux :
+données dans `niveaux.js`, règles dans `niveau.js` ; dessin dans `rendu.js` ; entrées, fiche de fin et réglages
+dans `main.js`), testé dans Chromium par `tests/test_navigateur_jeu.py`.

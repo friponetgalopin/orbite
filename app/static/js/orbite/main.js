@@ -1,7 +1,10 @@
-// Bac à sable : entrées (tenir / lâcher), menu Réglages, boucle d'animation.
-// Repris du bac à sable d'orbit-hopper (commit 95cfb27). Réglages gardés dans le navigateur (clé orbite-bac-cfg6).
+// Jeu : niveaux enchaînés (fiche de fin, progression), entrées (décoller, tenir / lâcher), menu Réglages,
+// boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardés dans le navigateur
+// (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { DECOLLAGE, appuyer, creerMonde, decoller, lacher, pas, poser, vitesse, viser } from "./physique.js";
+import { BORD, lancerNiveau, suivreNiveau } from "./niveau.js";
+import { NIVEAUX } from "./niveaux.js";
+import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { dessiner } from "./rendu.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,10 +14,20 @@ if (cv) demarrer();
 function demarrer() {
   let cfg = { ...CFG_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem('orbite-bac-cfg6') || '{}')); } catch {}
-  const v = { ctx: cv.getContext('2d'), monde: creerMonde(1, cfg), voirPred: true, trace: [], W: 0, H: 0, dpr: 1, echelle: 1 };
+  let prog = {}; // id du niveau → meilleures étoiles
+  try { prog = JSON.parse(localStorage.getItem('orbite-progression') || '{}'); } catch {}
+  const v = { ctx: cv.getContext('2d'), monde: null, voirPred: true, trace: [], W: 0, H: 0, dpr: 1, echelle: 1 };
   let tenir = false, tir = null; // tir : point où le geste de décollage a commencé (pixels écran)
+  let e = null; // état du niveau en cours (niveau.js)
   const AIDE_DECOLLAGE = "Tire vers l'arrière puis relâche pour décoller : plus tu tires, plus tu pars vite. Au clavier : flèches pour viser, Espace pour partir.";
-  poser(v.monde); $('info').textContent = AIDE_DECOLLAGE;
+  function jouer(i, message = AIDE_DECOLLAGE) {
+    e = lancerNiveau(i, cfg); v.monde = e.m; v.trace = []; tenir = false; tir = null;
+    $('fiche').hidden = true;
+    $('niveau').textContent = `Niveau ${i + 1} sur ${NIVEAUX.length} : ${e.n.nom}`;
+    $('info').textContent = `Accroche-toi à la planète entourée de jaune. ${message}`;
+  }
+  // Premier niveau sans étoile, ou le premier si tout est fini.
+  jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id])));
 
   function redim() {
     v.dpr = Math.min(devicePixelRatio || 1, 2); v.W = innerWidth; v.H = innerHeight;
@@ -39,18 +52,31 @@ function demarrer() {
       + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)} px/s (au départ de la prise : ${fmt(i.v0)}).` : `Encore captif de la planète.`);
   }
 
-  function presser() {
-    if (tenir) return; tenir = true;
-    const n = v.monde.atteintes.length; appuyer(v.monde);
-    if (v.monde.atteintes.length > n) {
-      const a = v.monde.atteintes[n];
-      $('info').textContent = `Cible atteinte en ${a.sauts} saut${a.sauts > 1 ? 's' : ''} ! La suivante s'allume plus loin (flèche jaune).`;
-    }
+  function presser() { if (tenir) return; tenir = true; appuyer(v.monde); }
+  function relacher() { if (!tenir) return; tenir = false; if (e.fin) return; const i = lacher(v.monde); if (i) $('info').textContent = texteLacher(i); }
+  const retour = () => jouer(e.i);
+  function finir() {
+    const f = e.fin, n = e.n, temps = e.temps;
+    if (!f.reussi) { jouer(e.i, 'Perdu dans la brume : retour au décollage.'); return; }
+    prog[n.id] = Math.max(prog[n.id] || 0, f.etoiles);
+    try { localStorage.setItem('orbite-progression', JSON.stringify(prog)); } catch {}
+    $('f-etoiles').textContent = '★'.repeat(f.etoiles) + '☆'.repeat(3 - f.etoiles);
+    $('f-etoiles').setAttribute('aria-label', `${f.etoiles} étoile${f.etoiles > 1 ? 's' : ''} sur 3`);
+    $('f-sauts').textContent = f.sauts;
+    $('f-temps').textContent = dec(temps, 1) + ' s';
+    $('f-vmax').textContent = Math.round(e.vmax) + ' px/s';
+    $('f-vmin').textContent = Math.round(e.vmin) + ' px/s';
+    $('f-objectif').textContent = `3 étoiles en ${n.etoiles[0]} saut${n.etoiles[0] > 1 ? 's' : ''} au plus, 2 en ${n.etoiles[1]}.`;
+    const dernier = e.i === NIVEAUX.length - 1;
+    $('f-titre').textContent = dernier ? 'Galaxie terminée' : `${n.nom} : réussi`;
+    $('f-suivant').textContent = dernier ? 'Recommencer au niveau 1' : 'Niveau suivant';
+    $('fiche').hidden = false; $('info').textContent = '';
+    $('f-suivant').focus();
   }
-  function relacher() { if (!tenir) return; tenir = false; const i = lacher(v.monde); if (i) $('info').textContent = texteLacher(i); }
-  const retour = () => { poser(v.monde); tenir = false; tir = null; v.trace = []; $('info').textContent = AIDE_DECOLLAGE; };
+  $('f-rejouer').addEventListener('click', () => jouer(e.i));
+  $('f-suivant').addEventListener('click', () => jouer((e.i + 1) % NIVEAUX.length));
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné à DECOLLAGE.vmax.
-  function tirer(e) { if (tir) viser(v.monde, ((tir.x - e.clientX) / v.echelle) * 4, ((tir.y - e.clientY) / v.echelle) * 4); }
+  function tirer(ev) { if (tir) viser(v.monde, ((tir.x - ev.clientX) / v.echelle) * 4, ((tir.y - ev.clientY) / v.echelle) * 4); }
   function partir() {
     tir = null;
     $('info').textContent = decoller(v.monde)
@@ -66,24 +92,25 @@ function demarrer() {
   }
   function fermerReglages() { $('set').hidden = true; $('b-set').setAttribute('aria-expanded', 'false'); }
 
-  cv.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); fermerReglages();
-    if (v.monde.decollage) { tir = { x: e.clientX, y: e.clientY }; viser(v.monde, 0, 0); } else presser();
+  cv.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault(); fermerReglages(); if (e.fin) return;
+    if (v.monde.decollage) { tir = { x: ev.clientX, y: ev.clientY }; viser(v.monde, 0, 0); } else presser();
   });
   addEventListener('pointermove', tirer);
   addEventListener('pointerup', () => (tir ? partir() : relacher()));
   addEventListener('pointercancel', () => { if (tir) { tir = null; viser(v.monde, 0, 0); } relacher(); });
   addEventListener('blur', relacher);
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
-  addEventListener('keydown', (e) => {
-    if (e.target.closest && e.target.closest('#set, .btns')) return; // Espace sur un bouton du menu : pas de prise
+  addEventListener('keydown', (ev) => {
+    if (ev.target.closest && ev.target.closest('#set, .btns')) return; // Espace sur un bouton du menu : pas de prise
+    if (ev.code === 'KeyR') retour();
+    if (e.fin) return; // fiche de fin ouverte : seuls ses boutons agissent
     if (v.monde.decollage) {
-      if (e.code.startsWith('Arrow')) { e.preventDefault(); viserClavier(e.code); }
-      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) partir(); }
-    } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) presser(); }
-    if (e.code === 'KeyR') retour();
+      if (ev.code.startsWith('Arrow')) { ev.preventDefault(); viserClavier(ev.code); }
+      if (ev.code === 'Space') { ev.preventDefault(); if (!ev.repeat) partir(); }
+    } else if (ev.code === 'Space') { ev.preventDefault(); if (!ev.repeat) presser(); }
   });
-  addEventListener('keyup', (e) => { if (e.code === 'Space') relacher(); });
+  addEventListener('keyup', (ev) => { if (ev.code === 'Space') relacher(); });
   $('b-back').addEventListener('click', retour);
   $('b-set').addEventListener('click', () => { const o = $('set').hidden; $('set').hidden = !o; $('b-set').setAttribute('aria-expanded', String(o)); });
 
@@ -128,10 +155,15 @@ function demarrer() {
   $('s-pred').addEventListener('change', (e) => { v.voirPred = e.target.checked; });
   syncReglages();
 
-  let avant = performance.now(), reste = 0;
+  let avant = performance.now(), reste = 0, compte = 0;
   function image(t) {
     const dt = Math.min((t - avant) / 1000, 0.05); avant = t; reste += dt;
-    while (reste >= PHYS.dt) { pas(v.monde); reste -= PHYS.dt; }
+    while (reste >= PHYS.dt && !e.fin) { pas(v.monde); suivreNiveau(e, PHYS.dt); reste -= PHYS.dt; }
+    if (e.fin) { reste = 0; if ($('fiche').hidden) finir(); }
+    // Dans la brume : compte à rebours, annoncé une fois par seconde.
+    const r = e.dehors > 0 && !e.fin ? Math.ceil(BORD.delai - e.dehors) : 0;
+    if (r && r !== compte) $('info').textContent = `Tu sors de la galaxie : fais demi-tour, sinon retour au décollage dans ${r} s.`;
+    compte = r;
     v.trace.push(v.monde.joueur.x, v.monde.joueur.y); if (v.trace.length > 240) v.trace.splice(0, 2);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
     dessiner(v);

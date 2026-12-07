@@ -23,6 +23,13 @@ gacarrere, puis le code et la mesure.
   2. orbites longues : accroche à 20 rayons, tour de 17 à 20 s (plafonner la durée du tour : refusé) ;
   3. 96 % d'orbites ovales ; fréquence des orbites cassées jamais mesurée ;
   4. ~~banc de ~4 min~~ : 38 s une fois porté dans Chromium, réglé.
+- [x] [L] Squelette des niveaux : galaxie finie (graine 1, rayon 3 500 px, 50 planètes), 6 niveaux « atteindre
+  la cible », décollage → objectif → fiche de fin → niveau suivant, mort dans la brume du bord (3 s),
+  progression dans le navigateur (7 déc.)
+- [ ] [S] Régler les seuils d'étoiles des 6 niveaux en jouant (posés à l'estime, raccourci dans niveaux.js)
+- [ ] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) ; à revoir avec le plan de design
+- [ ] [M] Objectifs suivants, un par un avec test et 2-3 niveaux : explorer N planètes, anneaux, porte de vitesse,
+  poursuite
 - [ ] [L] Boucle de jeu : document puis prototype — objectif d'une partie, défaite ou pression (onde de supernova,
   trous noirs), durée visée, tenir 10 minutes (origine : 7 déc., plan du 2 déc.)
 - [ ] [L] Score et récompense : document puis prototype — combo de planètes, frôlements, étoiles, multiplicateur
@@ -59,8 +66,8 @@ gacarrere, puis le code et la mesure.
     ça forme »)
 - [ ] À discuter : trouver une planète cachée (signalée de loin) ; arriver doucement sur une planète (il faut
   pouvoir se poser)
-- [ ] Fiche de fin de niveau : sauts, vitesse max, vitesse min, temps pour valider…, et une note en étoiles
-  calculée à partir de ces stats
+- [x] Fiche de fin de niveau : sauts, temps, vitesse max et min, étoiles selon les sauts (7 déc.)
+- [ ] Étoiles calculées à partir d'autres stats que les sauts (temps, vitesse), selon le type d'objectif
 - [ ] Mort selon le niveau : certains niveaux en ont (menaces, bord de galaxie) ; retour au décollage = mort de
   fait, on recommence le niveau
 - [ ] Critère de jouabilité mesuré pour chaque niveau : fenêtre de lâcher assez large (repère du banc : sous
@@ -82,7 +89,7 @@ gacarrere, puis le code et la mesure.
 - [ ] Premiers niveaux qui apprennent sans texte
 - [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan
 - [ ] Caméra face à des niveaux plus grands que l'écran
-- [ ] Écrans hors jeu : liste des niveaux, fin de niveau, pause
+- [ ] Écrans hors jeu : liste des niveaux, pause (la fin de niveau existe)
 - [ ] Niveaux à menace, parmi les autres : tenir une minute face à l'onde de supernova ; faire X sauts sur une
   carte semée de trous noirs, mortels, à vraies trajectoires (origine : gacarrere, 7 déc.)
 - [ ] Variété des planètes : tailles, planètes qui bougent… (origine : 7 déc.)
