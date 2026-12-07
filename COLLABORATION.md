@@ -25,6 +25,9 @@ Format d'une entrée :
   joueur qui cherche la vitesse monte à 5 204 px/s en 15 sauts.
 - Décision (gacarrere) : pas de salve de questions. Les choix à faire deviennent des pistes dans TODO.md ; on
   discute d'abord des pistes à ajouter, puis on en approfondit une à la fois.
+- Décision (gacarrere) : pistes ajoutées — menaces comme types de niveaux (tenir une minute face à l'onde, X sauts
+  sur une carte à trous noirs), variété des planètes, son, contrôle au clavier. Niveau du jour écarté (« ça vaut
+  pas le coup »), alors qu'il avait été validé le 1er décembre.
 
 ## 2026-12-07 — Portage du bac à sable de gravité (Claude)
 

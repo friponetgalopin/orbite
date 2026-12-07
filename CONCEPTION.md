@@ -16,7 +16,7 @@ Tiré de HISTORIQUE.md :
   qui avait cassé la v2 : fronde, laisse, plafond à 1 100 px/s, ralenti, empilés.
 - Méthode : un seul changement à la fois, comparé à l'état précédent ; mesurer le ressenti (vitesse gagnée,
   vitesse à l'écran), pas seulement « jamais bloqué ».
-- Verdicts de la revue du 1er déc. : oui aux particules, au combo, au niveau du jour, à la vibration, à la pause ;
+- Verdicts de la revue du 1er déc. : oui aux particules, au combo, au niveau du jour (écarté le 7 déc. : « ça vaut pas le coup »), à la vibration, à la pause ;
   non à la graine dans l'URL.
 
 ## 1. Des niveaux, chacun avec un objectif précis (ta proposition)
@@ -49,7 +49,7 @@ Tous passent par la gravité, aucun par un bonus abstrait :
 ### Ce qu'il faut décider
 
 - **Faits main ou générés ?** Je recommande faits main : un niveau enseigne une chose, et on en a besoin de peu
-  (voir la durée ci-dessous). Générés, on garde le monde sans bord comme « mode libre » ou « niveau du jour ».
+  (voir la durée ci-dessous). Générés, on garde le monde sans bord comme « mode libre ».
 - **Échec.** Aujourd'hui on ne meurt pas. Je propose de ne pas mourir non plus dans un niveau, mais d'avoir des
   bords. Sortir de la zone du niveau, ou dériver 3 s sans pouvoir s'accrocher, relance le niveau en moins d'une
   demi-seconde : l'échec se mesure en essais, pas en vies. Les vies et la défaite ne viendraient qu'avec les
@@ -192,7 +192,7 @@ Dans toutes les directions :
    fait « encore une ».
 5. **Écrans hors jeu.** La liste des niveaux, la fin de niveau (notation, « niveau suivant », « rejouer »), une
    pause. Le menu Réglages reste, mais réservé à la conception (caché derrière un bouton discret).
-6. **Que devient le monde sans bord ?** Mode libre, niveau du jour (validé le 1er décembre), ou on l'abandonne ?
+6. **Que devient le monde sans bord ?** Mode libre, ou on l'abandonne ?
 7. **Téléphone.** On joue en portrait, d'une main. La trajectoire prédite recalcule 768 pas de physique à chaque
    image : il faut le mesurer sur un vrai téléphone avant d'ajouter des particules.
 

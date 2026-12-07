@@ -44,7 +44,7 @@ gacarrere, puis le code et la mesure.
 
 ## Pistes de conception (à discuter avant d'approfondir, détail dans CONCEPTION.md)
 
-- [ ] Niveaux faits main, chacun avec un objectif ; le monde sans bord en mode libre ou niveau du jour (§1)
+- [ ] Niveaux faits main, chacun avec un objectif ; le monde sans bord en mode libre (§1)
 - [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces (§1)
 - [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps (§1)
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue (§1)
@@ -55,6 +55,11 @@ gacarrere, puis le code et la mesure.
 - [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan (§5)
 - [ ] Caméra face à des niveaux plus grands que l'écran (§5)
 - [ ] Écrans hors jeu : liste des niveaux, fin de niveau, pause (§5)
+- [ ] Niveaux à menace, parmi les autres : tenir une minute face à l'onde de supernova ; faire X sauts sur une
+  carte semée de trous noirs, mortels, à vraies trajectoires (origine : gacarrere, 7 déc.)
+- [ ] Variété des planètes : tailles, planètes qui bougent… (origine : 7 déc.)
+- [ ] Son : Web Audio généré, hauteur liée à la vitesse, gamme pour les étoiles (origine : 7 déc.)
+- [ ] Contrôle au clavier et accessibilité : jouer, relancer, naviguer dans les menus sans souris (origine : 7 déc.)
 
 ## Améliorations
 
@@ -66,4 +71,4 @@ gacarrere, puis le code et la mesure.
 
 ## Pistes long terme
 
-- [ ] [S] Niveau du jour, pause, délai avant relance (origine : revue du 1er déc.)
+- [ ] [S] Pause, délai avant relance (origine : revue du 1er déc.)
