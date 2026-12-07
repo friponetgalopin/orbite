@@ -46,8 +46,17 @@ gacarrere, puis le code et la mesure.
   dans le jeu (origine : gacarrere, 7 déc.)
 - [ ] Carte de la galaxie au menu principal, découverte au fil des niveaux : planètes déjà accrochées sur le
   total ; plus tard, des planètes rares à collectionner (secondaire)
-- [ ] Niveau = un objectif dans une galaxie, après le décollage. Commencer par un seul type (s'accrocher à la
-  planète cible, déjà codé), mais il en faudra beaucoup d'autres : en dresser le catalogue
+- [ ] Niveau = un objectif dans une galaxie, après le décollage. Catalogue retenu le 7 déc. :
+  - atteindre : la planète cible (codé) ; une tournée de cibles dans l'ordre ; un aller-retour
+  - explorer : s'accrocher à N planètes différentes
+  - parcours : passer dans des anneaux ; ramasser des étoiles
+  - vitesse : franchir une porte au-dessus d'une vitesse ; atteindre une vitesse ; la tenir un temps donné
+  - orbites : 3 tours accroché sans lâcher ; frôler une planète sans s'y accrocher
+  - contraintes, combinables avec tout objectif : planètes interdites ; planètes instables (3 s accroché au
+    plus) ; trou en un (un seul décollage)
+  - menaces : tenir une minute face à l'onde de supernova ; X sauts parmi des trous noirs mortels
+- [ ] À discuter : trouver une planète cachée (signalée de loin) ; arriver doucement sur une planète (il faut
+  pouvoir se poser)
 - [ ] Fiche de fin de niveau : sauts, vitesse max, vitesse min, temps pour valider…, et une note en étoiles
   calculée à partir de ces stats
 - [ ] Mort selon le niveau : certains niveaux en ont (menaces, bord de galaxie) ; retour au décollage = mort de

@@ -17,6 +17,12 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Catalogue des objectifs (gacarrere + Claude)
+
+- Décision (gacarrere), sur une liste de 19 objectifs proposée par Claude : 16 retenus (voir TODO.md), deux à
+  discuter (planète cachée, arriver doucement), un écarté : la cible qui se déplace (« bof »).
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Galaxies finies (gacarrere)
 
 - Décision (gacarrere) : retour sur « quasi sans bord » : une galaxie est finie et limitée, pour que le joueur
