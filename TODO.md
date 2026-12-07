@@ -18,16 +18,15 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 Méthode décidée le 7 déc. : un document court par chantier (règles, chiffres visés, mesures), tranché par
 gacarrere, puis le code et la mesure.
 
-- [ ] [M] Porter les parties « Ressenti » et « Cible » du banc (vitesse après une plongée, planètes atteignables,
-  joueur idéal et fenêtre de lâcher, ~4 min) : à faire avant le premier changement de physique (origine :
-  raccourci du portage)
+- [x] [M] Porter les parties « Ressenti » et « Cible » du banc : `uv run banc`, ~40 s (origine : raccourci du
+  portage)
 - [ ] [M] Gravité : traiter les questions ouvertes de la passation, une seule à la fois, comparée à l'état précédent
   (origine : passation d'orbit-hopper, §9, 7 déc.) :
   1. vitesse ressentie comme aléatoire : ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain,
      rien n'indique le bon moment (piste non validée : repère visuel du point proche) ;
   2. orbites longues : accroche à 20 rayons, tour de 17 à 20 s (plafonner la durée du tour : refusé) ;
   3. 96 % d'orbites ovales ; fréquence des orbites cassées jamais mesurée ;
-  4. banc de ~4 min (joueur idéal) : à accélérer s'il sert souvent.
+  4. ~~banc de ~4 min~~ : 38 s une fois porté dans Chromium, réglé.
 - [ ] [L] Boucle de jeu : document puis prototype — objectif d'une partie, défaite ou pression (onde de supernova,
   trous noirs), durée visée, tenir 10 minutes (origine : 7 déc., plan du 2 déc.)
 - [ ] [L] Score et récompense : document puis prototype — combo de planètes, frôlements, étoiles, multiplicateur

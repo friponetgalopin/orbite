@@ -19,6 +19,7 @@ fmt    = "app.tasks:fmt"     # formatage + corrections automatiques
 shot   = "app.tasks:shot"    # captures 390×844 et 1280×800 dans shots/
 vendor = "app.tasks:vendor"  # télécharge / vérifie les libs figées (vendor.toml)
 icons  = "app.tasks:icons"   # génère les icônes PNG depuis app/static/icons/icon.svg
+banc   = "app.tasks:banc"    # mesures de ressenti du jeu (tests/banc.js), ~40 s
 
 [dependency-groups]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.8", "playwright>=1.48"]

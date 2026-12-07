@@ -23,6 +23,7 @@ La base SQLite est dans `data/`, créé au premier lancement : le supprimer repa
 |---|---|
 | `uv run check` | lint + tests, exactement ce que lance la CI ; un `git push` est refusé s'il échoue |
 | `uv run shot` | captures 390×844 et 1280×800 dans `shots/` (la première fois : `uv run playwright install chromium`) |
+| `uv run banc` | mesures de ressenti du jeu (vitesses, capture, joueur idéal) dans Chromium, ~40 s ; à lancer avant et après tout changement de physique |
 | `uv run vendor` | télécharge et vérifie les libs JS listées dans `vendor.toml` |
 | `git push` sur `main` | vérifie puis met en ligne (STACK.md §13) |
 

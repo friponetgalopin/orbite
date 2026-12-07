@@ -144,3 +144,19 @@ def icons() -> None:
             page.close()
             print(f"  app/static/icons/{name}")
         browser.close()
+
+
+def banc() -> None:
+    """uv run banc → mesures de ressenti du jeu (tests/banc.js), dans Chromium, en moins d'une minute."""
+    from playwright.sync_api import sync_playwright
+
+    source = (ROOT / "tests/banc.js").read_text()
+    with _server() as url, sync_playwright() as p:
+        browser = _browser(p)
+        page = browser.new_page()
+        page.goto(url + "/", wait_until="networkidle")
+        mods = '["gravite", "monde", "orbite", "physique"].map((m) => import("/static/js/orbite/" + m + ".js"))'
+        lignes = page.evaluate(f"async () => ({source}\n)(Object.assign({{}}, ...(await Promise.all({mods}))))")
+        browser.close()
+    print("\n".join(lignes))
+    sys.exit(1 if any(ligne.startswith("ÉCHEC") for ligne in lignes) else 0)

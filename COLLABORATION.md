@@ -17,6 +17,25 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — Banc de ressenti porté (Claude)
+
+- Fait : `uv run banc` ouvre la page dans Chromium et exécute `tests/banc.js` sur les vrais modules du jeu
+  (rien d'écrit, rien d'envoyé ; résultat affiché dans le terminal, code de sortie 1 si une vérification échoue) :
+  ```
+  uv run banc → serveur local → Chromium → import des 4 modules de physique → tests/banc.js → texte
+  ```
+  Parties reprises du banc d'orbit-hopper : ressenti (plongée), planètes atteignables, capture, joueur idéal et
+  fenêtre de lâcher. Partie ajoutée : distribution des vitesses (joueur au hasard, chercheur de vitesse).
+  Durée : 38 s (le banc d'origine prenait ~4 min sous Node).
+- Vérifié : sur l'état de référence, les chiffres du rapport sont retrouvés (joueur idéal 12/12, médiane 2 sauts,
+  max 4 ; fenêtre de lâcher médiane 680 ms ; 10 planètes atteignables en un saut ; 188 → 298 → 221 px/s ;
+  point le plus éloigné médiane 9,7 rayons). Écart volontaire : le joueur idéal remet aussi à jour les planètes
+  actives quand il revient en arrière.
+- Décision : le banc n'est pas dans `uv run check` (40 s à chaque push) ; il se lance avant et après chaque
+  changement de physique.
+- À suivre : bornes de vitesse → TODO.md
+
+
 ## 2026-12-07 — Ouverture de la réflexion sur le concept (gacarrere + Claude)
 
 - Décision (gacarrere) : pas de documentation hors du template, pour ne pas se perdre. CONCEPTION.md et
