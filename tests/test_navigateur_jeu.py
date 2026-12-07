@@ -1,5 +1,6 @@
-"""Règles du jeu (app/static/js/orbite/), testées dans Chromium : les modules JS sont importés dans la page
-et chaque test renvoie des valeurs que Python vérifie. Reprend les tests Vitest d'orbit-hopper."""
+"""Physique du bac à sable (app/static/js/orbite/), testée dans Chromium : les modules sont importés dans la page,
+chaque test exécute un morceau du banc d'origine (orbit-hopper, prototypes/bac-a-sable-banc.mjs, partie
+« Cohérence ») et renvoie des nombres que Python vérifie, avec les mêmes seuils que le banc."""
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -22,199 +23,233 @@ def page():
 
 
 def run(page, body: str):
-    """Exécute `body` (corps d'une fonction async) avec les modules rng, physics, level et game en portée."""
+    """Exécute `body` (corps d'une fonction async) avec la physique en portée sous le nom P, comme dans le banc."""
     return page.evaluate(
         f"""async () => {{
-            const [rng, physics, level, game] = await Promise.all(
-                ["rng", "physics", "level", "game"].map((m) => import("{JS}" + m + ".js")));
-            const {{ createRng }} = rng;
-            const {{ distance, orbitPosition, launchVelocity, isInsideOrbit, angleFrom }} = physics;
-            const {{ firstPlanet, nextPlanet, WORLD_WIDTH }} = level;
-            const {{ Game, LAUNCH_SPEED, MAX_FLIGHT_TIME }} = game;
-            const planet = (x, y) => ({{ x, y, radius: 20, orbitRadius: 60, angularSpeed: 2, hue: 0 }});
-            // Partie avec deux planètes alignées verticalement, joueur en vol de 0 vers 1.
-            const flyingGame = (vel = {{ x: 0, y: -LAUNCH_SPEED }}) => {{
-                const g = new Game(1);
-                g.phase = "playing";
-                g.planets = [planet(240, 0), planet(240, -250)];
-                g.stars = [];
-                g.player = {{ mode: "flight", from: 0, pos: {{ x: 240, y: -60 }}, vel, time: 0 }};
-                return g;
-            }};
-            const generate = (seed, count) => {{
-                const r = createRng(seed);
-                const ps = [firstPlanet()];
-                for (let i = 1; i < count; i++) ps.push(nextPlanet(r, ps[i - 1], i));
-                return ps;
-            }};
+            const mods = await Promise.all(
+                ["gravite", "monde", "orbite", "physique"].map((m) => import("{JS}" + m + ".js")));
+            const P = Object.assign({{}}, ...mods);
+            const DT = P.PHYS.dt;
+            const run = (m, s) => {{ for (let t = 0; t < s; t += DT) P.pas(m); }};
+            const seule = (cfg) => P.creerMonde(1, cfg, [P.planete(0, 0, 30, 0)]);
             {body}
         }}"""
     )
 
 
 def test_page_sans_erreur(page):
-    assert page.locator("canvas#jeu").is_visible()
+    assert page.locator("canvas#cv").is_visible()
+    assert page.locator("#set").is_hidden()
     assert page.errors == []
 
 
-# ——— rng et physique ———
-
-
-def test_rng_deterministe_et_dans_0_1(page):
-    a, b, vals = run(
-        page,
-        """const a = createRng(123), b = createRng(123), r = createRng(7);
-        return [[a(), a(), a()], [b(), b(), b()], Array.from({ length: 1000 }, r)];""",
+def test_tenir_puis_lacher_sur_l_orbite_de_depart(page):
+    """Chiffres du journal (3 déc.) : depuis l'orbite de départ, 188 px/s, 298 sur le cercle tenu, 221 une fois sorti."""
+    depart, info = run(
+        page, "const m = P.creerMonde(1); const v0 = P.vitesse(m); P.appuyer(m); run(m, 0.5); return [v0, P.lacher(m)];"
     )
-    assert a == b
-    assert all(0 <= v < 1 for v in vals)
+    assert round(depart) == 188
+    assert round(info["v"]) == 298 and round(info["sortie"]) == 221
 
 
-def test_position_sur_orbite(page):
-    pos, angle = run(
+def test_vol_libre_energie_conservee(page):
+    orbite, monde = run(
         page,
-        """const p = { x: 100, y: 100, radius: 20, orbitRadius: 50, angularSpeed: 2, hue: 0 };
-        const pos = orbitPosition(p, 0);
-        return [pos, angleFrom(p, pos)];""",
+        """const m = seule({}); const E0 = P.energie(m); let pire = 0;
+        for (let t = 0; t < 60; t += DT) { P.pas(m); pire = Math.max(pire, Math.abs(P.energie(m) / E0 - 1)); }
+        let pire2 = 0;
+        for (let i = 0; i < 200; i++) {
+            const w = P.creerMonde(1); const a = (i / 200) * 2 * Math.PI, v = 150 + (i % 7) * 90;
+            w.joueur.vx = Math.cos(a) * v; w.joueur.vy = Math.sin(a) * v;
+            const E = P.energie(w), ech = Math.abs(E) + v * v;
+            for (let t = 0; t < 6; t += DT) { P.pas(w); if (w.chocs) break; pire2 = Math.max(pire2, Math.abs(P.energie(w) - E) / ech); }
+        }
+        return [pire, pire2];""",
     )
-    assert pos == {"x": 150, "y": 100}
-    assert angle == pytest.approx(0)
+    assert orbite < 1e-3  # orbite de départ, 60 s
+    assert monde < 2e-3  # 200 lancers de 6 s dans le vrai monde
 
 
-def test_lancement_tangent_dans_le_sens_de_rotation(page):
-    for radial, norme, avance in run(
+def test_gravite_renforcee_suit_la_formule(page):
+    for pire, err in run(
         page,
-        """const p = { x: 100, y: 100, radius: 20, orbitRadius: 50, angularSpeed: 2, hue: 0 };
-        return [0, 1, 2.5, -2].map((angle) => {
-            const pos = orbitPosition(p, angle), v = launchVelocity(p, angle, 400);
-            const ahead = orbitPosition(p, angle + p.angularSpeed * 1e-3);
-            return [(pos.x - p.x) * v.x + (pos.y - p.y) * v.y, Math.hypot(v.x, v.y),
-                    (ahead.x - pos.x) * v.x + (ahead.y - pos.y) * v.y];
+        """return [1.5, 2.5, 4].map((k) => {
+            const m = seule({ action: 'gravite', k }); const p = m.planetes[0];
+            const r0 = P.distance(m, p), v0 = P.vitesse(m);
+            P.appuyer(m); const E0 = P.energie(m); let pire = 0;
+            while (P.distance(m, p) > 1.4 * p.R && m.t < 5) { P.pas(m); pire = Math.max(pire, Math.abs(P.energie(m) / E0 - 1)); }
+            const r1 = P.distance(m, p); P.lacher(m);
+            const attendu = Math.sqrt(v0 * v0 + 2 * (k - 1) * p.mu * (1 / r1 - 1 / r0));
+            let vR0 = NaN; for (let t = 0; t < 5; t += DT) { P.pas(m); if (P.distance(m, p) >= r0) { vR0 = P.vitesse(m); break; } }
+            return [pire, Math.abs(vR0 / attendu - 1)];
         });""",
     ):
-        assert radial == pytest.approx(0, abs=1e-6)  # perpendiculaire au rayon
-        assert norme == pytest.approx(400)
-        assert avance > 0
+        assert pire < 1e-3 and err < 5e-3
 
 
-def test_rotation_negative_inverse_le_lancement(page):
-    v1, v2 = run(
+def test_corde_conserve_le_moment_cinetique(page):
+    for pire, err in run(
         page,
-        """const p = { x: 0, y: 0, radius: 20, orbitRadius: 50, angularSpeed: 2, hue: 0 };
-        return [launchVelocity(p, 0, 1).y, launchVelocity({ ...p, angularSpeed: -2 }, 0, 1).y];""",
-    )
-    assert v2 == pytest.approx(-v1)
+        """return [60, 120, 240].map((tr) => {
+            const m = seule({ action: 'corde', treuil: tr }); const p = m.planetes[0];
+            const v0 = P.vitesse(m); P.appuyer(m); const L0 = m.prise.L;
+            const h0 = m.joueur.x * m.joueur.vy - m.joueur.y * m.joueur.vx; let pire = 0;
+            while (m.prise.L > m.prise.p.R + 12 && m.t < 10) { P.pas(m); pire = Math.max(pire, Math.abs((m.joueur.x * m.joueur.vy - m.joueur.y * m.joueur.vx) / h0 - 1)); }
+            const L = P.distance(m, p), j = m.joueur, vt = Math.abs(j.x * j.vy - j.y * j.vx) / L;
+            return [pire, Math.abs(vt / (v0 * L0 / L) - 1)];
+        });""",
+    ):
+        assert pire < 5e-3 and err < 5e-3
 
 
-def test_champ_de_capture(page):
-    dedans, dehors = run(
+def test_contacts_gardent_la_vitesse(page):
+    for chocs, err in run(
         page,
-        """const p = { x: 100, y: 100, radius: 20, orbitRadius: 50, angularSpeed: 2, hue: 0 };
-        return [isInsideOrbit({ x: 140, y: 100 }, p), isInsideOrbit({ x: 151, y: 100 }, p)];""",
-    )
-    assert dedans and not dehors
+        """return ['rebond', 'glisse'].map((choc) => {
+            const m = seule({ choc });
+            m.joueur.x = 0; m.joueur.y = -60; m.joueur.vx = 120; m.joueur.vy = 500;
+            let vAvant = 0; while (!m.chocs && m.t < 2) { vAvant = P.vitesse(m); P.pas(m); }
+            return [m.chocs, Math.abs(P.vitesse(m) / vAvant - 1)];
+        });""",
+    ):
+        assert chocs > 0 and err < 0.01
 
 
-# ——— génération de niveau ———
-
-
-def test_niveau_reproductible(page):
-    assert run(page, "return JSON.stringify(generate(99, 20)) === JSON.stringify(generate(99, 20));")
-
-
-def test_planetes_empilees_dans_l_ecran_sans_chevauchement(page):
-    largeur, planetes = run(page, "return [WORLD_WIDTH, generate(5, 100)];")
-    for prev, p in zip(planetes, planetes[1:], strict=False):
-        assert p["y"] < prev["y"]
-        assert p["x"] - p["orbitRadius"] >= 0 and p["x"] + p["orbitRadius"] <= largeur
-        assert ((p["x"] - prev["x"]) ** 2 + (p["y"] - prev["y"]) ** 2) ** 0.5 > p["orbitRadius"] + prev["orbitRadius"]
-
-
-def test_chaque_saut_est_faisable(page):
-    """Pour chaque paire de planètes, simule les 360 angles de lancement : au moins un doit atteindre l'orbite."""
-    impossibles = run(
+def test_trajectoire_predite_est_la_vraie(page):
+    pire = run(
         page,
-        """const reachable = (a, b) => {
-            for (let k = 0; k < 360; k++) {
-                const angle = (k / 360) * Math.PI * 2;
-                let pos = orbitPosition(a, angle);
-                const v = launchVelocity(a, angle, LAUNCH_SPEED);
-                for (let t = 0; t < MAX_FLIGHT_TIME; t += 1 / 120) {
-                    pos = { x: pos.x + v.x / 120, y: pos.y + v.y / 120 };
-                    if (pos.x < -40 || pos.x > WORLD_WIDTH + 40) break;
-                    if (distance(pos, b) <= b.orbitRadius) return true;
-                }
-            }
-            return false;
-        };
-        const ko = [];
-        for (const seed of [1, 2, 3, 42, 2026]) {
-            const ps = generate(seed, 60);
-            for (let i = 1; i < ps.length; i++) if (!reachable(ps[i - 1], ps[i])) ko.push(`graine ${seed}, saut ${i}`);
+        """let pire = 0;
+        for (const cfg of [{ action: 'gravite' }, { action: 'corde' }]) for (let d = 0.1; d < 1.2; d += 0.1) {
+            const m = P.creerMonde(1, cfg); P.appuyer(m); run(m, d);
+            const pts = P.prediction(m); P.lacher(m);
+            for (let i = 0; i < pts.length; i += 2) { P.pas(m); if (m.chocs) break; pire = Math.max(pire, Math.hypot(m.joueur.x - pts[i], m.joueur.y - pts[i + 1])); }
         }
-        return ko;""",
+        return pire;""",
     )
-    assert impossibles == []
+    assert pire < 0.5
 
 
-def test_rotation_accelere_avec_la_progression(page):
-    debut, fin = run(
+def test_orbite_imposee_exacte(page):
+    """Kepler pur (loin = 1), 800 appuis : pas de saut, trajectoire = ellipse, jamais sous la surface, sens gardé."""
+    r = run(
         page,
-        """const ps = generate(8, 60);
-        const avg = (xs) => xs.reduce((s, p) => s + Math.abs(p.angularSpeed), 0) / xs.length;
-        return [avg(ps.slice(1, 10)), avg(ps.slice(40))];""",
+        """let saut = 0, ecartR = 0, ecartE = 0, sous = 0, sens = 0, cercles = 0;
+        for (const taille of ['distance', 'vitesse']) for (let i = 0; i < 400; i++) {
+            const m = seule({ action: 'orbite', taille, loin: 1 }); const p = m.planetes[0];
+            const ang = (i / 400) * 2 * Math.PI, d = (1.3 + (i % 9) * 0.8) * p.R, v = 80 + (i % 13) * 40, dir = ((i * 37) % 360) * Math.PI / 180;
+            m.joueur.x = Math.cos(ang) * d; m.joueur.y = Math.sin(ang) * d; m.joueur.vx = Math.cos(dir) * v; m.joueur.vy = Math.sin(dir) * v;
+            const x0 = m.joueur.x, y0 = m.joueur.y, h0 = x0 * m.joueur.vy - y0 * m.joueur.vx;
+            P.appuyer(m); const o = m.prise;
+            saut = Math.max(saut, Math.hypot(m.joueur.x - x0, m.joueur.y - y0));
+            if (Math.sign(m.joueur.x * m.joueur.vy - m.joueur.y * m.joueur.vx) !== Math.sign(h0 || 1)) sens++;
+            const K = o.K, E0 = 0.5 * P.vitesse(m) ** 2 - K / P.distance(m, p);
+            let rmin = Infinity, rmax = 0;
+            for (let t = 0; t < 4; t += DT) { P.pas(m); if (!m.prise) break; const r = P.distance(m, p); rmin = Math.min(rmin, r); rmax = Math.max(rmax, r); ecartE = Math.max(ecartE, Math.abs((0.5 * P.vitesse(m) ** 2 - K / r) / E0 - 1)); }
+            if (rmin < o.a * (1 - o.e) * (1 - 1e-9) || rmax > o.a * (1 + o.e) * (1 + 1e-9)) ecartR++;
+            if (rmin < p.R + 3) sous++;
+        }
+        for (const d of [1.5, 3, 6]) { const m = seule({ action: 'orbite' }); const p = m.planetes[0]; m.joueur.x = 0; m.joueur.y = -d * p.R; m.joueur.vx = 300; m.joueur.vy = 0; P.appuyer(m); if (m.prise.e < 1e-9) cercles++; }
+        return { saut, ecartR, ecartE, sous, sens, cercles };""",
     )
-    assert fin > debut
+    assert r["saut"] < 1e-6
+    assert r["ecartE"] < 1e-9 and r["ecartR"] == 0
+    assert r["sous"] == 0 and r["sens"] == 0
+    assert r["cercles"] == 3  # arrivée perpendiculaire = orbite ronde
 
 
-# ——— règles de la partie ———
-
-
-def test_demarre_en_attente_puis_se_lance(page):
-    avant, apres = run(
+def test_ralentissement_au_loin(page):
+    """Même ovale, vitesse = v_accroche·(v_Kepler/v_accroche)^loin, durée du tour conforme."""
+    for hors, ecart_v, ecart_t in run(
         page,
-        """const g = new Game(1);
-        const avant = [g.phase, g.player.mode, g.lives, g.planets.length];
-        g.action();
-        return [avant, [g.phase, g.player.mode, g.events]];""",
-    )
-    assert avant[:3] == ["ready", "orbit", 3] and avant[3] > 5
-    assert apres == ["playing", "flight", ["launch"]]
+        """return [0.5, 0].map((loin) => {
+            let horsOvale = 0, ecartV = 0, ecartT = 0;
+            for (let i = 0; i < 60; i++) {
+                const m = seule({ action: 'orbite', loin }); const p = m.planetes[0];
+                const ang = (i / 60) * 2 * Math.PI, d = (2 + (i % 7) * 2.5) * p.R, v = 120 + (i % 5) * 60, dir = ang + Math.PI / 2 + 0.2 + (i % 4) * 0.25;
+                m.joueur.x = Math.cos(ang) * d; m.joueur.y = Math.sin(ang) * d; m.joueur.vx = Math.cos(dir) * v; m.joueur.vy = Math.sin(dir) * v;
+                P.appuyer(m); const o = m.prise;
+                const b = o.a * Math.sqrt(1 - o.e * o.e), cw = Math.cos(o.w), sw = Math.sin(o.w);
+                let tour = 0, angPrec = Math.atan2(m.joueur.y, m.joueur.x), tFin = NaN;
+                for (let t = 0; t < o.periode * 1.2 + 1; t += DT) {
+                    P.pas(m); if (!m.prise) break;
+                    const X = m.joueur.x - p.x, Y = o.sens * (m.joueur.y - p.y), xp = X * cw + Y * sw, yp = -X * sw + Y * cw;
+                    horsOvale = Math.max(horsOvale, Math.abs(((xp + o.a * o.e) / o.a) ** 2 + (yp / b) ** 2 - 1));
+                    const r = Math.hypot(X, Y), vk = Math.sqrt(o.K * (2 / r - 1 / o.a)), vAtt = o.vRef * (vk / o.vRef) ** loin;
+                    ecartV = Math.max(ecartV, Math.abs(P.vitesse(m) / vAtt - 1));
+                    const an = Math.atan2(m.joueur.y, m.joueur.x); let da = an - angPrec; da -= 2 * Math.PI * Math.round(da / (2 * Math.PI)); tour += Math.abs(da); angPrec = an;
+                    if (tour >= 2 * Math.PI && !Number.isFinite(tFin)) tFin = m.t;
+                }
+                if (Number.isFinite(tFin)) ecartT = Math.max(ecartT, Math.abs(tFin / o.periode - 1));
+            }
+            return [horsOvale, ecartV, ecartT];
+        });""",
+    ):
+        assert hors < 1e-6 and ecart_v < 1e-6 and ecart_t < 5e-3
 
 
-def test_capture_et_points(page):
-    player, score, events = run(page, "const g = flyingGame(); g.update(0.5); return [g.player, g.score, g.events];")
-    assert player["mode"] == "orbit" and player["planet"] == 1
-    assert score == 10 and "capture" in events
-
-
-def test_etoile_ramassee(page):
-    taken, score = run(
+def test_s_accrocher_ne_ralentit_jamais(page):
+    n, ralentis = run(
         page,
-        """const g = flyingGame(); g.stars = [{ x: 240, y: -120, taken: false }];
-        g.update(0.5); return [g.stars[0].taken, g.score];""",
+        """let ralentis = 0, n = 0;
+        for (const d of [1.5, 3, 6, 9, 14, 19]) for (const v of [60, 120, 200, 300, 450, 700]) for (let k = 0; k < 24; k++) {
+            const m = seule({ action: 'orbite' }); const a = (k / 24) * 2 * Math.PI, dir = a + 1.2 + (k % 5) * 0.3;
+            m.joueur.x = Math.cos(a) * d * 30; m.joueur.y = Math.sin(a) * d * 30; m.joueur.vx = Math.cos(dir) * v; m.joueur.vy = Math.sin(dir) * v;
+            if (!P.appuyer(m)) continue; n++; if (P.vitesse(m) < v * (1 - 1e-9)) ralentis++;
+        }
+        return [n, ralentis];""",
     )
-    assert taken and score == 10 + 5
+    assert n > 800 and ralentis == 0
 
 
-def test_sortie_d_ecran_coute_une_vie(page):
-    lives, player, events = run(
+def test_zones_mortes_de_l_accroche(page):
+    """Accroche à 20 rayons : moins de 10 % d'un carré de 16 000 px sans planète à accrocher (3 mondes)."""
+    for part in run(
         page,
-        "const g = flyingGame({ x: LAUNCH_SPEED, y: 0 }); g.update(1); return [g.lives, g.player, g.events];",
-    )
-    assert lives == 2 and player["mode"] == "orbit" and player["planet"] == 0 and "lost" in events
+        """return [1, 2, 3].map((seed) => {
+            const m = P.creerMonde(seed); let hors = 0, n = 0;
+            for (let x = -8000; x <= 8000; x += 80) for (let y = -8000; y <= 8000; y += 80) {
+                n++; m.joueur.x = x; m.joueur.y = y; P.actualiserMonde(m); if (!P.planeteProche(m)) hors++;
+            }
+            return hors / n;
+        });""",
+    ):
+        assert part < 0.1
 
 
-def test_fin_de_partie_puis_rejouer(page):
-    fin, rejoue = run(
+def test_monde_sans_bord_espacement_et_cibles(page):
+    trop_pres, hors_fourchette, deborde = run(
         page,
-        """const g = flyingGame({ x: LAUNCH_SPEED, y: 0 }); g.lives = 1; g.update(1);
-        const fin = [g.phase, g.events]; g.action();
-        return [fin, [g.phase, g.lives, g.score]];""",
+        """let tropPres = 0, sansCible = 0, deborde = 0;
+        for (const seed of [1, 2, 3]) {
+            const m = P.creerMonde(seed); const tous = [];
+            for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) tous.push(...P.planetesZone(m, i, j));
+            for (const a of tous) for (const b of tous) {
+                if (b === a) continue; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 1500) continue;
+                if (d < Math.max(3 * a.R + 9 * b.R, 3 * b.R + 9 * a.R) + 20) tropPres++;
+            }
+            let ici = m.p0;
+            for (let k = 0; k < 60; k++) {
+                const c = m.cible, d = Math.hypot(c.x - ici.x, c.y - ici.y);
+                if (d < P.CIBLE.min || d > P.CIBLE.max) { sansCible++; deborde = Math.max(deborde, P.CIBLE.min - d, d - P.CIBLE.max); }
+                m.joueur.x = c.x; m.joueur.y = c.y - 3 * c.R; P.actualiserMonde(m); m.visitees.add(c); ici = c; m.cible = P.choisirCible(m, c);
+            }
+        }
+        return [tropPres, sansCible, deborde];""",
     )
-    assert fin[0] == "over" and "gameover" in fin[1]
-    assert rejoue == ["playing", 3, 0]
+    assert trop_pres == 0
+    assert hors_fourchette <= 5 and deborde < 300  # 180 cibles d'affilée dans 1 000–1 600 px
 
 
-def test_pas_de_points_sur_une_planete_deja_atteinte(page):
-    assert run(page, "const g = flyingGame(); g.highest = 1; g.update(0.5); return g.score;") == 0
+def test_depart_stable(page):
+    """Sans rien faire, on reste 60 s sur l'orbite de départ (rayon à ±2 %), dans 100 mondes."""
+    stables = run(
+        page,
+        """let stables = 0;
+        for (let s = 1; s <= 100; s++) {
+            const m = P.creerMonde(s); const p = m.p0; let mn = Infinity, mx = 0;
+            for (let t = 0; t < 60; t += DT) { P.pas(m); const r = P.distance(m, p); mn = Math.min(mn, r); mx = Math.max(mx, r); }
+            if (mn > 0.98 * 3 * p.R && mx < 1.02 * 3 * p.R) stables++;
+        }
+        return stables;""",
+    )
+    assert stables == 100

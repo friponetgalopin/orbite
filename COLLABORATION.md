@@ -17,26 +17,75 @@ Format d'une entrée :
 
 <!-- entrées -->
 
-## 2026-12-07 — Reprise du jeu orbit-hopper (Claude)
+## 2026-12-07 — Portage du bac à sable de gravité (Claude)
 
-- Fait : le jeu d'orbit-hopper (commit ffff9ab) est la page d'accueil. Les 6 modules TypeScript sont réécrits en
-  modules JS natifs dans `app/static/js/orbite/` (rng, physics, level, game, render, main), chargés par
-  `index.html` via `<script type="module">`. Règles, constantes et rendu identiques ; seul le titre affiché passe
-  à « Orbite ». Record dans `localStorage` (clé `orbite:best`) : aucune donnée côté serveur, aucune table.
-- Décision : JS natif plutôt que garder TypeScript + Vite — STACK.md §1.2 interdit Node et le build, et le
-  déploiement commun attend une app uv. Écarté : copier le projet tel quel.
-- Décision : les 16 tests Vitest deviennent `tests/test_navigateur_jeu.py` : pytest lance le serveur, ouvre la page dans
-  Chromium (Playwright, déjà là pour `uv run shot`), importe les modules et vérifie les mêmes propriétés, dont
-  « chaque saut généré est faisable ». Écarté : réécrire la logique en Python (deux versions qui divergent).
-  Conséquence : `uv run check` a besoin de Chromium, comme `uv run shot` ; le fichier s'appelle
-  `test_navigateur_*.py` pour que la CI commune installe Chromium.
-- Décision : design repris du jeu (nuit #0b1020, texte #e6ecff, secondaire #8a94b8, orbites #7cccff, joueur
-  #ffb547, vies #ff6b81), Inter pour le texte du canvas. Le canvas est l'écran entier ; pas d'autre écran.
-- Question ouverte : auteur et public du pitch (brouillon de Claude), à confirmer. « Fini quand » fixé :
-  on peut jouer 10 minutes au jeu.
+- Fait : la page d'accueil est le bac à sable d'orbit-hopper, version `95cfb27` (4 déc., monde sans bord sans
+  grille). Les 586 lignes de `prototypes/bac-a-sable.html` deviennent des modules JS natifs dans
+  `app/static/js/orbite/` :
+  ```
+  gravite.js   loi 1/r² à portée 5→9 rayons, masses, potentiel        ┐
+  monde.js     monde par zones de 1 000 px, planète cible              │ physique, recopiée
+  orbite.js    orbite imposée (Kepler), ralentissement au loin         │ ligne pour ligne
+  physique.js  pas de 1/480 s (Verlet), appuyer / lâcher, contacts     ┘
+  rendu.js     dessin canvas          main.js  entrées, Réglages, boucle
+  ```
+  Aucune donnée côté serveur ; les réglages restent dans le navigateur (`localStorage`, clé `orbite-bac-cfg5`,
+  la même que le prototype). Vérifié dans Chromium : tenir 0,5 s depuis le départ donne 188 → 298 px/s, 221 une
+  fois sorti, les chiffres du rapport.
+- Décision : la physique est recopiée sans retouche (seuls les `export` et `import` changent), pour que le
+  ressenti soit exactement celui de `95cfb27`. Le menu Réglages (orbite / gravité ×k / corde, curseurs) est gardé :
+  c'est un bac à sable. Deux retouches d'interface : les `style=` du gabarit deviennent des classes (CSP), et
+  Espace sur un bouton du menu ne déclenche plus une prise.
+- Décision : la partie « Cohérence » du banc (`bac-a-sable-banc.mjs`) devient `tests/test_navigateur_jeu.py`
+  (13 tests, 6 s, mêmes seuils), lancé par `uv run check`. Les parties « Ressenti » et « Cible » (joueur idéal,
+  ~4 min) ne sont pas portées → TODO.md.
+- Erreur corrigée : le premier portage du jour partait de `main` d'orbit-hopper, l'ancien jeu « Orbit Hopper »
+  (montée verticale), sans regarder les branches. Il est remplacé ; son entrée est retirée de ce journal.
+- Décision : le rapport d'orbit-hopper est recopié tel quel dans HISTORIQUE.md (figé). Les règles de travail qui
+  en sortent valent ici :
+  - toute modification de la physique se compare à la version de référence, un seul réglage à la fois ;
+  - mesurer ce que le joueur ressent (vitesse gagnée, à l'écran), pas seulement « jamais bloqué » ;
+  - ne rien montrer sans l'avoir passé au banc, mais le banc ne remplace pas l'essai en jouant ;
+  - garder la portée limitée de la gravité (planètes fixes + portée infinie = orbites instables).
+- Question ouverte : verdict sur le monde sans grille (`95cfb27`), jamais donné. Auteur et public du pitch.
 - À suivre : → TODO.md
 
 ## 2026-12-07 — Création
 
 - Projet `orbite` initialisé depuis friponetgalopin/boilerplate v1.5.2, domaine `orbite.ebgn.fr`.
 
+## 2026-12-04 — Monde sans bord, sans grille (gacarrere + Claude, dans orbit-hopper)
+
+- Fait : planète cible à 1 000–1 600 px avec flèche hors écran ; réglage « ralentissement au loin » (50 % par
+  défaut) ; monde sans bord généré par zones, d'abord en grille (`eb76569`, refusé : « t'as abusé »), puis sans
+  grille (`95cfb27`). Banc 23/23.
+- Décision : la longueur des orbites lointaines vient de leur taille, pas du ralentissement ; plafonner la durée
+  du tour a été refusé.
+- Détail et mesures : HISTORIQUE.md, §8 bis, fin.
+
+## 2026-12-03 — Repartir d'une gravité cohérente (gacarrere + Claude, dans orbit-hopper)
+
+- Fait : bac à sable (`prototypes/bac-a-sable.html`) et son banc ; essais gravité ×k, corde, orbite imposée,
+  treuil, monde dense.
+- Décision : on arrête d'empiler des règles ; objectif unique, une gravité cohérente (chaque changement de vitesse
+  s'explique par une seule loi) et jouable. Rien au-delà de la gravité pour l'instant.
+- Décision : version de référence `c0cce96` (« super, j'aime beaucoup beaucoup ») : orbite imposée en mode
+  distance, attraction ×2,5, accroche à 20 rayons, s'accrocher ne ralentit jamais, monde de 28 planètes. Écartés :
+  monde dense, corde à toute distance, treuil (« ont fait régresser »).
+- Détail et mesures : HISTORIQUE.md, §8 bis.
+
+## 2026-12-02 — Étude mesurée de la gravité, v1 puis v2 « Fronde » (gacarrere + Claude, dans orbit-hopper)
+
+- Fait : modèle physique partagé, banc d'invariants, joueur automatique (erreur ±80 ms) ; document de conception ;
+  v1 jouable (« injouable ») puis v2 « Fronde ».
+- Décision : intégration Verlet, portée de gravité limitée, masses à densité constante (orbite à 3 rayons = 3 s).
+  Le verdict sur la v2 n'a jamais été donné : le 3 décembre a repris autrement.
+- Détail et mesures : HISTORIQUE.md, §5 à §8.
+
+## 2026-12-01 — Dépôt, revue des idées, prototypes v1 à v5 (gacarrere + Claude, dans orbit-hopper)
+
+- Fait : jeu « Orbit Hopper » (TypeScript, Vite, GitHub Pages) ; revue des propositions ; concept « Orbite » :
+  espace ouvert, planètes fixes, vraie gravité, tenir pour s'accrocher.
+- Décision : pas de carburant ; la précision est récompensée par la gravité elle-même, pas par un bonus abstrait.
+  Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
+- Détail : HISTORIQUE.md, §2 à §5.

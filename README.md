@@ -1,7 +1,7 @@
 # Orbite
 
-Un petit jeu web : sauter d'orbite en orbite et monter le plus haut possible. Reprise de
-[orbit-hopper](https://github.com/gacarrere/orbit-hopper) sans build.
+Un jeu de gravité : tenir pour se mettre en orbite autour de la planète la plus proche, lâcher pour repartir.
+Suite du bac à sable d'[orbit-hopper](https://github.com/gacarrere/orbit-hopper), sans build.
 
 `https://orbite.ebgn.fr` · FastAPI + HTMX + Alpine + SQLite, sans build, mis en ligne par `git push`.
 
@@ -36,10 +36,11 @@ Lire dans cet ordre :
 | [COLLABORATION.md](COLLABORATION.md) | le journal : ce qui a été fait et décidé, et pourquoi |
 | [TODO.md](TODO.md) | ce qu'il reste à faire, avec une taille XS à XL |
 | [REVIEW.md](REVIEW.md) | les retours de la semaine de revue |
+| [HISTORIQUE.md](HISTORIQUE.md) | le rapport figé d'orbit-hopper (1er au 4 décembre) : prototypes, mesures, verdicts |
 | [STACK.md](STACK.md) | la stack technique complète ; §3 (arborescence) et §4 (commandes) pour s'y retrouver |
 | [CLAUDE.md](CLAUDE.md) | les consignes de Claude |
 
 Le code : `app/main.py` (application, en-têtes, santé), `app/routes/` (les pages et fragments HTMX),
 `app/db.py` (SQLite, migrations), `app/templates/`, `app/static/`, `tests/`.
-Le jeu : `app/static/js/orbite/` (logique dans `game.js`, `level.js`, `physics.js` ; dessin dans `render.js`),
-testé dans Chromium par `tests/test_navigateur_jeu.py`.
+Le jeu : `app/static/js/orbite/` (physique dans `gravite.js`, `monde.js`, `orbite.js`, `physique.js` ; dessin dans
+`rendu.js` ; entrées et réglages dans `main.js`), testé dans Chromium par `tests/test_navigateur_jeu.py`.

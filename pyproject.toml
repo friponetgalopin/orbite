@@ -42,3 +42,6 @@ extend-exclude = [".claude", "mobile", "*.md"]  # garde-fou, projet Capacitor et
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 ignore = ["B008"]  # Depends() dans les valeurs par défaut : c'est le style FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_navigateur_*.py" = ["E501"]  # le JS du banc est embarqué tel quel dans des chaînes

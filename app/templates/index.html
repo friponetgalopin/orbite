@@ -1,10 +1,38 @@
 {% extends "base.html" %}
-{% block description %}Orbite : sautez d'orbite en orbite et montez le plus haut possible.{% endblock %}
+{% block title %}{{ config.TITLE }} : bac à sable de gravité{% endblock %}
+{% block description %}Orbite : tenir pour s'accrocher à la planète la plus proche, lâcher pour repartir.{% endblock %}
 {% block vendor %}<script type="module" src="{{ static('js/orbite/main.js') }}"></script>{% endblock %}
 {% block body %}
-<main class="jeu">
-  <h1 class="visually-hidden">{{ config.TITLE }}</h1>
-  <canvas id="jeu" width="480" height="800" aria-label="Zone de jeu. Espace ou Entrée pour se lancer."></canvas>
-  <p class="small muted">Clic, toucher ou <kbd>Espace</kbd> pour vous lancer</p>
+<main class="bac">
+  <h1 class="visually-hidden">{{ config.TITLE }} : bac à sable de gravité</h1>
+  <canvas id="cv" aria-label="Espace de jeu. Maintenir Espace pour s'accrocher, relâcher pour partir. R pour revenir au départ."></canvas>
+  <div class="hud">
+    <div><b id="spd" class="tabular">0</b> <span class="sub">px/s</span><div class="sub" id="mode"></div></div>
+    <div class="btns">
+      <button class="btn" id="b-back" type="button">Retour (R)</button>
+      <button class="btn" id="b-set" type="button" aria-expanded="false" aria-controls="set">Réglages</button>
+    </div>
+  </div>
+  <div class="set" id="set" hidden>
+    <div>
+      <p class="note">Ce que fait « tenir »</p>
+      <div class="seg"><button type="button" id="a-orb" aria-pressed="true">Orbite imposée</button><button type="button" id="a-grav" aria-pressed="false">Gravité ×k</button><button type="button" id="a-corde" aria-pressed="false">Corde</button></div>
+    </div>
+    <div id="l-taille">
+      <p class="note">Taille de l'orbite</p>
+      <div class="seg"><button type="button" id="t-dist" aria-pressed="true">Distance actuelle</button><button type="button" id="t-vit" aria-pressed="false">Vitesse d'arrivée</button></div>
+    </div>
+    <label><span class="row"><span>Portée de l'accroche</span><span id="v-portee"></span></span><input id="s-portee" type="range" min="9" max="30" step="1"></label>
+    <label id="l-loin"><span class="row"><span>Ralentissement au loin</span><span id="v-loin"></span></span><input id="s-loin" type="range" min="0" max="1" step="0.05"></label>
+    <label id="l-k"><span class="row"><span id="t-k">Gravité de la planète tenue</span><span id="v-k"></span></span><input id="s-k" type="range" min="1.2" max="5" step="0.1"></label>
+    <label id="l-tr" hidden><span class="row"><span>Vitesse du treuil</span><span id="v-tr"></span></span><input id="s-tr" type="range" min="30" max="300" step="10"></label>
+    <div>
+      <p class="note">Contact avec une planète</p>
+      <div class="seg"><button type="button" id="c-reb" aria-pressed="true">Rebond</button><button type="button" id="c-gli" aria-pressed="false">Glissade</button></div>
+    </div>
+    <label class="check"><input id="s-pred" type="checkbox" checked> Trajectoire si je lâche maintenant</label>
+    <p class="note" id="explic"></p>
+  </div>
+  <p id="info" aria-live="polite">Maintenez (clic, doigt ou Espace) pour agir sur la planète la plus proche. Relâchez pour partir. Accroche-toi à la planète entourée de jaune.</p>
 </main>
 {% endblock %}
