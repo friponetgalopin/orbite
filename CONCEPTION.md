@@ -19,6 +19,15 @@ Tiré de HISTORIQUE.md :
 - Verdicts de la revue du 1er déc. : oui aux particules, au combo, au niveau du jour (écarté le 7 déc. : « ça vaut pas le coup »), à la vibration, à la pause ;
   non à la graine dans l'URL.
 
+Décidé le 7 décembre (COLLABORATION.md) :
+
+- Genre principal : puzzle de précision en niveaux courts (« golf orbital »), la recherche de vitesse comme
+  ingrédient des niveaux.
+- La mécanique de vitesse est figée ; seul changement prévu : les bornes de vitesse (§2).
+- La mécanique est très difficile : un niveau se réussit facilement, la précision ne sert qu'à la note, et la
+  jouabilité de chaque niveau se mesure au banc (fenêtre de lâcher).
+- Les menaces (onde, trous noirs) sont des types de niveaux parmi d'autres. Le niveau du jour est écarté.
+
 ## 1. Des niveaux, chacun avec un objectif précis (ta proposition)
 
 ### Ce que ça change
