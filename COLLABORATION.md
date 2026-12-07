@@ -32,7 +32,8 @@ Format d'une entrée :
   `test_navigateur_*.py` pour que la CI commune installe Chromium.
 - Décision : design repris du jeu (nuit #0b1020, texte #e6ecff, secondaire #8a94b8, orbites #7cccff, joueur
   #ffb547, vies #ff6b81), Inter pour le texte du canvas. Le canvas est l'écran entier ; pas d'autre écran.
-- Question ouverte : auteur, public et critère « Fini quand » du pitch (brouillon de Claude), à confirmer.
+- Question ouverte : auteur et public du pitch (brouillon de Claude), à confirmer. « Fini quand » fixé :
+  on peut jouer 10 minutes au jeu.
 - À suivre : → TODO.md
 
 ## 2026-12-07 — Création

@@ -31,8 +31,7 @@ le faire évoluer comme les autres projets et y ajouter plus tard ce qu'un site 
 
 ## Fini quand
 
-À confirmer. Proposition : le jeu est en ligne sur orbite.ebgn.fr, et l'autre personne a joué 10 parties sur
-son téléphone pendant la semaine de revue, sans bug bloquant noté dans REVIEW.md.
+On peut jouer 10 minutes au jeu.
 
 ## Hors scope
 

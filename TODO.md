@@ -10,7 +10,7 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
-- [ ] [XS] Confirmer auteur, public et « Fini quand » dans PITCH.md — brouillon de Claude (origine : init)
+- [ ] [XS] Confirmer auteur et public dans PITCH.md — brouillon de Claude (origine : init)
 - [ ] [XS] Mettre en ligne : fusionner sur `main` et vérifier https://orbite.ebgn.fr/healthz (origine : init)
 - [x] [S] Initialiser le projet et porter le jeu d'orbit-hopper en JS natif, tests compris (origine : init)
 
