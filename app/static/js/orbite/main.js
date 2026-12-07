@@ -1,5 +1,5 @@
 // Bac à sable : entrées (tenir / lâcher), menu Réglages, boucle d'animation.
-// Repris du bac à sable d'orbit-hopper (commit 95cfb27). Réglages gardés dans le navigateur (clé orbite-bac-cfg5).
+// Repris du bac à sable d'orbit-hopper (commit 95cfb27). Réglages gardés dans le navigateur (clé orbite-bac-cfg6).
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { appuyer, creerMonde, lacher, pas, revenir, vitesse } from "./physique.js";
 import { dessiner } from "./rendu.js";
@@ -10,7 +10,7 @@ if (cv) demarrer();
 
 function demarrer() {
   let cfg = { ...CFG_DEF };
-  try { Object.assign(cfg, JSON.parse(localStorage.getItem('orbite-bac-cfg5') || '{}')); } catch {}
+  try { Object.assign(cfg, JSON.parse(localStorage.getItem('orbite-bac-cfg6') || '{}')); } catch {}
   const v = { ctx: cv.getContext('2d'), monde: creerMonde(1, cfg), voirPred: true, trace: [], W: 0, H: 0, dpr: 1, echelle: 1 };
   let tenir = false;
 
@@ -87,7 +87,7 @@ function demarrer() {
       : `En tenant, une corde s'attache à la planète et le treuil la raccourcit. Comme une patineuse qui ramène les bras, on tourne plus vite quand la corde raccourcit : vitesse × (longueur de départ / longueur finale).`;
     $('mode').textContent = cfg.action === 'orbite' ? `Tenir : orbite imposée (${cfg.taille === 'distance' ? 'distance' : 'vitesse'}), ×${k}` : cfg.action === 'gravite' ? `Tenir : gravité ×${k}` : `Tenir : corde, treuil ${cfg.treuil} px/s`;
     Object.assign(v.monde.cfg, cfg);
-    try { localStorage.setItem('orbite-bac-cfg5', JSON.stringify(cfg)); } catch {}
+    try { localStorage.setItem('orbite-bac-cfg6', JSON.stringify(cfg)); } catch {}
   }
   const choisir = (cle, val) => () => { if (v.monde.prise) { lacher(v.monde); tenir = false; } cfg[cle] = val; syncReglages(); };
   $('a-orb').addEventListener('click', choisir('action', 'orbite'));

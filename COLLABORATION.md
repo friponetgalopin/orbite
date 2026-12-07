@@ -17,6 +17,17 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-07 — V1 fonctionnelle, bornes élargies (gacarrere + Claude)
+
+- Fait : bornes de vitesse élargies à 80 et 1 500 px/s (11 s et 0,6 s pour traverser l'écran) : elles ne
+  servent plus qu'à couper les extrêmes. Clé des réglages passée à `orbite-bac-cfg6` : sans ça, les navigateurs
+  déjà passés gardaient 150/650 enregistrés ; les autres réglages repartent aussi des défauts.
+- Mesures (banc) : joueur au hasard quasi inchangé (en vol, médiane 229, max 640) ; chercheur de vitesse, max
+  5 204 → 1 500 ; cibles 12/12, médiane 2 sauts ; fenêtre de lâcher médiane revenue à 680 ms.
+- Décision : cette version est marquée V1 (tag git `v1`) : le bac à sable porté, jouable en ligne, avec bornes.
+  Ce n'est pas encore le « Fini quand » du pitch (jouer 10 minutes) : pas de niveaux ni de boucle de jeu.
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Bornes de vitesse (gacarrere + Claude)
 
 - Fait : la vitesse du joueur reste entre 150 et 650 px/s (6 s et 1,4 s pour traverser l'écran). En vol libre,
