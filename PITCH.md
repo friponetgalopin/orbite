@@ -39,6 +39,5 @@ On peut jouer 10 minutes au jeu.
 
 ## Hors scope
 
-Décidé le 3 décembre : rien au-delà de la gravité tant qu'elle n'est pas jugée bonne. Donc pas de score, de
-défaite, d'onde de supernova, de trous noirs, de missions, de sons ni de particules. Pas de comptes ni de
-classement.
+Comptes, classement partagé entre joueurs, application mobile. (Le gel du 3 décembre sur score, défaite, onde et
+sensations est levé le 7 : ce sont les chantiers de la semaine, voir TODO.md.)

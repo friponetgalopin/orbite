@@ -50,6 +50,14 @@ Format d'une entrée :
 - Décision (gacarrere) : gacarrere porte le projet cette semaine, l'autre personne fait la revue la semaine
   suivante. Site en ligne mais non indexé (`public = false`) tant que c'est un bac à sable. La semaine est
   consacrée à la conception de l'expérience de jeu, à partir de cette base.
+- Décision (gacarrere) : le gel du 3 décembre est levé. Chantiers de la semaine : finir la gravité, boucle de jeu
+  (objectif, défaite ou pression, durée), score et récompense, sensations, plan de design. Méthode du 2 décembre :
+  pour chaque chantier, un document court (règles, chiffres visés, mesures) tranché par gacarrere, puis le code
+  et la mesure. Le menu Réglages garde les variantes écartées (gravité ×k, corde…) jusqu'à ce que la gravité soit
+  fixée. Couleurs du prototype gardées en attendant le plan de design de la semaine (CLAUDE.md déconseille le
+  fond noir + couleur acide).
+- Pas encore en ligne : `main` est à jour, les tests passent en CI, mais le déploiement échoue (secrets absents,
+  dépôt privé ; nom du dépôt avec majuscule). gacarrere s'en occupe côté GitHub → TODO.md, Bugs.
 - Question ouverte : verdict sur le monde sans grille (`95cfb27`), jamais donné. Public du pitch.
 - À suivre : → TODO.md
 

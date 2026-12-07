@@ -8,21 +8,38 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Bugs
 
+- [ ] [XS] Déploiement bloqué (run du 7 déc. sur `a1f3d52`) : secrets VPS_HOST / VPS_SSH_KEY absents, car le dépôt
+  est privé (dépôt public, ou secrets posés sur le dépôt) ; et renommer le dépôt `Orbite` → `orbite`, le nom sert
+  d'utilisateur, de dossier et de domaine sur le VPS. Côté GitHub, à faire par gacarrere ; puis relancer le
+  workflow `deploy` (origine : mise en ligne)
+
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
+
+Méthode décidée le 7 déc. : un document court par chantier (règles, chiffres visés, mesures), tranché par
+gacarrere, puis le code et la mesure.
 
 - [ ] [XS] Jouer à la version en ligne et donner le verdict sur le monde sans grille (`95cfb27`), jamais donné
   (origine : HISTORIQUE.md, 4 déc.)
+- [ ] [M] Porter les parties « Ressenti » et « Cible » du banc (vitesse après une plongée, planètes atteignables,
+  joueur idéal et fenêtre de lâcher, ~4 min) : à faire avant le premier changement de physique (origine :
+  raccourci du portage)
+- [ ] [M] Gravité : finir les réglages, un seul à la fois, comparés à la référence `c0cce96` (origine : 7 déc.)
+- [ ] [L] Boucle de jeu : document puis prototype — objectif d'une partie, défaite ou pression (onde de supernova,
+  trous noirs), durée visée, tenir 10 minutes (origine : 7 déc., plan du 2 déc.)
+- [ ] [L] Score et récompense : document puis prototype — combo de planètes, frôlements, étoiles, multiplicateur
+  de vitesse, missions courtes (origine : revue du 1er déc.)
+- [ ] [M] Sensations : document puis prototype — particules et « +10 », sons Web Audio, vibration, écran de fin
+  avec le trajet (origine : revue du 1er déc.)
+- [ ] [S] Plan de design : couleurs (sortir du fond noir + vert acide), polices, interface du jeu et du menu
+  (origine : 7 déc.)
+- [ ] [XS] Mettre à jour « Version minimale » dans PITCH.md une fois la boucle de jeu décidée (origine : 7 déc.)
 - [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (origine : init)
 - [ ] [XS] Repasser le site en `public = true` dans stack.toml quand le jeu sera montrable (origine : init)
-- [ ] [XS] Mettre en ligne : fusionner sur `main` et vérifier https://orbite.ebgn.fr/healthz (origine : init)
-- [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper en JS natif, banc « Cohérence » compris
-  (origine : init)
+- [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper (origine : init)
+- [ ] [XS] Vérifier https://orbite.ebgn.fr/healthz après le premier déploiement réussi (origine : init)
 
 ## Améliorations
 
-- [ ] [M] Porter les parties « Ressenti » et « Cible » du banc (vitesse après une plongée, planètes atteignables,
-  joueur idéal et fenêtre de lâcher, ~4 min) : c'est la mesure qui compte avant tout changement de physique
-  (origine : raccourci du portage)
 - [ ] [S] Mesurer la fluidité sur un vrai téléphone : la trajectoire prédite rejoue 1,6 s de physique à chaque
   image (768 pas) (origine : portage)
 - [ ] [XS] Versionner les imports des modules du jeu — `main.js` a une empreinte, les autres modules sont importés
@@ -31,10 +48,4 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Pistes long terme
 
-Gelées le 3 décembre (« rien au-delà de la gravité ») ; à rouvrir une fois la gravité jugée bonne.
-Origine : revue du 1er décembre et plan de conception (HISTORIQUE.md, §3 et §9).
-
-- [ ] [L] Obstacles et variété : trous noirs, tailles de planètes
-- [ ] [L] Score : combo de planètes, frôlements, étoiles, multiplicateur de vitesse ; missions courtes
-- [ ] [M] Sensations : particules et « +10 », sons Web Audio, vibration, écran de fin avec le trajet
-- [ ] [S] Niveau du jour, pause, délai avant relance
+- [ ] [S] Niveau du jour, pause, délai avant relance (origine : revue du 1er déc.)
