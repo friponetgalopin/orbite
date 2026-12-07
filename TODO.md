@@ -45,6 +45,9 @@ gacarrere, puis le code et la mesure.
 ## Pistes de conception (à discuter avant d'approfondir, détail dans CONCEPTION.md)
 
 - [ ] Niveaux faits main, chacun avec un objectif ; le monde sans bord en mode libre (§1)
+- [ ] Critère de jouabilité mesuré pour chaque niveau : fenêtre de lâcher assez large (repère du banc : sous
+  150 ms, viser devient de la chance), plusieurs chemins possibles, réussite facile et précision pour la note
+  seulement (origine : gacarrere, 7 déc. : « la mécanique est TRÈS difficile »)
 - [ ] Pas de mort dans un niveau : des bords et une relance instantanée ; la défaite seulement avec les menaces (§1)
 - [ ] Notation de 1 à 3 étoiles par niveau, selon les sauts ou le temps (§1)
 - [ ] Progression : niveaux à débloquer, ou tous ouverts pendant la revue (§1)
