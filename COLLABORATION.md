@@ -16,3 +16,8 @@ Format d'une entrée :
 ```
 
 <!-- entrées -->
+
+## 2026-12-07 — Création
+
+- Projet `orbite` initialisé depuis friponetgalopin/boilerplate v1.5.2, domaine `orbite.ebgn.fr`.
+
