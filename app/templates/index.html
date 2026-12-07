@@ -1,12 +1,10 @@
 {% extends "base.html" %}
+{% block description %}Orbite : sautez d'orbite en orbite et montez le plus haut possible.{% endblock %}
+{% block vendor %}<script type="module" src="{{ static('js/orbite/main.js') }}"></script>{% endblock %}
 {% block body %}
-<main class="page stack-l">
-  <header class="cluster spread">
-    <p class="strong">{{ config.TITLE }}</p>
-  </header>
-  <section class="stack-s">
-    <h1>{{ config.TITLE }}</h1>
-    <p class="muted">Projet créé avec la stack ebgn. Remplace cette page par le premier écran de la fiche projet.</p>
-  </section>
+<main class="jeu">
+  <h1 class="visually-hidden">{{ config.TITLE }}</h1>
+  <canvas id="jeu" width="480" height="800" aria-label="Zone de jeu. Espace ou Entrée pour se lancer."></canvas>
+  <p class="small muted">Clic, toucher ou <kbd>Espace</kbd> pour vous lancer</p>
 </main>
 {% endblock %}

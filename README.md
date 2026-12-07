@@ -1,5 +1,8 @@
 # Orbite
 
+Un petit jeu web : sauter d'orbite en orbite et monter le plus haut possible. Reprise de
+[orbit-hopper](https://github.com/gacarrere/orbit-hopper) sans build.
+
 `https://orbite.ebgn.fr` · FastAPI + HTMX + Alpine + SQLite, sans build, mis en ligne par `git push`.
 
 ## Lancer en local
@@ -38,3 +41,5 @@ Lire dans cet ordre :
 
 Le code : `app/main.py` (application, en-têtes, santé), `app/routes/` (les pages et fragments HTMX),
 `app/db.py` (SQLite, migrations), `app/templates/`, `app/static/`, `tests/`.
+Le jeu : `app/static/js/orbite/` (logique dans `game.js`, `level.js`, `physics.js` ; dessin dans `render.js`),
+testé dans Chromium par `tests/test_navigateur_jeu.py`.

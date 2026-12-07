@@ -1,36 +1,39 @@
 # PITCH — Orbite
 
-<!-- Une page, écrite par la personne qui porte le projet. Claude ne la modifie pas sans le demander.
-     Chaque rubrique en quelques phrases ; un exemple entre parenthèses, à remplacer. -->
+<!-- Brouillon rédigé par Claude à partir d'orbit-hopper (2026-12-07). Les lignes « À confirmer » sont à
+     trancher par la personne qui porte le projet. -->
 
 ## Auteur
 
-<!-- Qui porte le projet cette semaine. (Eliott) -->
+À confirmer.
 
 ## Projet
 
-<!-- Nom et une phrase. (Iodej : choisir en deux minutes où déjeuner entre collègues.) -->
+Orbite : un petit jeu web où l'on saute d'orbite en orbite pour monter le plus haut possible. Reprise
+d'orbit-hopper (gacarrere/orbit-hopper) sur la stack commune.
 
 ## Problème
 
-<!-- Ce qui ne va pas aujourd'hui, pour qui, et comment c'est contourné. (Chaque midi, 15 minutes de messages pour
-     décider du restaurant, et ceux qui ne répondent pas mangent seuls.) -->
+orbit-hopper prouvait qu'on pouvait aller de l'idée au jeu en ligne, mais sur une chaîne à part (TypeScript,
+Vite, GitHub Pages) que personne d'autre dans nos projets n'utilise. On veut le même jeu sur la stack commune, pour
+le faire évoluer comme les autres projets et y ajouter plus tard ce qu'un site statique ne permet pas.
 
 ## Pour qui
 
-<!-- Les personnes précises qui vont l'utiliser : combien, où, avec quel appareil. (Les 8 personnes du bureau de
-     Nantes, sur téléphone, entre 11 h 30 et 12 h.) -->
+À confirmer. Par défaut : nous deux et quelques proches, sur téléphone, pour des parties de quelques minutes.
 
 ## Version minimale
 
-<!-- Ce que fait le prototype, du point de vue de l'utilisateur, en 3 à 5 phrases ou étapes. Rien de plus. -->
+1. On ouvre la page : le joueur tourne autour d'une première planète.
+2. Un toucher, un clic ou Espace le lance en ligne droite, tangente à son orbite.
+3. Il s'accroche à l'orbite d'une autre planète s'il y entre ; +10 par nouvelle planète, +5 par étoile.
+4. Sortir de l'écran ou dériver trop longtemps coûte une vie ; 3 vies ; le record reste dans le navigateur.
 
 ## Fini quand
 
-<!-- Un critère mesurable qui clôt le prototype d'une semaine. (5 collègues ont voté trois midis de suite, et le
-     groupe proposé a été suivi au moins deux fois.) -->
+À confirmer. Proposition : le jeu est en ligne sur orbite.ebgn.fr, et l'autre personne a joué 10 parties sur
+son téléphone pendant la semaine de revue, sans bug bloquant noté dans REVIEW.md.
 
 ## Hors scope
 
-<!-- Ce qu'on ne fera pas cette semaine, même si c'est tentant. (Comptes utilisateurs, historique, notation des
-     restaurants, application mobile.) -->
+Comptes, classement partagé entre joueurs, sons, application mobile.

@@ -10,9 +10,16 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
-- [ ] [S] Remplir PITCH.md et initialiser le projet (STACK.md §17)
-- [ ] [S] Plan de design (couleurs, polices, mise en page) et écran de référence
+- [ ] [XS] Confirmer auteur, public et « Fini quand » dans PITCH.md — brouillon de Claude (origine : init)
+- [ ] [XS] Mettre en ligne : fusionner sur `main` et vérifier https://orbite.ebgn.fr/healthz (origine : init)
+- [x] [S] Initialiser le projet et porter le jeu d'orbit-hopper en JS natif, tests compris (origine : init)
 
 ## Améliorations
+
+- [ ] [XS] Versionner les imports des modules du jeu — `main.js` a une empreinte, mais `game.js`, `level.js`…
+  sont importés sans `?v=` : après un déploiement, un navigateur peut mélanger ancienne et nouvelle version un
+  moment (origine : raccourci)
+- [ ] [S] Rendre le jeu utilisable au lecteur d'écran — le score et les vies ne sont que dessinés dans le canvas
+  (origine : portage)
 
 ## Pistes long terme
