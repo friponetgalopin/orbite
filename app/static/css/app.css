@@ -180,6 +180,38 @@
     & dd { color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
     & .btns { flex-wrap: wrap; }
   }
+  /* Menus (dialog modal, menus.js) : une page du carnet posée sur le jeu, qu'on devine sous un voile de papier. */
+  .menu {
+    margin: auto; width: min(28rem, 100% - 2 * var(--space-3)); max-height: calc(100% - 2 * var(--space-3)); overflow-y: auto;
+    padding: var(--space-4); color: var(--color-soft); background: var(--color-surface); border: 1px solid var(--color-line);
+    font-size: var(--step--1); line-height: 1.45;
+    &[open] { display: grid; gap: var(--space-3); }
+    &::backdrop { background: rgb(238 240 234 / 0.7); }
+    & h2 { font: italic 500 var(--step-2) / 1.1 var(--font-note); color: var(--color-ink); }
+    & .btns { flex-wrap: wrap; justify-content: flex-end; }
+    & .btn-primary { background: var(--color-ink); color: var(--color-paper); }
+    & .btn-primary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
+  }
+  #sommaire h2 { font-size: var(--step-3); }
+  #m-continuer { justify-self: start; }
+  /* Table des matières : nom, points de conduite, étoiles. */
+  .toc {
+    & h3 { font-size: var(--step--1); color: var(--color-ink); border-bottom: 1px solid var(--color-line); padding-bottom: var(--space-1); margin-top: var(--space-2); }
+    & ol { list-style: none; counter-reset: niv; }
+    & li { counter-increment: niv; }
+    & .ligne {
+      display: flex; align-items: baseline; gap: var(--space-2); width: 100%; min-height: var(--tap);
+      border: 0; background: none; cursor: pointer; text-align: left; color: var(--color-ink);
+      &::before { content: counter(niv) "."; color: var(--color-mute); min-width: 2ch; }
+      &:hover { color: var(--color-accent); }
+    }
+    & .points { flex: 1; border-bottom: 1px dotted var(--color-mute); translate: 0 -0.3em; }
+    & .etoiles { color: var(--color-cible); letter-spacing: 0.1em; }
+    & .vide { color: var(--color-mute); }
+  }
+  .but { color: var(--color-ink); font-weight: 600; font-size: var(--step-0); }
+  .contraintes { list-style: none; color: var(--color-cible); &:empty { display: none; } & li::before { content: "! "; font-weight: 600; } }
+  .rate h2 { color: var(--color-cible); }
   #info:empty { display: none; }
   #info {
     position: absolute; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom) + var(--space-3));

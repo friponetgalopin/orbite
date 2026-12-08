@@ -26,6 +26,27 @@ def test_page_sans_erreur(page):
     assert page.errors == []
 
 
+def test_menus(page):
+    """Entrée : le sommaire, avec tous les niveaux ; un niveau choisi ouvre sa fiche de départ ; « Commencer » la
+    ferme ; « Sommaire » rouvre le sommaire. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
+    assert page.locator("#sommaire").is_visible()
+    assert page.locator("#m-galaxies .ligne").count() == page.evaluate(
+        "async () => (await import('/static/js/orbite/niveaux.js')).NIVEAUX.length"
+    )
+    page.locator("#m-galaxies .ligne").nth(1).click()
+    assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
+    assert page.locator("#d-titre").inner_text() == "Lâcher prise"
+    assert "planètes différentes" in page.locator("#d-but").inner_text()
+    page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
+    page.locator("#d-partir").click()
+    assert not page.locator("#depart").is_visible()
+    page.locator("#b-menu").click()
+    assert page.locator("#sommaire").is_visible()
+    page.locator("#m-continuer").click()
+    page.locator("#d-partir").click()
+    assert page.errors == []
+
+
 def test_tenir_puis_lacher_sur_l_orbite_de_depart(page):
     """Chiffres du journal (3 déc.) : depuis l'orbite de départ, 188 px/s, 298 sur le cercle tenu, 221 une fois sorti."""
     depart, info = run(

@@ -57,6 +57,10 @@ async def headers(request: Request, call_next):
         h["X-Robots-Tag"] = "noindex, nofollow"
     if request.url.path.startswith("/static/") and "v=" in request.url.query:
         h["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif request.url.path.startswith("/static/"):
+        # sans empreinte (modules JS importés par main.js) : revalider à chaque fois, sinon le navigateur peut
+        # mélanger d'anciens modules avec la nouvelle version après un déploiement
+        h["Cache-Control"] = "no-cache"
     return response
 
 

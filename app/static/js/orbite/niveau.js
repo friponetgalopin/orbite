@@ -8,7 +8,7 @@ import { trouNoir } from "./gravite.js";
 import { planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
-import { kms } from "./unites.js";
+import { kms, ua } from "./unites.js";
 
 // Un anneau est vu en perspective (aplati de INCL, son grand axe tourné de a.rot) : on le passe dans l'ellipse
 // dessinée. On y entre le plus facilement à travers le grand axe ; par la tranche, l'ellipse est étroite.
@@ -18,8 +18,29 @@ export function dansAnneau(a, x, y) {
   return (u / a.r) ** 2 + (w / (a.r * INCL)) ** 2 <= 1;
 }
 
-// Hors du disque de la galaxie (dans la brume), on a BORD.delai s pour revenir ; sinon retour au décollage.
+// Hors du disque de la galaxie (la dérive), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
+
+// Fiche de départ d'un niveau : le but, ses contraintes, ce qui fait perdre (dans cette galaxie).
+export function consigne(n) {
+  const o = n.objectif, g = GALAXIES[n.galaxie], portes = (o.anneaux || []).filter((a) => a[4]).map((a) => a[4]);
+  const but = o.type === 'explorer' ? `Accroche-toi à ${o.n} planètes différentes.`
+    : o.type === 'anneaux' ? (o.anneaux.length > 1 ? `Traverse les ${o.anneaux.length} anneaux, dans l'ordre que tu veux.` : "Traverse l'anneau.")
+    : "Accroche-toi à la planète entourée de rouge.";
+  const contraintes = [];
+  if (o.distance) contraintes.push(`Accroche-toi à moins de ${ua(o.distance)} de son centre, dans le cercle pointillé.`);
+  if (n.decollage) contraintes.push(`Ton décollage est limité à ${kms(n.decollage)}.`);
+  if (portes.length) contraintes.push(`Une porte ne compte qu'à ${kms(Math.min(...portes))} au moins.`);
+  const perdre = [`rester ${BORD.delai} s hors de la galaxie`];
+  if (g.trous && g.trous.length) perdre.push('toucher un trou noir');
+  return { but, contraintes, perdre: `Ce qui fait perdre : ${perdre.join(', ')}.` };
+}
+
+// Pourquoi un niveau est raté (e.fin.raison), et comment s'en sortir la prochaine fois.
+export const ECHECS = {
+  bord: { titre: 'Parti à la dérive', texte: `Tu es resté plus de ${BORD.delai} s hors du cercle de la galaxie. Quand le compte à rebours s'affiche, fais demi-tour : accroche-toi à une planète du bord pour tourner.` },
+  trou: { titre: 'Aspiré par un trou noir', texte: "Tu as touché le bord d'un trou noir. Passe plus loin : au départ et quand tu es accroché, les tirets rouges montrent où tu iras, et ils s'arrêtent là où tu serais aspiré." },
+};
 
 export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];

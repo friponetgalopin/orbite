@@ -16,22 +16,30 @@ gacarrere, puis le code et la mesure.
 
 Demandés par gacarrere le 8 déc. :
 
-- [ ] [L] Menus : un menu d'entrée du jeu ; un écran de début de niveau (but, contrainte, mécanique expliquée) ;
-  un écran de fin ratée qui dit pourquoi (dérive hors de la galaxie, trou noir, contrainte non respectée) au lieu
-  d'un simple retour au décollage. Renommer la « brume » du bord en « dérive »
+- [x] [L] Menus : sommaire d'entrée (galaxies, niveaux, étoiles), fiche de départ de chaque niveau (but,
+  contraintes, mécanique, ce qui fait perdre, étoiles), écran de niveau raté avec la cause ; « dérive » au lieu
+  de « brume » (8 déc.)
+- [ ] [S] Échec « contrainte non respectée » : à ajouter avec la première contrainte qui fait perdre (planètes
+  à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
+- [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
 - [ ] [S] Distinguer visuellement la planète de départ
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (« Coup de fouet », galaxie 2)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
-- [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » (gacarrere, 8 déc.) : pistes proposées le
-  8 déc., à trancher (photographier la planète, liée à l'album ; déposer une sonde ; portée de l'atmosphère)
+- [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » : piste retenue le 8 déc., la photo d'une
+  planète remarquable (voir l'album ci-dessous) ; reste à décider ce qu'on fait des niveaux « à moins de X »
+  sur des planètes ordinaires
 - [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche
   automatique, qui ne sait faire qu'une accroche) et « Derrière les trous » ; la consigne
   d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
 - [ ] [S] Rendre les planètes visitées plus visibles, et garder ce marqueur d'un niveau à l'autre dans une même
   galaxie (à trancher : le garder ou non)
-- [ ] [L] Collection, façon album photo : planètes de départ à débloquer, planètes spéciales à visiter dans
-  chaque galaxie
+- [ ] [M] Carte de chaque galaxie au menu (décidé avec gacarrere le 8 déc.) : toutes les planètes où l'on
+  s'est accroché, comptées sans rien demander de plus (« 14 sur 23 »)
+- [ ] [L] Album (décidé avec gacarrere le 8 déc.) : pas toutes les planètes, seulement 3 à 5 planètes
+  remarquables par galaxie, avec un dessin à elles (géante à anneaux, jumelles, planète au ras d'un trou noir,
+  naine au bord…) ; on les photographie en passant à moins de X, ce qui peut servir d'objectif de niveau
+  (« photographie la géante »). Plus les planètes de départ à débloquer
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
 - [ ] [M] Identité visuelle de chaque galaxie : un document court à trancher avant le code
 
@@ -61,7 +69,7 @@ Demandés par gacarrere le 8 déc. :
   l'on place l'objectif et de règles propres au niveau. Pistes : objectif près d'un trou noir, chrono sur un
   parcours, planètes à usage unique (réinitialisées à chaque niveau)
 - [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
-- [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
+- [x] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
 - [x] [M] Trous noirs : choisir entre accrochable et non accrochable après essai → non accrochable (8 déc.)
 - [x] [M] Placer les trous noirs dans la galaxie 2 : trois trous noirs, six niveaux (8 déc.)
 - [ ] [L] Progression par galaxie (gacarrere, 8 déc.) : galaxie 1 simple et petite, pour apprendre ; galaxie 2
