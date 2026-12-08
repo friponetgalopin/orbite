@@ -1,7 +1,7 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, corps, dessinerCiel, famille, lune, texteCiel, vaisseau } from "./atlas.js";
+import { anneau, caillou, corps, dessinerCiel, eboulis, famille, fissures, lune, texteCiel, vaisseau } from "./atlas.js";
 import { INCL } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
@@ -48,7 +48,7 @@ export function dessiner(v) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement).
   const th = m.theme || {}, trous = m.planetes.filter((p) => p.trou);
-  quadrillage(j, vue, s, th.plis ? trous.filter((t) => Math.hypot(t.x - j.x, t.y - j.y) < vue + 3000) : []);
+  quadrillage(j, vue, s, th.plis ? trous.filter((t) => Math.hypot(t.x - j.x, t.y - j.y) < vue + 3000) : [], th.millimetre);
   dessinerCiel(m, vue);
   if (Number.isFinite(m.rayon) && Math.hypot(j.x, j.y) > m.rayon - vue * 1.5) { // bord de galaxie : papier voilé et hachuré
     const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.moveTo(R, 0); ctx.arc(0, 0, R, 0, 7); ctx.clip('evenodd'); // un arc « à rebours » de 0 à 7 ne fait pas le tour
@@ -62,10 +62,12 @@ export function dessiner(v) {
   const vis = m.planetes.filter((p) => Math.abs(p.x - j.x) < vue + 9 * p.R && Math.abs(p.y - j.y) < vue + 9 * p.R);
   // Portées de la gravité : toutes au crayon léger, plus appuyées pour celles où l'on se trouve.
   ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
-  for (const p of vis) { ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
+  for (const p of vis) { if (!p.mu) continue; ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
   ctx.setLineDash([]);
   for (const p of vis) {
     if (p.trou) { trou(p); continue; }
+    if (p.caillou) { caillou(p); continue; }
+    if (!p.mu) { eboulis(p); continue; } // planète friable effondrée
     const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1, lunes = th.lunes && Math.floor(p.teinte * 10) % 4 === 0;
     const double = th.doubles && bague && { ...p, teinte: p.teinte + 3, R: p.R * 1.18 }, tire = th.etirees && etirer(p, trous);
     if (lunes) lune(p, now, false);
@@ -74,6 +76,7 @@ export function dessiner(v) {
     plume(ptsCercle(p.x, p.y, p.R, p.teinte), tenue ? 3.6 : 1.9, T.ink, p.teinte, 0.4);
     if (bague) { anneau(p, 0, Math.PI); if (double) anneau(double, 0, Math.PI, 1.2); }
     if (tire) ctx.restore();
+    if (p.friable) fissures(p);
     if (lunes) lune(p, now, true);
     if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
     if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
@@ -143,7 +146,7 @@ export function dessiner(v) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   texteCiel(m, vue, ecran, W, H);
   for (const p of vis) {
-    if (p === cible) continue;
+    if (p === cible || !p.mu && !p.trou) continue; // pas d'étiquette aux cailloux ni aux éboulis
     if (p.trou) { const [x, y] = ecran(p.x, p.y); ecrire('trou noir', x + p.horizon * s + 12, y - p.horizon * s - 8, T.ink, 13); continue; }
     const [x, y] = ecran(p.x, p.y), r = p.R * s, a = -0.75 - (famille(p) === 1 ? 0.5 : 0), lx = x + (r + 4) * Math.cos(a) + 34, ly = y + (r + 4) * Math.sin(a) - 16;
     ecrire(nom(m, p), lx, ly - 1, p === proche || (m.prise && m.prise.p === p) ? T.ink : T.crayon, 11);
@@ -267,8 +270,15 @@ function flecheCible(v, e, cible, ecran) {
 
 // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement). Près d'un trou noir
 // (thème « plis »), chaque point de ligne glisse vers lui, d'autant plus qu'il est proche : la grille se creuse.
-function quadrillage(j, vue, s, trous) {
-  const { ctx } = P, pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
+function quadrillage(j, vue, s, trous, mm) {
+  const { ctx } = P;
+  if (mm) { // papier millimétré : un trait fin tous les 20 px, sous la grille de 100
+    ctx.strokeStyle = T.g1; ctx.lineWidth = 0.5 / s; ctx.beginPath();
+    for (let x = Math.floor((j.x - vue) / 20) * 20; x < j.x + vue; x += 20) { ctx.moveTo(x, j.y - vue); ctx.lineTo(x, j.y + vue); }
+    for (let y = Math.floor((j.y - vue) / 20) * 20; y < j.y + vue; y += 20) { ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); }
+    ctx.stroke();
+  }
+  const pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
   const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.hypot(dx, dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
   ctx.lineWidth = 1 / s;
   for (const vert of [true, false]) {

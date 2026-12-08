@@ -17,19 +17,27 @@ Format d'une entrée :
 
 <!-- entrées -->
 
-## 2026-12-08 — Galaxie 3 « La Carrière » : game design (gacarrere + Claude)
+## 2026-12-08 — Galaxie 3 « La Carrière » : game design et première version (gacarrere + Claude)
 
 - Demande (gacarrere) : la galaxie 1 apprend, la 2 fait comprendre les trous noirs ; à partir de la 3, de vrais
   niveaux avec du jeu dedans, sinon c'est trop long et trop chiant.
-- Décision (gacarrere) : pas de niveaux courts, l'inverse. Naviguer est le plaisir du jeu : des niveaux longs,
-  le moins de temps possible dans les menus. Les deux mécaniques sont validées, avec un seul niveau pour
-  apprendre chacune.
-- Mécaniques : les amas d'astéroïdes (solides, sans gravité, pas d'accroche, rebond qui fait perdre 30 % de la
-  vitesse) ; les planètes friables (une accroche, puis elles s'effondrent en amas au lâcher).
-- Proposition (Claude, après correction) : 2 niveaux d'apprentissage, puis 3 expéditions de 2 à 4 minutes,
-  chacune une suite d'étapes enchaînées en vol, sans menu entre elles. Rater une étape ramène à son début, sur
-  place (pas d'écran) ; la fiche n'apparaît qu'à la fin de l'expédition.
-- Question ouverte : l'accroche limitée au cercle pointillé visible (9 R au lieu de 30 R) dès la galaxie 3.
+- Décisions (gacarrere) : des niveaux longs, pas courts (naviguer est le plaisir du jeu), le moins de temps
+  possible dans les menus. Un seul niveau pour apprendre chaque mécanique, puis des niveaux à plusieurs étapes,
+  enchaînées en vol sans menu. Rater, c'est recommencer le niveau au début (une reprise à l'étape n'aurait pas de
+  sens). Une seule fiche, à la fin. Rebond sur les cailloux sans perte de vitesse (à revoir plus tard peut-être).
+  La portée de l'accroche (30 R) ne change pas : refusé, ne plus le proposer.
+- Fait, côté joueur : galaxie 3 « La Carrière » (graine 3, 3 200 px, papier millimétré, accent sépia #8a5a2e,
+  sonde), 5 niveaux : Le Mur (cible derrière un mur d'astéroïdes), Le Pont (planètes fissurées en chaîne),
+  puis trois expéditions : La Traversée (5 étapes), L'Éboulis (4), Le Concasseur (7). L'état dit « étape 2 sur
+  5 : … » ; une étape réussie l'annonce en bas et dit la suivante.
+- Fait, côté données (rien de nouveau stocké) : `niveaux.js` — par galaxie `amas` [x, y, rayon, nombre] et
+  `friables` [x, y] ; objectif `{ type: 'etapes', etapes: [...] }`. `gravite.js` `amas()` tire les cailloux
+  (masse nulle, toujours les mêmes) → `monde.js` les garde toujours actifs, comme les trous noirs → `physique.js`
+  n'accroche ni un caillou ni une planète sans masse ; les contacts (rebond) existaient déjà. `niveau.js` :
+  une friable perd sa masse au lâcher (orbite cassée comprise) ; `charger()` met en place chaque étape. Dessin
+  (`atlas.js`) : cailloux, fissures, éboulis ; réglure millimétrée et sonde.
+- Mesure : 190 cailloux, 60 images/s gardées sur ordinateur et en vue mobile (Chromium du conteneur) ; aucun
+  caillou à moins de 3 rayons d'une planète. Seuils d'étoiles des expéditions à l'estime : à régler en jouant.
 
 ## 2026-12-08 — Réglages réduits à « Réinitialiser ma progression » (gacarrere + Claude)
 

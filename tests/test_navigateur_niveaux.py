@@ -169,3 +169,33 @@ def test_consigne_et_echecs(page):
     assert r["porte"]["but"] == "Traverse l'anneau à 100 km/s au moins."
     assert r["explorer"]["but"] == "Accroche-toi à 2 planètes."
     assert sorted(r["raisons"]) == ["bord", "trou"]
+
+
+def test_carriere_amas_friables_etapes(page):
+    """Carrière : on rebondit sur un caillou sans perdre de vitesse et on ne s'y accroche pas ; une friable s'effondre
+    au lâcher (plus d'accroche) ; une expédition enchaîne ses étapes en vol et ne finit qu'à la dernière."""
+    r = run(
+        page,
+        NIV
+        + """
+        const a = par('g3-1'), c = a.m.cailloux[0]; partir(a);
+        Object.assign(a.m.joueur, { x: c.x - c.R - 10, y: c.y, vx: 300, vy: 0 }); suivre(a, 0.1);
+        const rebond = [Math.round(a.m.joueur.vx), Math.round(a.m.joueur.vy)], prise = P.planeteProche(a.m);
+        const f = par('g3-2'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
+        lacher(f); const apres = { mu: q.mu, accroche: (aller(f, q), f.m.prise && f.m.prise.p === q) };
+        const e = par('g3-3'), etapes = []; partir(e);
+        for (const o of e.n.objectif.etapes) {
+            if (o.type === 'cible') aller(e, e.cible);
+            else { lacher(e); const an = e.anneaux[0]; Object.assign(e.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(e, DT); }
+            etapes.push([e.etape, !!e.fin]);
+            if (!e.fin) lacher(e);
+        }
+        return { rebond, caillou: !!prise && prise.caillou, tenue, apres, etapes, reussi: e.fin && e.fin.reussi,
+                 texte: (() => { const x = par('g3-3'); return P.texteObjectif(x); })(), but: P.consigne(e.n).but };
+        """,
+    )
+    assert r["rebond"] == [-300, 0] and not r["caillou"]
+    assert r["tenue"] and r["apres"] == {"mu": 0, "accroche": False}
+    assert r["etapes"] == [[1, False], [2, False], [3, False], [4, False], [4, True]] and r["reussi"]
+    assert r["texte"] == "étape 1 sur 5 : planète entourée"
+    assert r["but"].startswith("5 étapes, enchaînées en vol. D'abord : atteins")

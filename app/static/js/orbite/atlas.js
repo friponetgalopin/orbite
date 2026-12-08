@@ -112,11 +112,21 @@ export function corps(p) {
   ctx.stroke(); ctx.restore();
 }
 
-// Le vaisseau, le nez dans la direction a : la fusée, ou la navette (ailes en delta, réacteur à l'accent).
+// Le vaisseau, le nez dans la direction a : la fusée, la navette (ailes en delta, réacteur à l'accent) ou la sonde
+// (deux panneaux solaires, une antenne).
 export function vaisseau(x, y, a, type = 'fusee') {
   const { ctx, s } = P, k = 1.35 / s;
   const vers = (L) => L.flatMap(([u, v]) => [x + (u * Math.cos(a) - v * Math.sin(a)) * k, y + (u * Math.sin(a) + v * Math.cos(a)) * k]);
   const forme = (L, w) => { const c = vers(L); ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(c[0], c[1]); for (let i = 2; i < c.length; i += 2) ctx.lineTo(c[i], c[i + 1]); ctx.fill(); plume(c, w, T.ink, 3, 0.05, plein); };
+  if (type === 'sonde') {
+    for (const g of [-1, 1]) {
+      forme([[-3, g * 5], [3, g * 5], [3, g * 13], [-3, g * 13], [-3, g * 5]], 1.4);
+      plume(vers([[0, g * 5], [0, g * 13]]), 0.8, T.ombre, 7, 0, plein); plume(vers([[0, g * 3.5], [0, g * 5]]), 1.2, T.ink, 9, 0, plein);
+    }
+    const [cx, cy] = vers([[0, 0]]); ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(cx, cy, 4 * k, 0, 7); ctx.fill(); plume(ptsCercle(cx, cy, 4 * k, 3, 1.05), 1.8, T.ink, 3, 0.05, plein);
+    plume(vers([[4, 0], [11, 0]]), 1.2, T.ink, 10, 0, plein); const [ax, ay] = vers([[11, 0]]); ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(ax, ay, 1.3 * k, 0, 7); ctx.fill();
+    return;
+  }
   if (type === 'navette') {
     for (const g of [-1, 1]) forme([[3, g * 2.4], [-6, g * 10], [-7, g * 10], [-5, g * 2.4], [3, g * 2.4]], 1.5);
     forme([[13, 0], [8, -2.6], [-7, -2.6], [-7, 2.6], [8, 2.6], [13, 0]], 1.8);
@@ -137,4 +147,29 @@ export function lune(p, now, devant) {
   if (devant !== Math.sin(a) > 0) return;
   if (!devant) { ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.setLineDash([3 / s, 5 / s]); ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
   const l = { x, y, R: p.R * 0.26, teinte: p.teinte + 40 }; corps(l); plume(ptsCercle(x, y, l.R, l.teinte), 1.4, T.ink, l.teinte, 0.2);
+}
+
+// Un caillou d'amas : un bloc anguleux au trait, des points d'ombre à l'accent. Toujours le même pour sa teinte.
+export function caillou(p, R = p.R, x = p.x, y = p.y, g = p.teinte) {
+  const { ctx, s } = P, rnd = rngGraine(g * 97 + 5), n = 7 + Math.floor(rnd() * 3), pts = [];
+  for (let k = 0; k <= n; k++) { const a = ((k % n) / n) * 2 * Math.PI, r = R * (0.72 + 0.3 * rngGraine(g * 31 + (k % n))()); pts.push(x + r * Math.cos(a), y + r * Math.sin(a)); }
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.fill();
+  plume(pts, 1.5, T.ink, g, 0.1, plein);
+  ctx.fillStyle = T.ombre;
+  for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()); ctx.beginPath(); ctx.arc(x + d * Math.cos(a), y + d * Math.sin(a), 0.9 / s, 0, 7); ctx.fill(); }
+}
+
+// Planète friable : fissurée à l'accent ; une fois effondrée (plus de gravité), un tas de blocs dans son contour en pointillé.
+export function fissures(p) {
+  const rnd = rngGraine(Math.round(p.teinte * 13));
+  for (let k = 0; k < 3; k++) {
+    const a = rnd() * 2 * Math.PI, pts = [p.x + p.R * Math.cos(a), p.y + p.R * Math.sin(a)];
+    for (let i = 1; i <= 4; i++) { const r = p.R * (1 - 0.24 * i), d = (rnd() - 0.5) * 0.5; pts.push(p.x + r * Math.cos(a + d), p.y + r * Math.sin(a + d)); }
+    plume(pts, 1.8, T.ink, p.teinte + k, 0.2);
+  }
+}
+export function eboulis(p) {
+  const { ctx, s } = P, rnd = rngGraine(Math.round(p.teinte * 7));
+  ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.setLineDash([3 / s, 4 / s]); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  for (let k = 0; k < 4; k++) { const a = rnd() * 2 * Math.PI, d = p.R * 0.5 * Math.sqrt(rnd()); caillou(p, p.R * (0.38 + 0.15 * rnd()), p.x + d * Math.cos(a), p.y + d * Math.sin(a), p.teinte + k * 11); }
 }

@@ -42,6 +42,7 @@ Demandés par gacarrere le 8 déc. :
   (« photographie la géante »). Plus les planètes de départ à débloquer
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
 - [x] [M] Identité visuelle de chaque galaxie : thème « Le Gouffre » en jeu pour la galaxie 2 (objet `theme` de niveaux.js)
+- [ ] [S] Jouer la galaxie 3 : faisabilité des expéditions et seuils d'étoiles (à l'estime, 8 déc.)
 - [ ] [S] Mesurer la fluidité de la grille pliée (Le Gouffre) sur un vrai téléphone ; sinon, élargir le pas des polylignes
   (8 déc. : trois carnets, grille pliée par les trous noirs, page de garde), à trancher par gacarrere
 

@@ -59,13 +59,13 @@ export function actualiserMonde(m) {
   if (ci === m.ci && cj === m.cj) return;
   m.ci = ci; m.cj = cj; const v = MONDE.voisinage, L = [];
   for (let i = ci - v; i <= ci + v; i++) for (let j = cj - v; j <= cj + v; j++) L.push(...planetesZone(m, i, j));
-  m.planetes = L.concat(m.trous); // les trous noirs agissent comme des planètes (gravité, contacts, accroche)
+  m.planetes = L.concat(m.trous, m.cailloux); // trous noirs et cailloux sont toujours actifs (gravité, contacts)
 }
 
 // planetes fourni : monde fixe (tests) ; sinon monde généré, sans bord ou de rayon donné (galaxie),
-// avec ses trous noirs.
-export function creerMonde(seed = 1, cfg = {}, planetes = null, rayon = Infinity, trous = []) {
-  const m = { seed, rayon, trous, planetes: planetes || [], zones: planetes ? null : new Map(), ci: NaN, cj: NaN,
+// avec ses trous noirs et ses cailloux (amas, gravite.js).
+export function creerMonde(seed = 1, cfg = {}, planetes = null, rayon = Infinity, trous = [], cailloux = []) {
+  const m = { seed, rayon, trous, cailloux, planetes: planetes || [], zones: planetes ? null : new Map(), ci: NaN, cj: NaN,
     prise: null, t: 0, chocs: 0, cfg: { ...CFG_DEF, ...cfg }, sauts: 0, atteintes: [], rndCible: rngGraine(seed * 31 + 5) };
   const p0 = planetes ? planetes[0] : planetesZone(m, 0, 0).find((q) => q.x === 0 && q.y === 0), r0 = 3 * p0.R;
   m.p0 = p0;

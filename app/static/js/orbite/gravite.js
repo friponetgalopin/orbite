@@ -44,3 +44,14 @@ export const TROU = { echelle: 60, masse: 3, horizon: 30, vide: 400 };
 export function trouNoir(x, y) {
   return { x, y, R: TROU.echelle, mu: TROU.masse * masse(TROU.echelle), horizon: TROU.horizon, trou: true, teinte: 30 };
 }
+
+// Amas d'astéroïdes [x, y, rayon, nombre] : des cailloux solides, sans gravité, où l'on ne s'accroche pas ; on y
+// rebondit (contact ordinaire, sans perte de vitesse). Toujours les mêmes pour un amas donné.
+export function amas([x, y, r, n]) {
+  const rnd = rngGraine(Math.round(x * 7 + y * 13)), L = [];
+  for (let essai = 0; L.length < n && essai < n * 30; essai++) {
+    const a = rnd() * 2 * Math.PI, d = r * Math.sqrt(rnd()), R = 8 + 14 * rnd(), c = { x: x + d * Math.cos(a), y: y + d * Math.sin(a), R };
+    if (L.every((q) => Math.hypot(q.x - c.x, q.y - c.y) > q.R + R + 6)) L.push({ ...c, mu: 0, caillou: true, teinte: Math.floor(rnd() * 360) });
+  }
+  return L;
+}

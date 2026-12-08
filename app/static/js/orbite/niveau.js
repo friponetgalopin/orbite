@@ -3,8 +3,12 @@
 // vers le serveur. Objectifs (n.objectif.type) :
 //   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
-//   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre.
-import { trouNoir } from "./gravite.js";
+//   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
+//   etapes   : une suite d'objectifs des types ci-dessus, enchaînés en vol : l'étape réussie, la suivante
+//              s'allume, sans menu. Rater, c'est recommencer le niveau au début.
+// Planètes friables (galaxie) : une accroche, puis elles s'effondrent au lâcher (plus de gravité, plus d'accroche,
+// un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
+import { amas, trouNoir } from "./gravite.js";
 import { planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
@@ -27,11 +31,17 @@ export const BORD = { delai: 3 };
 
 // Fiche de départ : l'objectif en une phrase, et la contrainte s'il y en a une.
 export function consigne(n) {
-  const o = n.objectif, porte = (o.anneaux || []).map((a) => a[4]).find(Boolean), k = (o.anneaux || []).length;
+  const o = n.objectif;
+  if (o.type === 'etapes') return { but: `${o.etapes.length} étapes, enchaînées en vol. D'abord : ${minuscule(but(o.etapes[0]))}`, contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
+  return { but: but(o), contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
+}
+const minuscule = (t) => t[0].toLowerCase() + t.slice(1);
+function but(o) {
+  const porte = (o.anneaux || []).map((a) => a[4]).find(Boolean), k = (o.anneaux || []).length;
   const but = o.type === 'explorer' ? `Accroche-toi à ${o.n} planètes.`
     : o.type === 'anneaux' ? `Traverse ${k > 1 ? `les ${k} anneaux` : "l'anneau"}${porte ? ` à ${kms(porte)} au moins` : ''}.`
     : `Atteins la planète entourée${o.distance ? `, à moins de ${ua(o.distance)} de son centre` : ''}.`;
-  return { but, contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
+  return but;
 }
 
 // Pourquoi un niveau est raté (e.fin.raison), en note au crayon.
@@ -47,7 +57,7 @@ export const CRITERES = {
   temps: { mesure: (e) => e.temps, dire: sec, avant: 'vol' },
   sauts: { mesure: (e) => e.sauts, dire: (x) => `${x} saut${x > 1 ? 's' : ''}` },
   precision: { mesure: (e) => e.precision, dire: ua, apres: 'du centre' },
-  centre: { mesure: (e) => Math.max(...e.anneaux.map((a) => a.ecart)), dire: (x) => `${Math.round(x * 100)} %`, apres: "d'écart au centre" },
+  centre: { mesure: (e) => Math.max(e.ecartMax, ...e.anneaux.map((a) => a.ecart)), dire: (x) => `${Math.round(x * 100)} %`, apres: "d'écart au centre" },
   frole: { mesure: (e) => e.frole, dire: ua, apres: 'du trou noir' },
   vitesse: { mesure: (e) => e.vmax, dire: kms, avant: 'pointe', plus: true },
 };
@@ -63,21 +73,30 @@ export function etoiles(n, e) {
 
 export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
-  const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
+  const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)), (g.amas || []).flatMap(amas));
+  for (const [x, y] of g.friables || []) planeteVers(m, x, y).friable = true;
   poser(m);
   m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
-  return { i, n, o, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,
-    message: '', visitees: new Set(), cible: o.type === 'cible' ? planeteVers(m, ...o.cible) : null,
-    anneaux: (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false, ecart: 1 }))
-  };
+  const e = { i, n, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,
+    message: '', etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0 };
+  return charger(e, e.etapes[0]);
+}
+// Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
+function charger(e, o) {
+  e.o = o; e.visitees = new Set(); e.cible = o.type === 'cible' ? planeteVers(e.m, ...o.cible) : null;
+  e.anneaux = (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false, ecart: 1 }));
+  return e;
 }
 
 
 // Où en est l'objectif, en note courte pour l'écran.
 export function texteObjectif(e) {
-  const o = e.o;
+  const o = e.o, k = e.etapes.length, avant = k > 1 ? `étape ${e.etape + 1} sur ${k} : ` : '';
+  return avant + texteEtape(e, o);
+}
+function texteEtape(e, o) {
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
   return o.distance ? `planète entourée, à moins de ${ua(o.distance)}` : 'planète entourée';
@@ -105,7 +124,7 @@ export function suivreNiveau(e, dt) {
   for (const t of m.trous) e.frole = Math.min(e.frole, Math.hypot(m.joueur.x - t.x, m.joueur.y - t.y) - t.horizon);
   let reussi = false;
   if (m.prise !== e.prise) { // une accroche, un lâcher (ou une orbite cassée, qui compte comme un lâcher)
-    if (e.prise && !m.prise) e.sauts++;
+    if (e.prise && !m.prise) { e.sauts++; if (e.prise.p.friable) e.prise.p.mu = 0; } // friable : s'effondre au lâcher
     if (m.prise) reussi = accroche(e, m.prise.p);
     e.prise = m.prise;
   }
@@ -115,6 +134,10 @@ export function suivreNiveau(e, dt) {
     else if (!a.lent) { a.lent = true; e.message = `Trop lent : ${kms(v)} pour ${kms(a.vmin)}.`; }
   }
   if (e.anneaux.length && e.anneaux.every((a) => a.passe)) reussi = true;
+  if (reussi && e.etape < e.etapes.length - 1) { // étape suivante, en vol
+    e.ecartMax = Math.max(e.ecartMax, ...e.anneaux.map((a) => a.ecart));
+    charger(e, e.etapes[++e.etape]); e.message = `Étape ${e.etape} réussie. Ensuite : ${minuscule(but(e.o))}`; reussi = false;
+  }
   if (m.aspire) e.fin = { reussi: false, raison: 'trou' };
   else if (reussi) e.fin = { reussi: true, sauts: e.sauts, etoiles: etoiles(e.n, e), mesure: CRITERES[e.n.etoiles[0]].mesure(e) };
   else if (e.dehors >= BORD.delai) e.fin = { reussi: false, raison: 'bord' };

@@ -22,6 +22,17 @@ export const GALAXIES = [
         'la grille se plie', 'rayon de non-retour', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
       constellations: ['le Puits', 'la Spirale', "l'Œil", 'le Siphon', 'la Lanterne', 'le Gouffre', 'la Toupie', 'le Remous',
         'la Meule', 'la Bonde'] } },
+  // Carrière (graine 3) : des amas d'astéroïdes [x, y, rayon, nombre de cailloux] et des planètes friables [x, y]
+  // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
+  { nom: 'La Carrière', graine: 3, rayon: 3200,
+    amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
+      [1500, 2100, 220, 30], [2200, -1300, 220, 30]],
+    friables: [[-1133, 83], [-1594, -310], [-1586, -843], [2375, 438], [2457, 738], [2542, 1189], [2933, 444], [3154, -46], [2595, -528]],
+    theme: { papier: '#f1f2ec', g1: '#d9e4d5', g2: '#adc5a8', fill: '#fafaf6', accent: '#8a5a2e', fusee: 'sonde', millimetre: true,
+      formules: ['rebond : i = r', 'amas B-7', 'n° 433, 12 km', "ne s'accroche pas", 'choc élastique', "angle d'arrivée",
+        'friable : une fois', 'trier les blocs', 'F = μ / r²', 'à revoir !'],
+      constellations: ['le Tas', 'la Grêle', 'le Caillou', 'la Pioche', 'le Gravier', 'la Meule', "l'Éboulis", 'le Ricochet',
+        'le Galet', 'la Herse'] } },
 ];
 
 export const NIVEAUX = [
@@ -53,4 +64,18 @@ export const NIVEAUX = [
   { id: 'g2-4', galaxie: 1, nom: 'Le couloir', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 60, 140]] }, etoiles: ['centre', 0.15, 0.4] },
   { id: 'g2-5', galaxie: 1, nom: 'Derrière les trous', objectif: { type: 'cible', cible: [-1188, -1598], distance: 120 }, etoiles: ['precision', 50, 90] },
   { id: 'g2-6', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 7] },
+
+  // Carrière : un niveau pour chaque mécanique, puis trois expéditions (objectif « etapes », enchaînées en vol).
+  { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
+    aide: "Amas : des cailloux. On rebondit dessus, on ne s'y accroche pas." },
+  { id: 'g3-2', galaxie: 2, nom: 'Le Pont', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 8, 14],
+    aide: "Fissurée : on s'y accroche une fois, elle s'effondre derrière soi." },
+  { id: 'g3-3', galaxie: 2, nom: 'La Traversée', etoiles: ['temps', 60, 90], objectif: { type: 'etapes', etapes: [
+    { type: 'cible', cible: [-2270, 197] }, { type: 'anneaux', anneaux: [[-1100, 790, 90, 20]] }, { type: 'cible', cible: [-144, 1472] },
+    { type: 'anneaux', anneaux: [[1450, 1750, 90, 0]] }, { type: 'cible', cible: [2933, 444] }] } },
+  { id: 'g3-4', galaxie: 2, nom: "L'Éboulis", etoiles: ['temps', 70, 110], objectif: { type: 'etapes', etapes: [
+    { type: 'cible', cible: [1877, 344] }, { type: 'explorer', n: 4 }, { type: 'cible', cible: [2228, 2247] }, { type: 'cible', cible: [0, 0] }] } },
+  { id: 'g3-5', galaxie: 2, nom: 'Le Concasseur', etoiles: ['temps', 110, 170], objectif: { type: 'etapes', etapes: [
+    { type: 'anneaux', anneaux: [[-350, -950, 90, 0]] }, { type: 'cible', cible: [-252, -1777] }, { type: 'anneaux', anneaux: [[2150, -950, 90, 30]] },
+    { type: 'cible', cible: [1960, -1802] }, { type: 'explorer', n: 3 }, { type: 'cible', cible: [-2114, 2258] }, { type: 'cible', cible: [0, 0] }] } },
 ];
