@@ -174,25 +174,36 @@ function objectif(e, s) {
   if (e.cible && e.o.distance) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
   for (const [n, a] of e.anneaux.entries()) bague(a, n * 5 + 1, s);
 }
-// Un anneau comme une pièce d'instrument gravée : couronne hachurée entre deux traits fins, quatre repères de visée.
-// Passé : il ne reste que le trait au crayon et une coche.
+// Un anneau vu en perspective, comme ceux des planètes : moitié arrière pâle, moitié avant hachurée et appuyée.
+// Le passage compte dans le cercle entier : sa projection reste en pointillé. Passé : trait au crayon et coche.
+const INCL = 0.42, ROT = -0.12;
 function bague(a, g, s) {
   const { ctx } = P, c = a.vmin ? T.rouge : T.ink, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep;
+  const ell = (r, de, fin, sens = false) => ctx.ellipse(a.x, a.y, r, r * INCL, ROT, de, fin, sens);
   if (a.passe) {
-    ctx.globalAlpha = 0.45; plume(ptsCercle(a.x, a.y, a.r, g, 1.02), 1.1, T.crayon, g, 0.4); ctx.globalAlpha = 1;
+    ctx.globalAlpha = 0.45; ctx.strokeStyle = T.crayon; ctx.lineWidth = 1.1 / s; ctx.beginPath(); ell(a.r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
     plume([a.x - a.r * 0.18, a.y, a.x - a.r * 0.04, a.y + a.r * 0.14, a.x + a.r * 0.22, a.y - a.r * 0.18], 2, T.crayon, g, 0.3, plein);
     return;
   }
-  ctx.save(); ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.arc(a.x, a.y, ri, 0, 7, true); ctx.clip();
-  ctx.strokeStyle = c; ctx.globalAlpha = 0.55; ctx.lineWidth = 0.9 / s; ctx.beginPath();
-  for (let d = -a.r * 2; d < a.r * 2; d += 5 / s) { ctx.moveTo(a.x + d - a.r, a.y + a.r); ctx.lineTo(a.x + d + a.r, a.y - a.r); }
-  ctx.stroke(); ctx.restore();
-  ctx.strokeStyle = c; ctx.lineWidth = 1.6 / s; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke();
-  ctx.lineWidth = 1 / s; ctx.beginPath(); ctx.arc(a.x, a.y, ri, 0, 7); ctx.stroke();
-  for (let k = 0; k < 4; k++) {
-    const t = (k * Math.PI) / 2 + 0.785, x = Math.cos(t), y = Math.sin(t);
-    plume(ptsLigne(a.x + x * ri, a.y + y * ri, a.x + x * (ri - 9 / s), a.y + y * (ri - 9 / s), g + k, 0), 1.3, c, g + k, 0.1);
+  ctx.strokeStyle = T.crayon; ctx.globalAlpha = 0.5; ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
+  ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  for (const [de, fin, al, w] of [[Math.PI, 2 * Math.PI, 0.3, 1], [0, Math.PI, 0.6, 1.7]]) {
+    ctx.save(); ctx.beginPath(); ell(a.r, de, fin); ell(ri, fin, de, true); ctx.clip();
+    ctx.strokeStyle = c; ctx.globalAlpha = al; ctx.lineWidth = 0.9 / s; ctx.beginPath();
+    for (let d = -a.r * 2; d < a.r * 2; d += 4 / s) { ctx.moveTo(a.x + d - a.r, a.y + a.r); ctx.lineTo(a.x + d + a.r, a.y - a.r); }
+    ctx.stroke(); ctx.restore();
+    ctx.globalAlpha = al === 0.3 ? 0.55 : 1; ctx.strokeStyle = c;
+    ctx.lineWidth = w / s; ctx.beginPath(); ell(a.r, de, fin); ctx.stroke();
+    ctx.lineWidth = (w * 0.6) / s; ctx.beginPath(); ell(ri, de, fin); ctx.stroke();
   }
+  // Repères de visée, dans le plan de l'anneau : ils rétrécissent avec la perspective.
+  const plan = (r, t) => [a.x + r * Math.cos(t) * Math.cos(ROT) - r * INCL * Math.sin(t) * Math.sin(ROT), a.y + r * Math.cos(t) * Math.sin(ROT) + r * INCL * Math.sin(t) * Math.cos(ROT)];
+  ctx.strokeStyle = c; ctx.lineWidth = 1.3 / s;
+  for (let k = 0; k < 4; k++) {
+    const t = (k * Math.PI) / 2 + Math.PI / 4, [x1, y1] = plan(ri, t), [x2, y2] = plan(ri - 11 / s, t);
+    ctx.globalAlpha = Math.sin(t) > 0 ? 1 : 0.55; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
 }
 function texteObjectifs(e, ecran) {
   const s = P.s;
