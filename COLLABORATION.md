@@ -17,6 +17,21 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
+
+- Décision (gacarrere, sur propositions) : titre « Galaxie 1 : niveau 3 » ; une consigne de journal de bord par
+  niveau (`but` dans niveaux.js : « Paré au décollage : mettons-nous en orbite autour de la planète entourée »,
+  « Cap sur la planète entourée », « Photographions la planète entourée : moins de 0,13 UA »…) ; plus de note au
+  crayon sous la consigne. Raté : « Hors carte, sortis de la galaxie, retour à la base » ; « Aspirés, les trous
+  noirs aspirent… on perd du temps ». Réussi : « Objectif atteint », et « Galaxie 1 cartographiée » au dernier
+  niveau d'une galaxie. Sommaire : « Paré au décollage », puis « Reprendre la route : … ». En bas : « Paré au
+  décollage : tirer, puis relâcher », « Hors galaxie : demi-tour ! 3… », et au niveau 1 seulement, une fois
+  parti, « Maintenir pour se mettre en orbite » (`envol`). Décollage limité : « Moteur bridé ».
+- « Le bon angle » se réussissait d'un lancer (gacarrere). Son anneau passe sous le départ, couché : 6 lancers
+  directs sur 1 800 passent encore (courbés par la gravité), contre 156 solutions avec une accroche ; 3 étoiles
+  atteintes en simulation. Un anneau strictement impossible d'un seul lancer demanderait un obstacle ou une règle
+  (anneau à sens unique, trou de ver) : la gravité courbe assez pour presque tout atteindre.
+
 ## 2026-12-08 — Trois étoiles atteignables, vérifié par simulation (Claude)
 
 - Mesure : pour chaque niveau, une réussite simulée (lancers directs, joueur au hasard) atteint le seuil des

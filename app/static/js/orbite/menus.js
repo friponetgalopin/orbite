@@ -17,8 +17,7 @@ export const ouvert = () => !!document.querySelector('dialog[open]');
 // Sommaire : reprendre au premier niveau sans étoile, ou choisir un niveau, galaxie par galaxie.
 export function remplirSommaire(prog, choisir) {
   const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i);
-  const verbe = i < 0 ? 'Rejouer' : NIVEAUX.some((n) => prog[n.id]) ? 'Continuer' : 'Commencer';
-  $('m-continuer').textContent = `${verbe} : ${NIVEAUX[suite].nom}`;
+  $('m-continuer').textContent = NIVEAUX.some((n) => prog[n.id]) ? `Reprendre la route : ${NIVEAUX[suite].nom}` : 'Paré au décollage';
   $('m-continuer').onclick = () => choisir(suite);
   const sections = GALAXIES.map((g, gi) => {
     const L = NIVEAUX.map((n, k) => [n, k]).filter(([n]) => n.galaxie === gi);
@@ -42,13 +41,12 @@ export function paliers(box, n) {
   box.replaceChildren(el('span', '', `★★★ ${texteCritere(cle, a)}`), el('span', '', `★★ ${texteCritere(cle, b)}`));
 }
 
-// Fiche de départ : où l'on est, l'objectif, la contrainte et la note au crayon s'il y en a.
+// Fiche de départ : où l'on est, la consigne, la contrainte s'il y en a une.
 export function remplirDepart(n) {
   const c = consigne(n);
   $('d-titre').textContent = `Galaxie ${n.galaxie + 1} : niveau ${rang(n)[0]}`;
   $('d-but').textContent = c.but;
   $('d-contraintes').textContent = c.contrainte;
-  $('d-aide').textContent = n.aide || '';
 }
 
 // Niveau raté : la cause, en une note.

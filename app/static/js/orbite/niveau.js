@@ -25,19 +25,15 @@ export function ecartPassage(a, j) {
 // Hors du disque de la galaxie (la dérive), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
 
-// Fiche de départ : l'objectif en une phrase, et la contrainte s'il y en a une.
+// Fiche de départ : la consigne de journal de bord, et la contrainte s'il y en a une.
 export function consigne(n) {
-  const o = n.objectif, porte = (o.anneaux || []).map((a) => a[4]).find(Boolean), k = (o.anneaux || []).length;
-  const but = o.type === 'explorer' ? `Accroche-toi à ${o.n} planètes.`
-    : o.type === 'anneaux' ? `Traverse ${k > 1 ? `les ${k} anneaux` : "l'anneau"}${porte ? ` à ${kms(porte)} au moins` : ''}.`
-    : `Atteins la planète entourée${o.distance ? `, à moins de ${ua(o.distance)} de son centre` : ''}.`;
-  return { but, contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
+  return { but: n.but, contrainte: n.decollage ? `Moteur bridé : décollage limité à ${kms(n.decollage)}.` : '' };
 }
 
-// Pourquoi un niveau est raté (e.fin.raison), en note au crayon.
+// Pourquoi un niveau est raté (e.fin.raison), au journal de bord.
 export const ECHECS = {
-  bord: { titre: 'Dérive', texte: `Ne plus sortir de la galaxie. ${BORD.delai} s, pas une de plus.` },
-  trou: { titre: 'Aspiré', texte: 'Les trous noirs aspirent… on perd du temps.' },
+  bord: { titre: 'Hors carte', texte: 'Sortis de la galaxie. Retour à la base.' },
+  trou: { titre: 'Aspirés', texte: 'Les trous noirs aspirent… on perd du temps.' },
 };
 
 // Étoiles : chaque niveau mesure ce qui compte pour lui (n.etoiles = [critère, seuil 3 étoiles, seuil 2]).

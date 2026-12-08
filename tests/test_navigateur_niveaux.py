@@ -153,19 +153,20 @@ def test_trou_noir_regles(page):
 
 
 def test_consigne_et_echecs(page):
-    """Fiche de départ : l'objectif en une phrase (cercle, porte compris), le décollage limité à part ; chaque
-    cause d'échec a son texte."""
+    """Fiche de départ : chaque niveau a sa consigne, qui donne la distance ou la vitesse demandée ; le décollage
+    limité à part ; chaque cause d'échec a son texte."""
     r = run(
         page,
         NIV
         + """
         const c = (id) => P.consigne(P.NIVEAUX.find((n) => n.id === id));
         P.NIVEAUX[0].decollage = 300; const limite = c('g1-1'); delete P.NIVEAUX[0].decollage;
-        return { cercle: c('g1-9'), limite, porte: c('g2-2'), explorer: c('g1-13'), raisons: Object.keys(P.ECHECS) };
+        // Chaque consigne existe ; celle d'un niveau « à moins de X » ou à porte en donne la valeur.
+        const valeurs = P.NIVEAUX.filter((n) => !n.but || (n.objectif.distance && !n.but.includes(P.ua(n.objectif.distance)))
+            || (n.objectif.anneaux || []).some((a) => a[4] && !n.but.includes(P.kms(a[4])))).map((n) => n.id);
+        return { cercle: c('g1-9'), limite, explorer: c('g1-13'), valeurs, raisons: Object.keys(P.ECHECS) };
         """,
     )
-    assert r["cercle"] == {"but": "Atteins la planète entourée, à moins de 0,13 UA de son centre.", "contrainte": ""}
-    assert r["limite"]["contrainte"] == "Décollage limité à 30 km/s."
-    assert r["porte"]["but"] == "Traverse l'anneau à 100 km/s au moins."
-    assert r["explorer"]["but"] == "Accroche-toi à 2 planètes."
-    assert sorted(r["raisons"]) == ["bord", "trou"]
+    assert r["limite"]["contrainte"] == "Moteur bridé : décollage limité à 30 km/s."
+    assert r["cercle"]["contrainte"] == "" and r["explorer"]["but"] == "Faisons escale sur deux planètes."
+    assert r["valeurs"] == [] and sorted(r["raisons"]) == ["bord", "trou"]
