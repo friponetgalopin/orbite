@@ -1,7 +1,7 @@
 // Menus du jeu, dans des <dialog> (index.html) ouverts en modal : le jeu derrière est inerte et en pause
 // (main.js). Sommaire à l'entrée, fiche de départ d'un niveau, niveau raté et pourquoi. Lit la progression
 // (étoiles par id de niveau, gardée par main.js) ; n'écrit rien.
-import { ECHECS, consigne } from "./niveau.js";
+import { ECHECS, consigne, texteCritere } from "./niveau.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,7 +23,7 @@ export function remplirSommaire(prog, choisir) {
   const sections = GALAXIES.map((g, gi) => {
     const L = NIVEAUX.map((n, k) => [n, k]).filter(([n]) => n.galaxie === gi);
     const total = L.reduce((s, [n]) => s + (prog[n.id] || 0), 0), h = el('h3', '', g.nom), ol = el('ol');
-    h.append(' ', el('span', 'note', `${total} ★ sur ${3 * L.length}`));
+    h.append(' ', el('span', 'note', `${total}/${3 * L.length} ★`));
     for (const [n, k] of L) {
       const e = prog[n.id] || 0, b = el('button', 'ligne'), li = el('li');
       b.type = 'button'; b.onclick = () => choisir(k);
@@ -36,22 +36,25 @@ export function remplirSommaire(prog, choisir) {
   $('m-galaxies').replaceChildren(...sections);
 }
 
-// Fiche de départ : où l'on est, le but, les contraintes, la mécanique, ce qui fait perdre, les étoiles.
-export function remplirDepart(n) {
-  const [k, nb] = rang(n), c = consigne(n);
-  $('d-rang').textContent = `${GALAXIES[n.galaxie].nom}, niveau ${k} sur ${nb}`;
-  $('d-titre').textContent = n.nom;
-  $('d-but').textContent = c.but;
-  $('d-contraintes').replaceChildren(...c.contraintes.map((t) => el('li', '', t)));
-  $('d-aide').textContent = n.aide || '';
-  $('d-perdre').textContent = c.perdre;
-  $('d-etoiles').textContent = `3 étoiles en ${plural(n.etoiles[0], 'saut')} au plus, 2 en ${n.etoiles[1]}.`;
+// Les deux paliers d'étoiles d'un niveau, une ligne chacun.
+export function paliers(box, n) {
+  const [cle, a, b] = n.etoiles;
+  box.replaceChildren(el('span', '', `★★★ ${texteCritere(cle, a)}`), el('span', '', `★★ ${texteCritere(cle, b)}`));
 }
 
-// Niveau raté : la cause, comment faire mieux, et le temps tenu.
-export function remplirRate(raison, temps) {
-  const r = ECHECS[raison];
-  $('r-titre').textContent = r.titre;
-  $('r-texte').textContent = r.texte;
-  $('r-temps').textContent = `Après ${temps.toFixed(1).replace('.', ',')} s de vol. Tu repars du décollage.`;
+// Fiche de départ, en notes : où l'on est, le but, la contrainte, la mécanique, les étoiles.
+export function remplirDepart(n) {
+  const [k, nb] = rang(n), c = consigne(n);
+  $('d-rang').textContent = `${GALAXIES[n.galaxie].nom}, ${k}/${nb}`;
+  $('d-titre').textContent = n.nom;
+  $('d-but').textContent = c.but;
+  $('d-contraintes').textContent = c.contraintes.join(' ; ');
+  $('d-aide').textContent = n.aide || '';
+  paliers($('d-etoiles'), n);
+}
+
+// Niveau raté : la cause, en une note.
+export function remplirRate(raison) {
+  $('r-titre').textContent = ECHECS[raison].titre;
+  $('r-texte').textContent = ECHECS[raison].texte;
 }

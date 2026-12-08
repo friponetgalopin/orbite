@@ -54,7 +54,9 @@ def test_niveau_cible_et_mort_au_bord(page):
         const b = P.lancerNiveau(0); partir(b); Object.assign(b.m.joueur, { x: b.g.rayon + 300, y: 0, vx: 0, vy: 0 });
         suivre(b, P.BORD.delai - 0.1); const vivant = !b.fin; suivre(b, 0.2);
         return { fin: e.fin, temps: e.temps, vmax: e.vmax, loin, proche: d.fin, vivant, mort: b.fin,
-                 etoiles: [1, 2, 3, 9].map((s) => P.etoiles({ etoiles: [1, 2] }, s)) };
+                 etoiles: [1, 2, 3, 9].map((s) => P.etoiles({ etoiles: ['sauts', 1, 2] }, { sauts: s })),
+                 vite: [1400, 1200, 900].map((v) => P.etoiles({ etoiles: ['vitesse', 1300, 1150] }, { vmax: v })),
+                 textes: [P.texteCritere('temps', 4), P.texteCritere('vitesse', 1300), P.texteCritere('sauts', 1, false)] };
         """,
     )
     assert r["fin"]["reussi"] and r["fin"]["sauts"] == 2
@@ -62,7 +64,8 @@ def test_niveau_cible_et_mort_au_bord(page):
     assert r["loin"]["fin"] is None and "Trop loin" in r["loin"]["message"]
     assert r["proche"]["reussi"] and r["proche"]["sauts"] == 2
     assert r["vivant"] and r["mort"] == {"reussi": False, "raison": "bord"}
-    assert r["etoiles"] == [3, 2, 1, 1]
+    assert r["etoiles"] == [3, 2, 1, 1] and r["vite"] == [3, 2, 1]  # plus petit vaut mieux, sauf la vitesse
+    assert r["textes"] == ["vol ≤ 4,0 s", "pointe ≥ 130 km/s", "1 saut"]
 
 
 def test_niveau_explorer(page):
@@ -79,7 +82,7 @@ def test_niveau_explorer(page):
         return { n, apres, texte, fin: e.fin };
         """,
     )
-    assert r["apres"] == 1 and f"1 sur {r['n']}" in r["texte"]
+    assert r["apres"] == 1 and f"1/{r['n']}" in r["texte"]
     assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1 + 3 + (
         r["n"] - 2
     )  # décollage, 3 lâchers, puis un par planète sauf la dernière
@@ -150,8 +153,7 @@ def test_trou_noir_regles(page):
 
 
 def test_consigne_et_echecs(page):
-    """Fiche de départ : but, contraintes (cercle, décollage limité, porte), ce qui fait perdre selon la galaxie ;
-    chaque cause d'échec a son texte."""
+    """Fiche de départ : but, contraintes (cercle, décollage limité, porte) ; chaque cause d'échec a son texte."""
     r = run(
         page,
         NIV
@@ -161,9 +163,10 @@ def test_consigne_et_echecs(page):
         return { cercle: c('g1-9'), limite, porte: c('g2-2'), explorer: c('g1-13'), raisons: Object.keys(P.ECHECS) };
         """,
     )
-    assert "entourée de rouge" in r["cercle"]["but"] and "cercle pointillé" in r["cercle"]["contraintes"][0]
-    assert "trou noir" not in r["cercle"]["perdre"] and "trou noir" in r["porte"]["perdre"]
-    assert r["limite"]["contraintes"] == ["Ton décollage est limité à 30 km/s."]
-    assert "100 km/s" in r["porte"]["contraintes"][0]
-    assert r["explorer"]["but"] == "Accroche-toi à 2 planètes différentes." and r["explorer"]["contraintes"] == []
+    assert r["cercle"]["but"] == "la planète cerclée" and r["cercle"]["contraintes"] == [
+        "à moins de 0,13 UA de son centre"
+    ]
+    assert r["limite"]["contraintes"] == ["décollage ≤ 30 km/s"]
+    assert r["porte"]["contraintes"] == ["porte : 100 km/s au moins"]
+    assert r["explorer"]["but"] == "2 planètes différentes" and r["explorer"]["contraintes"] == []
     assert sorted(r["raisons"]) == ["bord", "trou"]

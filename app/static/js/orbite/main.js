@@ -2,8 +2,8 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardés dans le navigateur
 // (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { BORD, lancerNiveau, suivreNiveau, texteObjectif } from "./niveau.js";
-import { ouvert, ouvrir, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
+import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
+import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { dessiner, noterTrace } from "./rendu.js";
@@ -21,14 +21,14 @@ function demarrer() {
   const v = { ctx: cv.getContext('2d'), monde: null, voirPred: true, trace: [], reperes: [], notes: [], W: 0, H: 0, dpr: 1, echelle: 1 };
   let tenir = false, tir = null; // tir : point où le geste de décollage a commencé (pixels écran)
   let e = null; // état du niveau en cours (niveau.js)
-  const AIDE_DECOLLAGE = "Tire vers l'arrière puis relâche pour décoller : plus tu tires, plus tu pars vite. Au clavier : flèches pour viser, Espace pour partir.";
+  const AIDE_DECOLLAGE = "Tire, relâche (clavier : flèches, Espace).";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     $('fiche').hidden = true;
     const [k, nb] = rang(e.n);
     $('niveau').textContent = `${e.g.nom}, niveau ${k} sur ${nb} : ${e.n.nom}`;
     $('objectif').textContent = texteObjectif(e);
-    $('info').textContent = (e.m.forceMax ? `Décollage limité à ${kms(e.m.forceMax)}. ` : '') + message;
+    $('info').textContent = message;
   }
   // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
   function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
@@ -64,7 +64,7 @@ function demarrer() {
   const retour = () => jouer(e.i);
   function finir() {
     const f = e.fin, n = e.n, temps = e.temps;
-    if (!f.reussi) { remplirRate(f.raison, temps); jouer(e.i); ouvrir('rate'); return; }
+    if (!f.reussi) { remplirRate(f.raison); jouer(e.i); ouvrir('rate'); return; }
     prog[n.id] = Math.max(prog[n.id] || 0, f.etoiles);
     try { localStorage.setItem('orbite-progression', JSON.stringify(prog)); } catch {}
     $('f-etoiles').textContent = '★'.repeat(f.etoiles) + '☆'.repeat(3 - f.etoiles);
@@ -73,7 +73,8 @@ function demarrer() {
     $('f-temps').textContent = dec(temps, 1) + ' s';
     $('f-vmax').textContent = kms(e.vmax);
     $('f-vmin').textContent = kms(e.vmin);
-    $('f-objectif').textContent = `3 étoiles en ${n.etoiles[0]} saut${n.etoiles[0] > 1 ? 's' : ''} au plus, 2 en ${n.etoiles[1]}.`;
+    paliers($('f-objectif'), n);
+    const ici = document.createElement('b'); ici.textContent = texteCritere(n.etoiles[0], f.mesure, false); $('f-objectif').prepend(ici);
     const [k, nb] = rang(n), fin = k === nb, dernier = e.i === NIVEAUX.length - 1;
     $('f-titre').textContent = fin ? `${e.g.nom} terminée` : `${n.nom} : réussi`;
     $('f-suivant').textContent = dernier ? 'Recommencer au niveau 1' : fin ? 'Galaxie suivante' : 'Niveau suivant';
@@ -90,7 +91,7 @@ function demarrer() {
   function partir() {
     tir = null;
     $('info').textContent = decoller(v.monde)
-      ? `Décollage : ${kms(v.monde.force)} une fois sorti de l'attraction. Maintiens pour t'accrocher à une planète, relâche pour repartir.`
+      ? ''
       : AIDE_DECOLLAGE;
   }
   // Clavier : ←/→ tournent la visée de 5°, ↑/↓ changent la force de 25 px/s.

@@ -17,6 +17,20 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Menus en notes de carnet ; un critère d'étoiles par niveau (gacarrere + Claude)
+
+- Retour (gacarrere) : « beaucoup trop de texte, je veux une ambiance carnet ». Fiche de départ réduite au nom,
+  au but en trois mots, à la contrainte en rouge, à une note à la main (`aide`, une ligne) et aux deux paliers
+  d'étoiles. Écran raté : la cause et une ligne. Sommaire sans phrase d'accroche. Objectif du tableau de bord en
+  note (« anneaux : 0/1 »), aide du décollage en une ligne, plus de message au décollage.
+- Retour (gacarrere) : les étoiles au nombre de sauts ne vont pas à chaque niveau. Chaque niveau a son critère
+  (`etoiles: [critère, seuil 3, seuil 2]`, CRITERES dans niveau.js) : temps de vol, sauts, précision de
+  l'accroche (distance au centre de la cible), passage au centre de l'anneau (écart de la corde tracée, de 0 à
+  100 %), distance au trou noir au plus près, vitesse de pointe. Seuils calés sur des réussites simulées
+  (lancers directs et joueur au hasard) : 3 étoiles vers les 10 % meilleures, 2 vers la médiane.
+- « Demi-tour » : la cible est la planète sous le départ (24, 1081) ; l'ancienne était à gauche, comme le
+  niveau 1 (gacarrere).
+
 ## 2026-12-08 — Galaxie 2 recalée pour le départ par le haut ; un ciel par galaxie (gacarrere + Claude)
 
 - Fait : le premier trou noir de la galaxie 2 passe de (600, 450), sous le départ, à (450, −600), au-dessus :

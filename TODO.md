@@ -55,7 +55,7 @@ Demandés par gacarrere le 8 déc. :
 - [x] [L] Squelette des niveaux : galaxie finie (graine 1, rayon 3 500 px, 50 planètes), 6 niveaux « atteindre
   la cible », décollage → objectif → fiche de fin → niveau suivant, mort dans la brume du bord (3 s),
   progression dans le navigateur (7 déc.)
-- [ ] [S] Régler les seuils d'étoiles des 12 niveaux en jouant (posés à l'estime, raccourci dans niveaux.js)
+- [ ] [S] Régler les seuils d'étoiles en jouant (calés le 8 déc. sur des lancers simulés, raccourci dans niveaux.js)
 - [x] [S] Niveaux trop faciles (retour de gacarrere, 8 déc.) : objectif « s'accrocher à moins de X de la cible »,
   avec un cercle pointillé autour (niveaux « Au plus près », « Au bord »)
 - [ ] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) ; à revoir avec le plan de design
@@ -68,7 +68,7 @@ Demandés par gacarrere le 8 déc. :
   premier lancer. Règle : la galaxie ne change pas d'un niveau à l'autre ; la difficulté vient de l'endroit où
   l'on place l'objectif et de règles propres au niveau. Pistes : objectif près d'un trou noir, chrono sur un
   parcours, planètes à usage unique (réinitialisées à chaque niveau)
-- [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
+- [x] [S] Revoir le nombre d'étoiles et leur attribution : un critère par niveau (8 déc.)
 - [x] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
 - [x] [M] Trous noirs : choisir entre accrochable et non accrochable après essai → non accrochable (8 déc.)
 - [x] [M] Placer les trous noirs dans la galaxie 2 : trois trous noirs, six niveaux (8 déc.)

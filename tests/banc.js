@@ -201,7 +201,7 @@ async (P) => {
     sauts.sort((x, y) => x - y);
     const taux = Math.round((100 * sauts.length) / ESSAIS);
     lignes.push(`${String(i + 1).padStart(2)}. ${n.nom.padEnd(22)} ${n.objectif.type.padEnd(9)} réussite ${String(taux).padStart(3)} %`
-      + (sauts.length ? ` · ${q(sauts, 0.5)} sauts (étoiles : ${n.etoiles[0]} / ${n.etoiles[1]})` : ' · à vérifier : aucune réussite'));
+      + (sauts.length ? ` · ${q(sauts, 0.5)} sauts (étoiles : ${n.etoiles.join(' ')})` : ' · à vérifier : aucune réussite'));
   }
   return lignes;
 }
