@@ -52,7 +52,7 @@ export function dessiner(v) {
   for (let y = Math.floor((j.y - vue) / 100) * 100; y < j.y + vue; y += 100) { ctx.strokeStyle = y % 500 ? T.g1 : T.g2; ctx.beginPath(); ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); ctx.stroke(); }
   dessinerCiel(m, vue);
   if (Number.isFinite(m.rayon) && Math.hypot(j.x, j.y) > m.rayon - vue * 1.5) { // bord de galaxie : papier voilé et hachuré
-    const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.arc(0, 0, R, 0, 7, true); ctx.clip();
+    const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.moveTo(R, 0); ctx.arc(0, 0, R, 0, 7); ctx.clip('evenodd'); // un arc « à rebours » de 0 à 7 ne fait pas le tour
     ctx.fillStyle = T.voile; ctx.fillRect(j.x - vue, j.y - vue, 2 * vue, 2 * vue);
     ctx.strokeStyle = T.cr; ctx.lineWidth = 1.1 / s; const pas = 14 / s, d0 = Math.floor((j.x - j.y - 2 * vue) / pas) * pas;
     for (let d = d0; d < j.x - j.y + 2 * vue; d += pas) { ctx.beginPath(); ctx.moveTo(d + j.y - vue, j.y - vue); ctx.lineTo(d + j.y + vue, j.y + vue); ctx.stroke(); }
