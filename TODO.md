@@ -41,11 +41,13 @@ gacarrere, puis le code et la mesure.
   parcours, planètes à usage unique (réinitialisées à chaque niveau)
 - [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
 - [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
-- [ ] [M] Trous noirs : choisir entre accrochable et non accrochable après essai (niveaux 13 et 14, choisis dans
-  Réglages), puis les placer dans la galaxie 2
+- [x] [M] Trous noirs : choisir entre accrochable et non accrochable après essai → non accrochable (8 déc.)
+- [ ] [M] Placer les trous noirs dans la galaxie 2 (aujourd'hui un seul, dans la galaxie « Essai », niveau 13)
 - [ ] [L] Progression par galaxie (gacarrere, 8 déc.) : galaxie 1 simple et petite, pour apprendre ; galaxie 2
   introduit le trou noir ; galaxie 3 un autre mécanisme (amas d'astéroïdes : on rebondit dessus, on ne s'y
   accroche pas) ; et ainsi de suite, pour monter la difficulté et ne pas lasser
+- [ ] [M] Idée d'élément (gacarrere, 8 déc.) : trou de ver. Un anneau qu'on ne traverse que dans un sens et qui
+  renvoie dans une direction donnée à une vitesse donnée, quelles que soient la vitesse et la direction d'entrée
 - [ ] [XS] Galaxie 1 plus petite (aujourd'hui 3 500 px de rayon, 50 planètes)
 - [ ] [XS] Étiquette de la porte qui chevauche celle de la vitesse quand on passe dessous
 - [ ] [M] Niveaux encore trop faciles (gacarrere, 8 déc. : « le concept est bien ») : rendre la difficulté

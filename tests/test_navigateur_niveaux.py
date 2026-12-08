@@ -122,52 +122,41 @@ def test_porte_de_la_fronde_passable(page):
     assert r is not None
 
 
-def test_trou_noir_essais_faisables(page):
-    """Porte à 1 100 px/s près du trou noir, décollage à 800 au plus : passable en plongeant près du trou noir
-    (non accrochable), ou en s'y accrochant moins de 2,5 s (accrochable). On cherche un lancer qui marche."""
+def test_trou_noir_essai_faisable(page):
+    """Porte à 1 100 px/s près du trou noir, décollage à 800 au plus : passable en plongeant près du trou noir.
+    On cherche un lancer qui marche."""
     r = run(
         page,
         NIV
         + """
-        const chercher = (id, accrocher) => {
-            for (let k = 0; k < 120; k++) for (const f of [800, 650, 500]) {
-                const e = par(id), m = e.m, t0 = m.trous[0], a = (k * 3 * Math.PI) / 180;
-                P.viser(m, f * Math.cos(a), f * Math.sin(a)); P.decoller(m);
-                for (let t = 0; t < 10 && !e.fin; t += DT) {
-                    P.pas(m); P.suivreNiveau(e, DT);
-                    const d = Math.hypot(m.joueur.x - t0.x, m.joueur.y - t0.y);
-                    if (accrocher && !m.prise && d < 115 && P.planeteProche(m) === t0) P.appuyer(m);
-                    if (m.prise && m.prise.tau > 2.3) P.lacher(m);
-                }
-                if (e.fin && e.fin.reussi) return { k, f, vmax: Math.round(e.vmax) };
-            }
-            return null;
-        };
-        return { libre: chercher('essai-trou', false), accroche: chercher('essai-trou-a', true) };
+        for (let k = 0; k < 120; k++) for (const f of [800, 650, 500]) {
+            const e = par('essai-trou'), m = e.m, a = (k * 3 * Math.PI) / 180;
+            P.viser(m, f * Math.cos(a), f * Math.sin(a)); P.decoller(m);
+            for (let t = 0; t < 10 && !e.fin; t += DT) { P.pas(m); P.suivreNiveau(e, DT); }
+            if (e.fin && e.fin.reussi) return { k, f };
+        }
+        return null;
         """,
     )
-    assert r["libre"] is not None and r["accroche"] is not None
+    assert r is not None
 
 
 def test_trou_noir_regles(page):
-    """Non accrochable : ignoré par l'accroche. Accrochable : aspiré au bout de TROU.delai s. L'horizon aspire ;
-    la trajectoire prédite, elle, ne change rien."""
+    """Ignoré par l'accroche ; l'horizon aspire ; la trajectoire prédite, elle, ne change rien."""
     r = run(
         page,
         NIV
         + """
-        const pres = (e, d) => { const t = e.m.trous[0]; Object.assign(e.m.joueur, { x: t.x, y: t.y - d, vx: 900, vy: 0 }); return t; };
-        const a = par('essai-trou'); partir(a); const ta = pres(a, 100); const proche = P.planeteProche(a.m); P.appuyer(a.m);
+        const a = par('essai-trou'); partir(a); const ta = a.m.trous[0];
+        Object.assign(a.m.joueur, { x: ta.x, y: ta.y - 100, vx: 900, vy: 0 });
+        const proche = P.planeteProche(a.m); P.appuyer(a.m);
         const ignore = proche !== ta && (!a.m.prise || a.m.prise.p !== ta);
-        const b = par('essai-trou-a'); partir(b); const tb = pres(b, 200); P.appuyer(b.m); const tenu = !!b.m.prise && b.m.prise.p === tb;
-        suivre(b, P.TROU.delai - 0.1); const vivant = !b.fin; suivre(b, 0.2);
         const c = par('essai-trou'); partir(c); const tc = c.m.trous[0];
         // Sous le trou noir : la chute évite la porte.
         Object.assign(c.m.joueur, { x: tc.x, y: tc.y + 200, vx: 0, vy: 0 }); P.prediction(c.m); const apresPred = !!c.m.aspire;
         suivre(c, 3);
-        return { ignore, tenu, vivant, fin: b.fin, apresPred, chute: c.fin };
+        return { ignore, apresPred, chute: c.fin };
         """,
     )
-    assert r["ignore"] and r["tenu"] and r["vivant"]
-    assert r["fin"] == {"reussi": False, "raison": "trou"}
+    assert r["ignore"]
     assert not r["apresPred"] and r["chute"] == {"reussi": False, "raison": "trou"}

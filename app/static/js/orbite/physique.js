@@ -1,5 +1,5 @@
 // Un pas de simulation, l'accroche (appuyer / lâcher), les contacts, l'énergie et la trajectoire prédite.
-import { PHYS, TROU, attenuation, potentiel } from "./gravite.js";
+import { PHYS, attenuation, potentiel } from "./gravite.js";
 import { actualiserMonde, verifierCible } from "./monde.js";
 import { orbiteImposee, suivreOrbite } from "./orbite.js";
 
@@ -62,7 +62,6 @@ export function pas(m, dt = PHYS.dt) {
   if (m.decollage) { m.t += dt; return; } // posé : immobile tant qu'on vise
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
-    if (m.prise.p.trou && m.prise.tau >= TROU.delai) { m.prise = null; m.aspire = true; m.t += dt; return; }
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
     for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
     m.t += dt;
@@ -87,10 +86,10 @@ export function vitesse(m) { return Math.hypot(m.joueur.vx, m.joueur.vy); }
 export function planeteProche(m) {
   let best = null, bd = Infinity;
   for (const p of m.planetes) {
-    if (p.trou && !p.accrochable) continue;
-    const r = distance(m, p), R = p.trou ? p.horizon : p.R;
-    if (r / R >= m.cfg.portee) continue;
-    if (r - R < bd) { bd = r - R; best = p; }
+    if (p.trou) continue; // on ne s'accroche pas à un trou noir
+    const r = distance(m, p);
+    if (r / p.R >= m.cfg.portee) continue;
+    if (r - p.R < bd) { bd = r - p.R; best = p; }
   }
   return best;
 }
