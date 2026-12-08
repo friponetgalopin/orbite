@@ -118,32 +118,32 @@ def shot() -> None:
 
 
 def icons() -> None:
-    """Génère les icônes PWA/iOS depuis app/static/icons/icon.svg (carré, dessin centré)."""
+    """Génère les icônes PWA/iOS et l'icône d'onglet avec le code de dessin du jeu (app/static/js/orbite/icone.js)."""
+    import base64
+
     from playwright.sync_api import sync_playwright
 
     icons_dir = ROOT / "app/static/icons"
-    svg = (icons_dir / "icon.svg").read_text()
-    bg = os.environ.get("ICON_BG", "#eef0ea")
-    # Le papier du carnet remplit tout le carré, et le dessin tient dans les 80 % du centre (zone sûre maskable) :
-    # même échelle partout.
-    targets = [  # (fichier, taille, part de la taille occupée par le dessin, fond)
-        ("icon-192.png", 192, 1.0, bg),
-        ("icon-512.png", 512, 1.0, bg),
-        ("icon-maskable-512.png", 512, 1.0, bg),
-        ("apple-touch-icon.png", 180, 1.0, bg),
+    targets = [
+        ("icon-192.png", 192),
+        ("icon-512.png", 512),
+        ("icon-maskable-512.png", 512),
+        ("apple-touch-icon.png", 180),
+        ("icon-32.png", 32),
     ]
-    with sync_playwright() as p:
+    with _server() as url, sync_playwright() as p:
         browser = _browser(p)
-        for name, size, scale, fill in targets:
-            page = browser.new_page(viewport={"width": size, "height": size})
-            inner = int(size * scale)
-            page.set_content(
-                f'<body style="margin:0;display:grid;place-items:center;width:{size}px;height:{size}px;'
-                f'background:{fill}"><div style="width:{inner}px;height:{inner}px">{svg}</div>'
-                "<style>svg{width:100%;height:100%;display:block}</style></body>"
+        page = browser.new_page()
+        page.goto(url + "/")
+        for name, size in targets:
+            data = page.evaluate(
+                """async (t) => { const { dessinerIcone } = await import('/static/js/orbite/icone.js');
+                const c = document.createElement('canvas'); c.width = c.height = t;
+                dessinerIcone(c.getContext('2d'), t);
+                return c.toDataURL('image/png'); }""",
+                size,
             )
-            page.screenshot(path=icons_dir / name, omit_background=fill == "transparent")
-            page.close()
+            (icons_dir / name).write_bytes(base64.b64decode(data.split(",")[1]))
             print(f"  app/static/icons/{name}")
         browser.close()
 

@@ -83,13 +83,13 @@ export function texteCiel(m, vue, ecran, W, H) {
 export const famille = (p) => Math.floor(p.teinte / 90); // 0 simple, 1 à anneau, 2 géante à bandes, 3 cratérisée
 
 // Demi-anneau incliné : la moitié arrière (de π à 2π) se dessine avant la planète, l'autre après.
-export function anneau(p, de, a) {
+export function anneau(p, de, a, w = 2) {
   const pts = [], rot = -0.35 + (p.teinte % 7) * 0.05;
-  for (let i = 0; i <= 30; i++) {
-    const t = de + ((a - de) * i) / 30, x = 1.9 * p.R * Math.cos(t), y = 0.45 * p.R * Math.sin(t);
+  for (let i = 0; i <= 60; i++) {
+    const t = de + ((a - de) * i) / 60, x = 1.9 * p.R * Math.cos(t), y = 0.45 * p.R * Math.sin(t);
     pts.push(p.x + x * Math.cos(rot) - y * Math.sin(rot), p.y + x * Math.sin(rot) + y * Math.cos(rot));
   }
-  plume(pts, 2, T.ink, p.teinte + de, 0.2, (t) => 0.6 + 0.4 * Math.sin(Math.PI * t));
+  plume(pts, w, T.ink, p.teinte + de, 0.2, (t) => 0.6 + 0.4 * Math.sin(Math.PI * t));
 }
 // Corps de la planète : papier, ombre hachurée en bas à droite, bandes ou cratères selon la famille.
 export function corps(p) {

@@ -99,7 +99,7 @@ sur admin.ebgn.fr). Préfixe des variables : `<P>_` (majuscules).
 | `uv run fmt` | machine | corrections automatiques (ruff) |
 | `uv run shot /a /b` | machine | captures 390×844 et 1280×800 dans `shots/` (à regarder avant de conclure) |
 | `uv run vendor` | machine | télécharge/vérifie les libs figées ; `--sha <url>` pour en ajouter une |
-| `uv run icons` | machine | PNG PWA/iOS depuis `app/static/icons/icon.svg` |
+| `uv run icons` | machine | PNG PWA/iOS et onglet, dessinés par `app/static/js/orbite/icone.js` |
 | `uv run <p> init` | partout | crée/migre la base (lancé à chaque déploiement) |
 | `git push` | branche par défaut | tests puis mise en ligne sans coupure (~40 s) ; autre branche : tests seuls |
 | Run workflow | GitHub, téléphone | redéployer sans commit |
@@ -645,8 +645,8 @@ Dans les modules : `import * as THREE from "three"` et
 
 ### PWA (déjà dans le modèle)
 
-- `/manifest.webmanifest` (route dans main.py, nom = `config.TITLE`), icônes générées par `uv run icons` depuis
-  `app/static/icons/icon.svg` (dessin carré, centré ; la version « maskable » a une marge de sécurité).
+- `/manifest.webmanifest` (route dans main.py, nom = `config.TITLE`), icônes générées par `uv run icons` avec
+  `app/static/js/orbite/icone.js` (dessin carré, tenu dans les 80 % du centre pour la version « maskable »).
 - `/sw.js` servi à la racine (portée = tout le site), `Cache-Control: no-cache`. Il ne met en cache que les
   fichiers statiques versionnés (`/static/…?v=`) ; les pages passent toujours par le réseau (pas de mode hors
   ligne par défaut : à décider explicitement, avec une page `/hors-ligne`).

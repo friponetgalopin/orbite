@@ -108,7 +108,7 @@ gacarrere, puis le code et la mesure.
   lâcher, anneau à l'accroche, étincelles au frôlement, ralenti et particules à l'objectif) ; commencer par le
   lâcher, l'accroche et l'objectif atteint
 - [x] Direction graphique, sortir du fond noir + vert acide : carnet de mécanique céleste retenu (2026-12-08)
-- [x] Icônes et `ICON_BG` de `tasks.py` refaits au papier du carnet (8 déc.)
+- [x] Icônes refaites au papier du carnet : planète à anneau et son ombre, dessinée par le code du jeu (8 déc.)
 - [ ] Mesurer la fluidité du carnet sur un vrai téléphone (beaucoup de tracés à la plume par image) (S)
 - [ ] Premiers niveaux qui apprennent sans texte
 - [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan
