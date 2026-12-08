@@ -2,6 +2,7 @@
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
 import { anneau, corps, dessinerCiel, famille, texteCiel, vaisseau } from "./atlas.js";
+import { INCL, ROT } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
 import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
@@ -175,8 +176,7 @@ function objectif(e, s) {
   for (const [n, a] of e.anneaux.entries()) bague(a, n * 5 + 1, s);
 }
 // Un anneau vu en perspective, comme ceux des planètes : moitié arrière pâle, moitié avant hachurée et appuyée.
-// Le passage compte dans le cercle entier : sa projection reste en pointillé. Passé : trait au crayon et coche.
-const INCL = 0.42, ROT = -0.12;
+// On le passe dans l'ellipse dessinée (dansAnneau, niveau.js). Passé : trait au crayon et coche.
 function bague(a, g, s) {
   const { ctx } = P, c = a.vmin ? T.rouge : T.ink, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep;
   const ell = (r, de, fin, sens = false) => ctx.ellipse(a.x, a.y, r, r * INCL, ROT, de, fin, sens);
@@ -185,8 +185,6 @@ function bague(a, g, s) {
     plume([a.x - a.r * 0.18, a.y, a.x - a.r * 0.04, a.y + a.r * 0.14, a.x + a.r * 0.22, a.y - a.r * 0.18], 2, T.crayon, g, 0.3, plein);
     return;
   }
-  ctx.strokeStyle = T.crayon; ctx.globalAlpha = 0.5; ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
-  ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   for (const [de, fin, al, w] of [[Math.PI, 2 * Math.PI, 0.3, 1], [0, Math.PI, 0.6, 1.7]]) {
     ctx.save(); ctx.beginPath(); ell(a.r, de, fin); ell(ri, fin, de, true); ctx.clip();
     ctx.strokeStyle = c; ctx.globalAlpha = al; ctx.lineWidth = 0.9 / s; ctx.beginPath();

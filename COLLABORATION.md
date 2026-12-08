@@ -33,6 +33,9 @@ Format d'une entrée :
 - Décision : carnet préféré par gacarrere après des maquettes jouables ; affiche, cyanotype, ardoise et main levée
   écartés. Architects Daughter écartée (« PowerPoint d'il y a 20 ans »), esquisses d'ellipses retirées, flèche
   droite. Les boutons pressés sont à l'encre : le rouge reste au jeu.
+- Fait, anneaux : vus en perspective comme ceux des planètes (aplatis à 0,42, moitié avant hachurée, repères
+  de visée). On les passe dans l'ellipse dessinée, plus dans le cercle (`dansAnneau`, niveau.js) : demande de
+  gacarrere, « une porte à passer ». Ils sont donc plus durs ; « La fronde » reste faisable (test).
 - À suivre : icônes encore sombres, fluidité sur téléphone → TODO.md
 
 ## 2026-12-08 — Retour sur les 12 niveaux (gacarrere)
