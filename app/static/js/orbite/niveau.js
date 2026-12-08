@@ -36,10 +36,10 @@ export function consigne(n) {
   return { but, contraintes };
 }
 
-// Pourquoi un niveau est raté (e.fin.raison).
+// Pourquoi un niveau est raté (e.fin.raison), en note au crayon.
 export const ECHECS = {
-  bord: { titre: 'À la dérive', texte: `Plus de ${BORD.delai} s hors de la galaxie.` },
-  trou: { titre: 'Aspiré', texte: "Trop près de l'horizon." },
+  bord: { titre: 'Dérive', texte: `Ne plus sortir de la galaxie. ${BORD.delai} s, pas une de plus.` },
+  trou: { titre: 'Aspiré', texte: 'Les trous noirs aspirent… on perd du temps.' },
 };
 
 // Étoiles : chaque niveau mesure ce qui compte pour lui (n.etoiles = [critère, seuil 3 étoiles, seuil 2]).

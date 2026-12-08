@@ -17,38 +17,38 @@ export const GALAXIES = [
 
 export const NIVEAUX = [
   { id: 'g1-1', galaxie: 0, nom: 'Premier envol', objectif: { type: 'cible', cible: [907, -368] }, etoiles: ['temps', 1.2, 2.5],
-    aide: "Tire, relâche. Tiens près d'une planète pour t'y accrocher." },
+    aide: "Tirer, lâcher. Tenir près d'une planète : on s'accroche." },
   { id: 'g1-13', galaxie: 0, nom: 'Lâcher prise', objectif: { type: 'explorer', n: 2 }, etoiles: ['temps', 3, 6],
-    aide: "Relâche : tu pars tout droit." },
+    aide: "Lâcher, c'est partir tout droit. Newton avait raison." },
   // La cible est sous le départ, et l'on part du haut de sa planète : il faut faire demi-tour.
   { id: 'g1-2', galaxie: 0, nom: 'Demi-tour', objectif: { type: 'cible', cible: [24, 1081] }, etoiles: ['sauts', 1, 2],
-    aide: "Elle est dessous, et tu pars du haut." },
+    aide: "Elle est en dessous, on part par le haut. Donc : demi-tour." },
   // Grand axe face au départ : on le traverse dans sa largeur.
   { id: 'g1-8', galaxie: 0, nom: 'Premier anneau', objectif: { type: 'anneaux', anneaux: [[450, -150, 100, 72]] }, etoiles: ['centre', 0.15, 0.5],
-    aide: "On passe dans l'ellipse." },
+    aide: "On passe dans l'ellipse, pas dans le cercle." },
   // Grand axe à l'horizontale : depuis le départ, on arrive par la tranche ; mieux vaut tourner autour d'une
   // voisine pour arriver par-dessus ou par-dessous.
   { id: 'g1-15', galaxie: 0, nom: 'Le bon angle', objectif: { type: 'anneaux', anneaux: [[1150, -100, 90, 0]] }, etoiles: ['centre', 0.15, 0.5],
-    aide: "De face, pas par la tranche." },
+    aide: "De face : oui. Par la tranche : bon courage." },
   { id: 'g1-9', galaxie: 0, nom: 'Au plus près', objectif: { type: 'cible', cible: [632, -919], distance: 130 }, etoiles: ['precision', 50, 90],
-    aide: "Dans le cercle d'abord, puis accroche-toi." },
+    aide: "D'abord le cercle, ensuite s'accrocher. Pas l'inverse." },
   { id: 'g1-14', galaxie: 0, nom: 'La dérive', objectif: { type: 'cible', cible: [346, -1944] }, etoiles: ['temps', 3, 5],
-    aide: "Hors du cercle : 3 s pour revenir." },
+    aide: "Dérive : ne plus sortir de la galaxie. 3 s, montre en main." },
   { id: 'g1-12', galaxie: 0, nom: 'Slalom',
     objectif: { type: 'anneaux', anneaux: [[-500, -150, 90, 60], [-1100, -650, 90, -30], [-1300, 500, 90, 0], [-600, 700, 90, 100]] },
-    etoiles: ['temps', 25, 40], aide: "Chaque anneau a son angle." },
-  { id: 'g1-11', galaxie: 0, nom: 'Grand tour', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 8] },
+    etoiles: ['temps', 25, 40], aide: "Chaque anneau a son angle. Slalomer." },
+  { id: 'g1-11', galaxie: 0, nom: 'Grand tour', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 8], aide: "Six planètes. Compter ses sauts." },
 
   { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[563, -487, 60, 45]] }, etoiles: ['frole', 30, 100],
-    aide: "On ne s'accroche pas à un trou noir." },
+    aide: "Trou noir : on ne s'y accroche pas. Jamais." },
   // Porte à 1 000 px/s quand le décollage plafonne à 800 : elle se passe en plongeant près du trou noir, par-dessus.
   { id: 'g2-2', galaxie: 1, nom: 'Coup de fouet', objectif: { type: 'anneaux', anneaux: [[450, -710, 45, 270, 1000]] }, etoiles: ['vitesse', 1600, 1350],
-    aide: "Près d'un trou noir, on va plus vite." },
+    aide: "Près d'un trou noir, ça va vite. Très vite." },
   { id: 'g2-3', galaxie: 1, nom: "De l'autre côté", objectif: { type: 'cible', cible: [1033, -1170] }, etoiles: ['temps', 1.5, 3],
-    aide: "Le trou noir courbe ta route." },
+    aide: "Le trou noir courbe la route. Viser à côté." },
   { id: 'g2-4', galaxie: 1, nom: 'Le couloir', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 60, 140]] }, etoiles: ['centre', 0.15, 0.4],
-    aide: "Pile entre les deux." },
+    aide: "Pile entre les deux. Ne pas regarder en bas." },
   { id: 'g2-5', galaxie: 1, nom: 'Derrière les trous', objectif: { type: 'cible', cible: [-1188, -1598], distance: 120 }, etoiles: ['precision', 50, 90],
-    aide: "Contourne les trous noirs." },
-  { id: 'g2-6', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 7] },
+    aide: "Faire le tour, pas le plongeon." },
+  { id: 'g2-6', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 7], aide: "Six planètes, zéro aspiration." },
 ];

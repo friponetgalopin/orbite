@@ -17,6 +17,12 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Notes au crayon dans les menus (gacarrere + Claude)
+
+- Demande (gacarrere) : un vocabulaire de notes prises au crayon dans le carnet, avec un peu d'humour
+  (« les trous noirs aspirent… on perd du temps »). Les notes de chaque niveau (`aide`) et les écrans ratés
+  (`ECHECS`) sont réécrits ainsi, en italique couleur crayon.
+
 ## 2026-12-08 — Menus en notes de carnet ; un critère d'étoiles par niveau (gacarrere + Claude)
 
 - Retour (gacarrere) : « beaucoup trop de texte, je veux une ambiance carnet ». Fiche de départ réduite au nom,
