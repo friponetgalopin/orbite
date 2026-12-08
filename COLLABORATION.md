@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Trou noir non accrochable retenu ; idée du trou de ver (gacarrere + Claude)
+
+- Fait : retrait de la version accrochable (aspiration après 2,5 s tenu, arc rouge, niveau 14 et sa galaxie).
+  Reste le niveau 13 « Essai : le trou noir », en attendant la galaxie 2.
+- Décision (gacarrere) : « Version pas accrochable c'est mieux ». Le trou noir ne sert que de fronde ; on ne
+  s'y accroche jamais, toucher son horizon fait perdre.
+- Idée notée (gacarrere) : trou de ver, anneau à sens unique qui renvoie à direction et vitesse fixées.
+
 ## 2026-12-08 — Essai des trous noirs ; progression par galaxie (gacarrere + Claude)
 
 - Fait : trous noirs dans le moteur, pour essai. Même loi de gravité, très lourds pour leur taille (3 × la masse

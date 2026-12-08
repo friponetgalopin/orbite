@@ -38,9 +38,9 @@ export function planete(x, y, R, teinte) { return { x, y, R, mu: masse(R), teint
 
 // Trou noir : même loi que les planètes, mais très lourd pour sa taille. R sert d'échelle à sa gravité
 // (pleine jusqu'à 5 R = 300 px, éteinte à 9 R = 540 px) ; on ne voit que son horizon : le traverser, c'est
-// être aspiré. Accrochable ou non (essai du 8 déc.) ; accroché, on est aspiré au bout de `delai` s.
+// être aspiré. On ne s'y accroche pas (choix de gacarrere après essai, 8 déc.) : il ne sert que de fronde.
 // Aucune planète n'est gardée à moins de `vide` px d'un trou noir.
-export const TROU = { echelle: 60, masse: 3, horizon: 30, delai: 2.5, vide: 400 };
-export function trouNoir(x, y, accrochable = false) {
-  return { x, y, R: TROU.echelle, mu: TROU.masse * masse(TROU.echelle), horizon: TROU.horizon, trou: true, accrochable, teinte: 30 };
+export const TROU = { echelle: 60, masse: 3, horizon: 30, vide: 400 };
+export function trouNoir(x, y) {
+  return { x, y, R: TROU.echelle, mu: TROU.masse * masse(TROU.echelle), horizon: TROU.horizon, trou: true, teinte: 30 };
 }

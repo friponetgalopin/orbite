@@ -2,7 +2,6 @@
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
 import { anneau, corps, dessinerCiel, famille, texteCiel, vaisseau } from "./atlas.js";
-import { TROU } from "./gravite.js";
 import { INCL, ROT } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
@@ -67,7 +66,7 @@ export function dessiner(v) {
   for (const p of vis) { ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
   ctx.setLineDash([]);
   for (const p of vis) {
-    if (p.trou) { trou(m, p, s); continue; }
+    if (p.trou) { trou(p); continue; }
     const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1;
     if (bague) anneau(p, Math.PI, 2 * Math.PI);
     corps(p);
@@ -142,7 +141,7 @@ export function dessiner(v) {
   texteCiel(m, vue, ecran, W, H);
   for (const p of vis) {
     if (p === cible) continue;
-    if (p.trou) { const [x, y] = ecran(p.x, p.y); ecrire(p.accrochable ? 'trou noir : on s\'y accroche 2,5 s' : 'trou noir', x + p.horizon * s + 12, y - p.horizon * s - 8, T.ink, 13); continue; }
+    if (p.trou) { const [x, y] = ecran(p.x, p.y); ecrire('trou noir', x + p.horizon * s + 12, y - p.horizon * s - 8, T.ink, 13); continue; }
     const [x, y] = ecran(p.x, p.y), r = p.R * s, a = -0.75 - (famille(p) === 1 ? 0.5 : 0), lx = x + (r + 4) * Math.cos(a) + 34, ly = y + (r + 4) * Math.sin(a) - 16;
     ecrire(nom(m, p), lx, ly - 1, p === proche || (m.prise && m.prise.p === p) ? T.ink : T.crayon, 11);
     ecrire(`Ø ${diametre(p.R)}`, lx, ly + 12, T.crayon, 9);
@@ -172,19 +171,14 @@ export function dessiner(v) {
   flecheCible(v, e, cible, ecran);
 }
 
-// Trou noir : horizon plein d'encre, disque d'accrétion en spirales fines ; accroché, un arc rouge se vide
-// jusqu'à l'aspiration (TROU.delai).
-function trou(m, p, s) {
+// Trou noir : horizon plein d'encre, disque d'accrétion en spirales fines.
+function trou(p) {
   const { ctx } = P, h = p.horizon, now = performance.now() / 1000;
   ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(p.x, p.y, h, 0, 7); ctx.fill();
   for (let k = 0; k < 4; k++) {
     const pts = [], a0 = now * (0.9 - k * 0.15) + k * 1.7;
     for (let i = 0; i <= 40; i++) { const a = a0 + (i / 40) * 4.2, r = h * (1.25 + k * 0.32 + (i / 40) * 0.5); pts.push(p.x + r * Math.cos(a), p.y + r * Math.sin(a)); }
     plume(pts, 1.4 - k * 0.2, T.ink, k + 11, 0.3);
-  }
-  if (m.prise && m.prise.p === p) {
-    const reste = Math.max(0, 1 - m.prise.tau / TROU.delai);
-    ctx.strokeStyle = T.rouge; ctx.lineWidth = 4 / s; ctx.beginPath(); ctx.arc(p.x, p.y, h * 3.2, -Math.PI / 2, -Math.PI / 2 + reste * 2 * Math.PI); ctx.stroke();
   }
 }
 

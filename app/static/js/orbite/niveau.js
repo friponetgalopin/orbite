@@ -22,7 +22,7 @@ export const BORD = { delai: 3 };
 
 export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
-  const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y, a]) => trouNoir(x, y, a)));
+  const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
   poser(m);
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
