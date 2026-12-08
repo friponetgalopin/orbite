@@ -17,6 +17,31 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Identité visuelle de chaque galaxie : proposition (Claude, à trancher par gacarrere)
+
+- Principe : chaque galaxie est un autre carnet de la même expédition. Ce qui ne change jamais : le stylo rouge
+  pour ce qui va arriver, la plume, les deux polices, les unités, le HUD. Ce qui change : le papier (teinte et
+  réglure), l'encre, les annotations de l'atlas, et un élément dessiné qui montre la mécanique de la galaxie.
+- Galaxie 1, « carnet d'apprentissage » (l'actuel) : papier vert-de-gris quadrillé (#eef0ea), encre bleu-noir
+  (#1c2742), formules de base (F = μ/r², T² ∝ a³), constellations d'instruments (le Compas, la Fronde).
+- Galaxie 2, « relevé des trous noirs » : papier gris-bleu froid (#dce1e8), encre graphite (#12141b). Signature :
+  le quadrillage se plie vers chaque trou noir, comme l'espace courbé ; on voit d'où le trou tire avant d'y être.
+  Annotations : r_s = 2GM/c², « horizon : ne pas franchir », « fronde, pas d'accroche » ; constellations de
+  tourbillons (le Puits, la Spirale, l'Œil).
+- Galaxie 3, « inventaire des astéroïdes » : papier millimétré (#f1f2ec, réglure vert pâle tous les 20 px),
+  encre noire (#1d1e1a). Signature : les blocs dessinés au pointillé, contour irrégulier, rien d'accrochable.
+  Annotations : « rebond : e = v′/v », « i = r », numéros d'astéroïdes (n° 433, 12 km).
+- Moment orchestré, un seul : à l'entrée d'une galaxie, une page de garde du carnet (« Carnet II — les trous
+  noirs ») qui se tourne sur le premier niveau.
+- Écarté : changer le rouge ou les polices d'une galaxie à l'autre (on perdrait la règle du rouge) ; un papier
+  crème (le duo crème + serif + terracotta est à éviter) ; un fond sombre (déjà refusé avec l'ardoise).
+- Coût : une palette par galaxie dans `niveaux.js` (GALAXIES), `T` et les variables CSS du HUD mises à jour au
+  lancement d'un niveau, une réglure par galaxie dans `rendu.js`, des listes d'annotations par galaxie dans
+  `atlas.js`. La grille pliée coûte des polylignes au lieu de droites : à mesurer sur téléphone.
+- Maquettes : captures du vrai jeu avec palette, réglure et annotations changées à la volée (script hors dépôt,
+  rien n'est encore dans le code). Les astéroïdes de la galaxie 3 n'y sont qu'un dessin, sans rebond.
+- Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde.
+
 ## 2026-12-08 — Menus : sommaire, fiche de départ, niveau raté (gacarrere + Claude)
 
 - Fait : à l'entrée, un sommaire façon table des matières du carnet : « Continuer » au premier niveau sans
