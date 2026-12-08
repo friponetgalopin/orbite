@@ -35,3 +35,12 @@ export function rngGraine(seed) {
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 export function planete(x, y, R, teinte) { return { x, y, R, mu: masse(R), teinte }; }
+
+// Trou noir : même loi que les planètes, mais très lourd pour sa taille. R sert d'échelle à sa gravité
+// (pleine jusqu'à 5 R = 300 px, éteinte à 9 R = 540 px) ; on ne voit que son horizon : le traverser, c'est
+// être aspiré. Accrochable ou non (essai du 8 déc.) ; accroché, on est aspiré au bout de `delai` s.
+// Aucune planète n'est gardée à moins de `vide` px d'un trou noir.
+export const TROU = { echelle: 60, masse: 3, horizon: 30, delai: 2.5, vide: 400 };
+export function trouNoir(x, y, accrochable = false) {
+  return { x, y, R: TROU.echelle, mu: TROU.masse * masse(TROU.echelle), horizon: TROU.horizon, trou: true, accrochable, teinte: 30 };
+}

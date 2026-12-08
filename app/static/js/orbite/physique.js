@@ -1,5 +1,5 @@
 // Un pas de simulation, l'accroche (appuyer / lâcher), les contacts, l'énergie et la trajectoire prédite.
-import { PHYS, attenuation, potentiel } from "./gravite.js";
+import { PHYS, TROU, attenuation, potentiel } from "./gravite.js";
 import { actualiserMonde, verifierCible } from "./monde.js";
 import { orbiteImposee, suivreOrbite } from "./orbite.js";
 
@@ -38,8 +38,9 @@ export function tendreCorde(m, dt) {
 export function collisions(m) {
   const j = m.joueur;
   for (const p of m.planetes) {
-    const dx = j.x - p.x, dy = j.y - p.y, r = Math.hypot(dx, dy), rmin = p.R + PHYS.rJoueur;
+    const dx = j.x - p.x, dy = j.y - p.y, r = Math.hypot(dx, dy), rmin = (p.trou ? p.horizon : p.R) + PHYS.rJoueur;
     if (r >= rmin) continue;
+    if (p.trou) { m.aspire = true; continue; } // pas de surface : on passe l'horizon
     const ux = dx / r, uy = dy / r;
     j.x = p.x + ux * rmin; j.y = p.y + uy * rmin;
     const vr = j.vx * ux + j.vy * uy;
@@ -61,6 +62,7 @@ export function pas(m, dt = PHYS.dt) {
   if (m.decollage) { m.t += dt; return; } // posé : immobile tant qu'on vise
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
+    if (m.prise.p.trou && m.prise.tau >= TROU.delai) { m.prise = null; m.aspire = true; m.t += dt; return; }
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
     for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
     m.t += dt;
@@ -85,9 +87,10 @@ export function vitesse(m) { return Math.hypot(m.joueur.vx, m.joueur.vy); }
 export function planeteProche(m) {
   let best = null, bd = Infinity;
   for (const p of m.planetes) {
-    const r = distance(m, p);
-    if (r / p.R >= m.cfg.portee) continue;
-    if (r - p.R < bd) { bd = r - p.R; best = p; }
+    if (p.trou && !p.accrochable) continue;
+    const r = distance(m, p), R = p.trou ? p.horizon : p.R;
+    if (r / R >= m.cfg.portee) continue;
+    if (r - R < bd) { bd = r - R; best = p; }
   }
   return best;
 }
@@ -151,15 +154,15 @@ export function decoller(m) {
 
 // Trajectoire en vol libre si l'on lâchait maintenant (s'arrête au premier contact).
 export function prediction(m, duree = 1.6, dt = PHYS.dt) {
-  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage };
+  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage, aspire: m.aspire };
   m.prise = null; m.decollage = false;
   const pts = [];
   for (let t = 0; t < duree; t += dt) {
     pas(m, dt);
-    if (m.chocs !== sauve.chocs) break;
+    if (m.chocs !== sauve.chocs || m.aspire) break; // premier contact, ou l'horizon d'un trou noir
     pts.push(m.joueur.x, m.joueur.y);
   }
-  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage;
+  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire;
   actualiserMonde(m);
   return pts;
 }

@@ -4,6 +4,7 @@
 //   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
 //   anneaux  : traverser tous les anneaux [x, y, rayon, vitesse minimale ?], dans n'importe quel ordre.
+import { trouNoir } from "./gravite.js";
 import { planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
@@ -13,7 +14,8 @@ import { kms } from "./unites.js";
 export const BORD = { delai: 3 };
 
 export function lancerNiveau(i, cfg = {}) {
-  const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie], m = creerMonde(g.graine, cfg, null, g.rayon);
+  const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
+  const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y, a]) => trouNoir(x, y, a)));
   poser(m);
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
@@ -41,7 +43,7 @@ export function texteObjectif(e) {
 
 function accroche(e, p) {
   const m = e.m, o = e.o;
-  if (p !== m.p0) e.visitees.add(p);
+  if (p !== m.p0 && !p.trou) e.visitees.add(p);
   if (o.type === 'cible' && p === e.cible) {
     if (!o.distance || Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) <= o.distance) return true;
     e.message = 'Trop loin de la cible : entre dans son cercle pointillé avant de t\'accrocher.';
@@ -68,6 +70,7 @@ export function suivreNiveau(e, dt) {
     else if (!a.lent) { a.lent = true; e.message = `Trop lent pour cette porte : il faut ${kms(a.vmin)}, tu passes à ${kms(v)}.`; }
   }
   if (e.anneaux.length && e.anneaux.every((a) => a.passe)) reussi = true;
-  if (reussi) e.fin = { reussi: true, sauts: e.sauts, etoiles: etoiles(e.n, e.sauts) };
+  if (m.aspire) e.fin = { reussi: false, raison: 'trou' };
+  else if (reussi) e.fin = { reussi: true, sauts: e.sauts, etoiles: etoiles(e.n, e.sauts) };
   else if (e.dehors >= BORD.delai) e.fin = { reussi: false, raison: 'bord' };
 }

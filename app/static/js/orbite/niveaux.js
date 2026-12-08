@@ -5,7 +5,13 @@
 // Une planète cible est désignée par un endroit de la carte : la planète la plus proche de ce point.
 // Un anneau : [x, y, rayon, vitesse minimale ?] ; avec une vitesse minimale, c'est une porte de vitesse.
 // raccourci : seuils d'étoiles et placements posés à l'estime, à régler en jouant (TODO.md).
-export const GALAXIES = [{ nom: 'Première galaxie', graine: 1, rayon: 3500 }];
+// Une galaxie peut avoir des trous noirs : [x, y, accrochable ?]. Les galaxies 1 et 2 sont des essais du 8 déc. :
+// la première avec un trou noir non accrochable, la seconde accrochable, au même endroit.
+export const GALAXIES = [
+  { nom: 'Première galaxie', graine: 1, rayon: 3500 },
+  { nom: 'Essai : trou noir', graine: 1, rayon: 3500, trous: [[600, 1400, false]] },
+  { nom: 'Essai : trou noir accrochable', graine: 1, rayon: 3500, trous: [[600, 1400, true]] },
+];
 
 export const NIVEAUX = [
   { id: 'g1-1', galaxie: 0, nom: 'Premier envol', objectif: { type: 'cible', cible: [907, -368] }, etoiles: [1, 2] },
@@ -25,4 +31,8 @@ export const NIVEAUX = [
     etoiles: [4, 6] },
   { id: 'g1-5', galaxie: 0, nom: 'Sud-est', objectif: { type: 'cible', cible: [1902, -1403] }, etoiles: [3, 6] },
   { id: 'g1-6', galaxie: 0, nom: 'Au bord', objectif: { type: 'cible', cible: [-2416, 1805], distance: 150 }, etoiles: [4, 7] },
+  // Essais du trou noir : la même porte, à 1 100 px/s (110 km/s) quand le décollage plafonne à 800 ; elle se passe
+  // en plongeant près du trou noir, ou (accrochable) en s'y accrochant moins de 2,5 s.
+  { id: 'essai-trou', galaxie: 1, nom: 'Essai : le trou noir', objectif: { type: 'anneaux', anneaux: [[600, 1290, 40, 1100]] }, etoiles: [1, 3] },
+  { id: 'essai-trou-a', galaxie: 2, nom: 'Essai : trou noir accrochable', objectif: { type: 'anneaux', anneaux: [[600, 1290, 40, 1100]] }, etoiles: [1, 3] },
 ];

@@ -17,6 +17,27 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Essai des trous noirs ; progression par galaxie (gacarrere + Claude)
+
+- Fait : trous noirs dans le moteur, pour essai. Même loi de gravité, très lourds pour leur taille (3 × la masse
+  d'une planète de rayon 60, gravité pleine jusqu'à 300 px, éteinte à 540 px), horizon de 30 px : le traverser
+  ramène au décollage. Aucune planète à moins de 400 px. Deux versions : non accrochable (l'accroche l'ignore,
+  il ne sert que de fronde) ; accrochable (on s'y accroche comme à une planète, aspiré au bout de 2,5 s, un arc
+  rouge se vide). Deux niveaux d'essai (13 et 14), chacun dans sa galaxie (graine 1 + un trou noir au même
+  endroit), avec une porte à 110 km/s que le décollage (80 km/s) ne permet pas seul. Choix du niveau ajouté dans
+  Réglages (« Aller au niveau »).
+- Fait, données : `gravite.js` (`TROU`, `trouNoir`), `monde.js` (trous de la galaxie ajoutés aux planètes
+  actives, planètes écartées), `physique.js` (horizon dans les contacts, accroche, aspiration, prédiction qui ne
+  tue pas), `niveau.js` (fin « trou »), `niveaux.js` (`trous: [x, y, accrochable]` par galaxie), `rendu.js`
+  (trou à l'encre, arc rouge). Tests : les deux essais faisables (un lancer trouvé chacun), règles de l'horizon,
+  de l'aspiration et de la prédiction.
+- Corrigé : après un choix dans Réglages, le focus restait sur le menu (flèches et Espace n'agissaient plus sur
+  le jeu).
+- Décision (gacarrere) : pas de trou noir dès le début. Galaxie 1 simple et petite, pour apprendre ; galaxie 2
+  introduit le trou noir ; galaxie 3 un autre mécanisme, par exemple des amas d'astéroïdes sur lesquels on
+  rebondit sans pouvoir s'accrocher ; chaque galaxie ajoute de la difficulté, pour ne pas lasser.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Les quatre arguments de difficulté (gacarrere + Claude)
 
 - Décision (gacarrere), sur les propositions de Claude :

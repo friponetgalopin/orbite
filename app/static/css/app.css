@@ -144,6 +144,7 @@
     background: var(--color-surface); border: 1px solid var(--color-line);
     & label { display: grid; gap: var(--space-1); }
     & .row { display: flex; justify-content: space-between; }
+    & select { min-height: var(--tap); padding-inline: var(--space-2); border: 1px solid var(--color-line); background: var(--color-surface); }
     & input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--color-ink); }
     & .check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); }
     & .note { margin-bottom: var(--space-1); }
