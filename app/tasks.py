@@ -123,12 +123,14 @@ def icons() -> None:
 
     icons_dir = ROOT / "app/static/icons"
     svg = (icons_dir / "icon.svg").read_text()
-    bg = os.environ.get("ICON_BG", "#07090f")
+    bg = os.environ.get("ICON_BG", "#eef0ea")
+    # Le papier du carnet remplit tout le carré, et le dessin tient dans les 80 % du centre (zone sûre maskable) :
+    # même échelle partout.
     targets = [  # (fichier, taille, part de la taille occupée par le dessin, fond)
-        ("icon-192.png", 192, 1.0, "transparent"),
-        ("icon-512.png", 512, 1.0, "transparent"),
-        ("icon-maskable-512.png", 512, 0.7, bg),
-        ("apple-touch-icon.png", 180, 0.8, bg),
+        ("icon-192.png", 192, 1.0, bg),
+        ("icon-512.png", 512, 1.0, bg),
+        ("icon-maskable-512.png", 512, 1.0, bg),
+        ("apple-touch-icon.png", 180, 1.0, bg),
     ]
     with sync_playwright() as p:
         browser = _browser(p)
