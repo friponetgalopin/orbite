@@ -34,6 +34,8 @@ gacarrere, puis le code et la mesure.
   de X » ; décollage limitable par niveau ; 12 niveaux (8 déc.)
 - [ ] [M] Objectif poursuite, puis les autres du catalogue (tournée, aller-retour, vitesse à atteindre ou à
   tenir, 3 tours, frôler, contraintes)
+- [ ] [M] Niveaux encore trop faciles (gacarrere, 8 déc. : « le concept est bien ») : rendre la difficulté
+  progressive (zones plus petites, portes plus exigeantes, décollage limité plus souvent, contraintes)
 - [ ] [S] Faire jouer les 12 niveaux : seul « La fronde » est vérifié faisable par un test ; anneaux et explorer
   sont vérifiés en logique, pas en jouabilité
 - [ ] [L] Boucle de jeu : document puis prototype — objectif d'une partie, défaite ou pression (onde de supernova,
