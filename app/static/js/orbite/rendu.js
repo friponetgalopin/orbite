@@ -172,11 +172,26 @@ export function dessiner(v) {
 function objectif(e, s) {
   const { ctx } = P;
   if (e.cible && e.o.distance) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
-  for (const [n, a] of e.anneaux.entries()) {
-    ctx.globalAlpha = a.passe ? 0.3 : 1;
-    plume(ptsCercle(a.x, a.y, a.r, n * 5 + 1, 1.06), a.passe ? 1.6 : 3, a.vmin ? T.rouge : T.ink, n * 5 + 1, 0.6);
-    if (a.vmin && !a.passe) plume(ptsCercle(a.x, a.y, a.r * 1.12, n * 5 + 3, 0.95), 1.6, T.rouge, n * 5 + 3, 0.6);
-    ctx.globalAlpha = 1;
+  for (const [n, a] of e.anneaux.entries()) bague(a, n * 5 + 1, s);
+}
+// Un anneau comme une pièce d'instrument gravée : couronne hachurée entre deux traits fins, quatre repères de visée.
+// Passé : il ne reste que le trait au crayon et une coche.
+function bague(a, g, s) {
+  const { ctx } = P, c = a.vmin ? T.rouge : T.ink, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep;
+  if (a.passe) {
+    ctx.globalAlpha = 0.45; plume(ptsCercle(a.x, a.y, a.r, g, 1.02), 1.1, T.crayon, g, 0.4); ctx.globalAlpha = 1;
+    plume([a.x - a.r * 0.18, a.y, a.x - a.r * 0.04, a.y + a.r * 0.14, a.x + a.r * 0.22, a.y - a.r * 0.18], 2, T.crayon, g, 0.3, plein);
+    return;
+  }
+  ctx.save(); ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.arc(a.x, a.y, ri, 0, 7, true); ctx.clip();
+  ctx.strokeStyle = c; ctx.globalAlpha = 0.55; ctx.lineWidth = 0.9 / s; ctx.beginPath();
+  for (let d = -a.r * 2; d < a.r * 2; d += 5 / s) { ctx.moveTo(a.x + d - a.r, a.y + a.r); ctx.lineTo(a.x + d + a.r, a.y - a.r); }
+  ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = c; ctx.lineWidth = 1.6 / s; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke();
+  ctx.lineWidth = 1 / s; ctx.beginPath(); ctx.arc(a.x, a.y, ri, 0, 7); ctx.stroke();
+  for (let k = 0; k < 4; k++) {
+    const t = (k * Math.PI) / 2 + 0.785, x = Math.cos(t), y = Math.sin(t);
+    plume(ptsLigne(a.x + x * ri, a.y + y * ri, a.x + x * (ri - 9 / s), a.y + y * (ri - 9 / s), g + k, 0), 1.3, c, g + k, 0.1);
   }
 }
 function texteObjectifs(e, ecran) {
