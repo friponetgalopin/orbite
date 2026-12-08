@@ -110,7 +110,7 @@ def test_niveau_anneaux_et_porte(page):
 
 
 def test_trou_noir_coup_de_fouet_faisable(page):
-    """« Coup de fouet » : porte à 1 100 px/s près du trou noir, décollage à 800 au plus ; passable en plongeant
+    """« Coup de fouet » : porte à 1 000 px/s près du trou noir, décollage à 800 au plus ; passable en plongeant
     près du trou noir. On cherche un lancer qui marche."""
     r = run(
         page,
@@ -164,6 +164,6 @@ def test_consigne_et_echecs(page):
     assert "entourée de rouge" in r["cercle"]["but"] and "cercle pointillé" in r["cercle"]["contraintes"][0]
     assert "trou noir" not in r["cercle"]["perdre"] and "trou noir" in r["porte"]["perdre"]
     assert r["limite"]["contraintes"] == ["Ton décollage est limité à 30 km/s."]
-    assert "110 km/s" in r["porte"]["contraintes"][0]
+    assert "100 km/s" in r["porte"]["contraintes"][0]
     assert r["explorer"]["but"] == "Accroche-toi à 2 planètes différentes." and r["explorer"]["contraintes"] == []
     assert sorted(r["raisons"]) == ["bord", "trou"]

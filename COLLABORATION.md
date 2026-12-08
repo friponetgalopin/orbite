@@ -40,7 +40,16 @@ Format d'une entrée :
   `atlas.js`. La grille pliée coûte des polylignes au lieu de droites : à mesurer sur téléphone.
 - Maquettes : captures du vrai jeu avec palette, réglure et annotations changées à la volée (script hors dépôt,
   rien n'est encore dans le code). Les astéroïdes de la galaxie 3 n'y sont qu'un dessin, sans rebond.
-- Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde.
+- Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde. Depuis l'entrée
+  suivante, chaque galaxie a déjà son propre ciel (graine) : les annotations par galaxie s'y ajouteraient.
+## 2026-12-08 — Galaxie 2 recalée pour le départ par le haut ; un ciel par galaxie (gacarrere + Claude)
+
+- Fait : le premier trou noir de la galaxie 2 passe de (600, 450), sous le départ, à (450, −600), au-dessus :
+  avec le départ par le haut, il fallait un détour avant même de l'approcher (« Coup de fouet » super dur,
+  gacarrere). « Le trou noir », « Coup de fouet » (porte à 100 km/s, par-dessus le trou noir) et « De l'autre
+  côté » sont replacés autour. Lancers directs qui réussissent « Coup de fouet » : 89 sur 1 440 (17 avant).
+- Fait : le fond (étoiles, constellations, nébuleuses, formules) dépend de la graine de la galaxie en plus de la
+  zone : chaque galaxie a son ciel, toujours le même. Avant, toutes les galaxies avaient le même.
 
 ## 2026-12-08 — Menus : sommaire, fiche de départ, niveau raté (gacarrere + Claude)
 

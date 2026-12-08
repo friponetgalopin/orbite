@@ -9,11 +9,12 @@ const CONSTELLATIONS = ['la Fronde', 'le Compas', "l'Hameçon", 'la Corde', 'le 
 const ZONE = 600;
 const loin = (m, x, y, marge) => !m.planetes.some((p) => Math.hypot(p.x - x, p.y - y) < p.R * 3 + marge);
 
-// Contenu d'une zone, tiré une fois puis gardé dans le monde (m.ciel) : il ne dépend que de la zone.
+// Contenu d'une zone, tiré une fois puis gardé dans le monde (m.ciel) : il ne dépend que de la zone et de la graine
+// de la galaxie (m.seed). Chaque galaxie a donc son ciel, le même à chaque niveau et à chaque visite.
 function zone(m, i, k) {
   const zones = m.ciel || (m.ciel = new Map()), cle = i + ',' + k;
   if (zones.has(cle)) return zones.get(cle);
-  const r = rngGraine((i * 92821 + k * 68917) >>> 0 || 1), Z = { etoiles: [], objets: [] };
+  const r = rngGraine((i * 92821 + k * 68917 + m.seed * 40503) >>> 0 || 1), Z = { etoiles: [], objets: [] };
   for (let n = 0; n < 11; n++) {
     const x = (i + r()) * ZONE, y = (k + r()) * ZONE, mag = r() ** 2.2;
     if (!m.planetes.some((p) => Math.hypot(p.x - x, p.y - y) < p.R * 1.4)) Z.etoiles.push({ x, y, t: 0.6 + 2.2 * mag });
@@ -23,7 +24,7 @@ function zone(m, i, k) {
     if (q < 0.28) { // constellation : 4 à 6 étoiles reliées ; deux zones voisines n'ont pas le même nom
       const pts = []; let a = r() * 6.3, px = x, py = y;
       for (let n = 0, nb = 4 + Math.floor(r() * 3); n < nb; n++) { pts.push({ x: px, y: py, t: 1.6 + r() * 1.4 }); a += (r() - 0.5) * 2.2; const l = 70 + r() * 70; px += l * Math.cos(a); py += l * Math.sin(a); }
-      Z.objets.push({ k: 'c', x, y, pts, nom: CONSTELLATIONS[(((i * 7 + k * 3) % 10) + 10) % 10] });
+      Z.objets.push({ k: 'c', x, y, pts, nom: CONSTELLATIONS[(((i * 7 + k * 3 + m.seed) % 10) + 10) % 10] });
     } else if (q < 0.45) { // nébuleuse : un nuage de points au crayon
       const pts = [];
       for (let n = 0; n < 240; n++) { const u = Math.sqrt(-2 * Math.log(r() + 1e-9)), a = r() * 6.3, e = 0.55 + 0.45 * Math.sin(a * 2 + x); pts.push(x + 85 * u * Math.cos(a) * e, y + 55 * u * Math.sin(a)); }
