@@ -10,6 +10,13 @@ import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { kms } from "./unites.js";
 
+// Un anneau est vu en perspective (aplati de INCL, tourné de ROT) : on le passe dans l'ellipse dessinée.
+export const INCL = 0.42, ROT = -0.12;
+export function dansAnneau(a, x, y) {
+  const dx = x - a.x, dy = y - a.y, u = dx * Math.cos(ROT) + dy * Math.sin(ROT), w = -dx * Math.sin(ROT) + dy * Math.cos(ROT);
+  return (u / a.r) ** 2 + (w / (a.r * INCL)) ** 2 <= 1;
+}
+
 // Hors du disque de la galaxie (dans la brume), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
 
@@ -65,7 +72,7 @@ export function suivreNiveau(e, dt) {
     e.prise = m.prise;
   }
   for (const a of e.anneaux) {
-    if (a.passe || Math.hypot(m.joueur.x - a.x, m.joueur.y - a.y) > a.r) continue;
+    if (a.passe || !dansAnneau(a, m.joueur.x, m.joueur.y)) continue;
     if (v >= a.vmin) a.passe = true;
     else if (!a.lent) { a.lent = true; e.message = `Trop lent pour cette porte : il faut ${kms(a.vmin)}, tu passes à ${kms(v)}.`; }
   }

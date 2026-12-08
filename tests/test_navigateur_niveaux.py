@@ -97,12 +97,14 @@ def test_niveau_anneaux_et_porte(page):
         passer(porte, porte.vmin - 50); const lent = { passe: porte.passe, message: e.message };
         for (const a of [...e.anneaux].reverse()) passer(a, (a.vmin || 0) + 50);
         const f = par('g1-10'); P.viser(f.m, 0, -2000);
-        return { lent, fin: e.fin, force: f.m.force, max: f.n.decollage };
+        const a = { x: 0, y: 0, r: 100 }, ellipse = [P.dansAnneau(a, 90, 0), P.dansAnneau(a, 0, 30), P.dansAnneau(a, 0, 60)];
+        return { lent, fin: e.fin, force: f.m.force, max: f.n.decollage, ellipse };
         """,
     )
     assert not r["lent"]["passe"] and "Trop lent" in r["lent"]["message"]
     assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1
     assert r["force"] == r["max"] == 300
+    assert r["ellipse"] == [True, True, False]  # vu en perspective : on le passe dans l'ellipse, pas dans le cercle
 
 
 def test_porte_de_la_fronde_passable(page):
