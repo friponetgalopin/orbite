@@ -17,6 +17,21 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
+
+- Décision (gacarrere, sur propositions) : titre « Galaxie 1 : niveau 3 » ; une consigne de journal de bord par
+  niveau (`but` dans niveaux.js : « Paré au décollage : mettons-nous en orbite autour de la planète entourée »,
+  « Cap sur la planète entourée », « Photographions la planète entourée : moins de 0,13 UA »…) ; plus de note au
+  crayon sous la consigne. Raté : « Hors carte, sortis de la galaxie, retour à la base » ; « Aspirés, les trous
+  noirs aspirent… on perd du temps ». Réussi : « Objectif atteint », et « Galaxie 1 cartographiée » au dernier
+  niveau d'une galaxie. Sommaire : « Paré au décollage », puis « Reprendre la route : … ». En bas : « Paré au
+  décollage : tirer, puis relâcher », « Hors galaxie : demi-tour ! 3… », et au niveau 1 seulement, une fois
+  parti, « Maintenir pour se mettre en orbite » (`envol`). Décollage limité : « Moteur bridé ».
+- « Le bon angle » se réussissait d'un lancer (gacarrere). Son anneau passe sous le départ, couché : 6 lancers
+  directs sur 1 800 passent encore (courbés par la gravité), contre 156 solutions avec une accroche ; 3 étoiles
+  atteintes en simulation. Un anneau strictement impossible d'un seul lancer demanderait un obstacle ou une règle
+  (anneau à sens unique, trou de ver) : la gravité courbe assez pour presque tout atteindre.
+
 ## 2026-12-08 — Galaxie 3 « La Carrière » : game design et première version (gacarrere + Claude)
 
 - Demande (gacarrere) : la galaxie 1 apprend, la 2 fait comprendre les trous noirs ; à partir de la 3, de vrais
@@ -29,7 +44,7 @@ Format d'une entrée :
 - Fait, côté joueur : galaxie 3 « La Carrière » (graine 3, 3 200 px, papier millimétré, accent sépia #8a5a2e,
   sonde), 5 niveaux : Le Mur (cible derrière un mur d'astéroïdes), Le Pont (planètes fissurées en chaîne),
   puis trois expéditions : La Traversée (5 étapes), L'Éboulis (4), Le Concasseur (7). L'état dit « étape 2 sur
-  5 : … » ; une étape réussie l'annonce en bas et dit la suivante.
+  5 : … » ; une étape réussie l'annonce en bas avec la consigne de la suivante (`but` de chaque étape).
 - Fait, côté données (rien de nouveau stocké) : `niveaux.js` — par galaxie `amas` [x, y, rayon, nombre] et
   `friables` [x, y] ; objectif `{ type: 'etapes', etapes: [...] }`. `gravite.js` `amas()` tire les cailloux
   (masse nulle, toujours les mêmes) → `monde.js` les garde toujours actifs, comme les trous noirs → `physique.js`

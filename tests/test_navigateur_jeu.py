@@ -10,7 +10,7 @@ def run(page, body: str):
     return page.evaluate(
         f"""async () => {{
             const mods = await Promise.all(
-                ["gravite", "monde", "orbite", "physique", "niveau", "niveaux"].map((m) => import("{JS}" + m + ".js")));
+                ["gravite", "monde", "orbite", "physique", "niveau", "niveaux", "unites"].map((m) => import("{JS}" + m + ".js")));
             const P = Object.assign({{}}, ...mods);
             const DT = P.PHYS.dt;
             const run = (m, s) => {{ for (let t = 0; t < s; t += DT) P.pas(m); }};
@@ -36,7 +36,7 @@ def test_menus(page):
     page.locator("#m-galaxies .ligne").nth(1).click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
     assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 2"
-    assert page.locator("#d-but").inner_text() == "Accroche-toi à 2 planètes."
+    assert page.locator("#d-but").inner_text() == "Faisons escale sur deux planètes."
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
     page.locator("#d-partir").click()
     assert not page.locator("#depart").is_visible()

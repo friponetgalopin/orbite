@@ -21,7 +21,7 @@ function demarrer() {
   const v = { ctx: cv.getContext('2d'), monde: null, voirPred: true, trace: [], reperes: [], notes: [], W: 0, H: 0, dpr: 1, echelle: 1 };
   let tenir = false, tir = null; // tir : point où le geste de décollage a commencé (pixels écran)
   let e = null; // état du niveau en cours (niveau.js)
-  const AIDE_DECOLLAGE = "Tire, relâche (clavier : flèches, Espace).";
+  const AIDE_DECOLLAGE = "Paré au décollage : tirer, puis relâcher.";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
@@ -76,7 +76,7 @@ function demarrer() {
     paliers($('f-objectif'), n);
     const ici = document.createElement('b'); ici.textContent = texteCritere(n.etoiles[0], f.mesure, false); $('f-objectif').prepend(ici);
     const [k, nb] = rang(n), fin = k === nb, dernier = e.i === NIVEAUX.length - 1;
-    $('f-titre').textContent = fin ? `${e.g.nom} terminée` : `${n.nom} : réussi`;
+    $('f-titre').textContent = fin ? `Galaxie ${n.galaxie + 1} cartographiée` : 'Objectif atteint';
     $('f-suivant').textContent = dernier ? 'Recommencer au niveau 1' : fin ? 'Galaxie suivante' : 'Niveau suivant';
     $('fiche').hidden = false; $('info').textContent = '';
     $('f-suivant').focus();
@@ -91,7 +91,7 @@ function demarrer() {
   function partir() {
     tir = null;
     $('info').textContent = decoller(v.monde)
-      ? ''
+      ? v.niveau.n.envol || ''
       : AIDE_DECOLLAGE;
   }
   // Clavier : ←/→ tournent la visée de 5°, ↑/↓ changent la force de 25 px/s.
@@ -139,7 +139,7 @@ function demarrer() {
     if (e.fin) { reste = 0; if ($('fiche').hidden) finir(); }
     // À la dérive, hors de la galaxie : compte à rebours, annoncé une fois par seconde.
     const r = e.dehors > 0 && !e.fin ? Math.ceil(BORD.delai - e.dehors) : 0;
-    if (r && r !== compte) $('info').textContent = `Tu sors de la galaxie : fais demi-tour, sinon retour au décollage dans ${r} s.`;
+    if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;

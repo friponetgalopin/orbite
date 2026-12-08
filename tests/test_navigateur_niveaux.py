@@ -153,22 +153,23 @@ def test_trou_noir_regles(page):
 
 
 def test_consigne_et_echecs(page):
-    """Fiche de départ : l'objectif en une phrase (cercle, porte compris), le décollage limité à part ; chaque
-    cause d'échec a son texte."""
+    """Fiche de départ : chaque niveau a sa consigne, qui donne la distance ou la vitesse demandée ; le décollage
+    limité à part ; chaque cause d'échec a son texte."""
     r = run(
         page,
         NIV
         + """
         const c = (id) => P.consigne(P.NIVEAUX.find((n) => n.id === id));
         P.NIVEAUX[0].decollage = 300; const limite = c('g1-1'); delete P.NIVEAUX[0].decollage;
-        return { cercle: c('g1-9'), limite, porte: c('g2-2'), explorer: c('g1-13'), raisons: Object.keys(P.ECHECS) };
+        // Chaque consigne existe ; celle d'un niveau « à moins de X » ou à porte en donne la valeur.
+        const valeurs = P.NIVEAUX.filter((n) => !n.but || (n.objectif.distance && !n.but.includes(P.ua(n.objectif.distance)))
+            || (n.objectif.anneaux || []).some((a) => a[4] && !n.but.includes(P.kms(a[4])))).map((n) => n.id);
+        return { cercle: c('g1-9'), limite, explorer: c('g1-13'), valeurs, raisons: Object.keys(P.ECHECS) };
         """,
     )
-    assert r["cercle"] == {"but": "Atteins la planète entourée, à moins de 0,13 UA de son centre.", "contrainte": ""}
-    assert r["limite"]["contrainte"] == "Décollage limité à 30 km/s."
-    assert r["porte"]["but"] == "Traverse l'anneau à 100 km/s au moins."
-    assert r["explorer"]["but"] == "Accroche-toi à 2 planètes."
-    assert sorted(r["raisons"]) == ["bord", "trou"]
+    assert r["limite"]["contrainte"] == "Moteur bridé : décollage limité à 30 km/s."
+    assert r["cercle"]["contrainte"] == "" and r["explorer"]["but"] == "Faisons escale sur deux planètes."
+    assert r["valeurs"] == [] and sorted(r["raisons"]) == ["bord", "trou"]
 
 
 def test_carriere_amas_friables_etapes(page):
@@ -183,19 +184,22 @@ def test_carriere_amas_friables_etapes(page):
         const rebond = [Math.round(a.m.joueur.vx), Math.round(a.m.joueur.vy)], prise = P.planeteProche(a.m);
         const f = par('g3-2'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
         lacher(f); const apres = { mu: q.mu, accroche: (aller(f, q), f.m.prise && f.m.prise.p === q) };
-        const e = par('g3-3'), etapes = []; partir(e);
+        const e = par('g3-3'), etapes = []; let message = ''; partir(e);
         for (const o of e.n.objectif.etapes) {
             if (o.type === 'cible') aller(e, e.cible);
             else { lacher(e); const an = e.anneaux[0]; Object.assign(e.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(e, DT); }
-            etapes.push([e.etape, !!e.fin]);
+            etapes.push([e.etape, !!e.fin]); if (etapes.length === 1) message = e.message;
             if (!e.fin) lacher(e);
         }
         return { rebond, caillou: !!prise && prise.caillou, tenue, apres, etapes, reussi: e.fin && e.fin.reussi,
-                 texte: (() => { const x = par('g3-3'); return P.texteObjectif(x); })(), but: P.consigne(e.n).but };
+                 texte: (() => { const x = par('g3-3'); return P.texteObjectif(x); })(), but: P.consigne(e.n).but, message };
         """,
     )
     assert r["rebond"] == [-300, 0] and not r["caillou"]
     assert r["tenue"] and r["apres"] == {"mu": 0, "accroche": False}
     assert r["etapes"] == [[1, False], [2, False], [3, False], [4, False], [4, True]] and r["reussi"]
     assert r["texte"] == "étape 1 sur 5 : planète entourée"
-    assert r["but"].startswith("5 étapes, enchaînées en vol. D'abord : atteins")
+    assert (
+        r["but"].startswith("Traversée de la Carrière")
+        and r["message"] == "Étape 1 réussie. Franchissons l'anneau, au ras des astéroïdes."
+    )

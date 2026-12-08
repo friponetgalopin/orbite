@@ -29,25 +29,15 @@ export function ecartPassage(a, j) {
 // Hors du disque de la galaxie (la dérive), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
 
-// Fiche de départ : l'objectif en une phrase, et la contrainte s'il y en a une.
+// Fiche de départ : la consigne de journal de bord, et la contrainte s'il y en a une.
 export function consigne(n) {
-  const o = n.objectif;
-  if (o.type === 'etapes') return { but: `${o.etapes.length} étapes, enchaînées en vol. D'abord : ${minuscule(but(o.etapes[0]))}`, contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
-  return { but: but(o), contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
-}
-const minuscule = (t) => t[0].toLowerCase() + t.slice(1);
-function but(o) {
-  const porte = (o.anneaux || []).map((a) => a[4]).find(Boolean), k = (o.anneaux || []).length;
-  const but = o.type === 'explorer' ? `Accroche-toi à ${o.n} planètes.`
-    : o.type === 'anneaux' ? `Traverse ${k > 1 ? `les ${k} anneaux` : "l'anneau"}${porte ? ` à ${kms(porte)} au moins` : ''}.`
-    : `Atteins la planète entourée${o.distance ? `, à moins de ${ua(o.distance)} de son centre` : ''}.`;
-  return but;
+  return { but: n.but, contrainte: n.decollage ? `Moteur bridé : décollage limité à ${kms(n.decollage)}.` : '' };
 }
 
-// Pourquoi un niveau est raté (e.fin.raison), en note au crayon.
+// Pourquoi un niveau est raté (e.fin.raison), au journal de bord.
 export const ECHECS = {
-  bord: { titre: 'Dérive', texte: `Ne plus sortir de la galaxie. ${BORD.delai} s, pas une de plus.` },
-  trou: { titre: 'Aspiré', texte: 'Les trous noirs aspirent… on perd du temps.' },
+  bord: { titre: 'Hors carte', texte: 'Sortis de la galaxie. Retour à la base.' },
+  trou: { titre: 'Aspirés', texte: 'Les trous noirs aspirent… on perd du temps.' },
 };
 
 // Étoiles : chaque niveau mesure ce qui compte pour lui (n.etoiles = [critère, seuil 3 étoiles, seuil 2]).
@@ -136,7 +126,7 @@ export function suivreNiveau(e, dt) {
   if (e.anneaux.length && e.anneaux.every((a) => a.passe)) reussi = true;
   if (reussi && e.etape < e.etapes.length - 1) { // étape suivante, en vol
     e.ecartMax = Math.max(e.ecartMax, ...e.anneaux.map((a) => a.ecart));
-    charger(e, e.etapes[++e.etape]); e.message = `Étape ${e.etape} réussie. Ensuite : ${minuscule(but(e.o))}`; reussi = false;
+    charger(e, e.etapes[++e.etape]); e.message = `Étape ${e.etape} réussie. ${e.o.but}`; reussi = false;
   }
   if (m.aspire) e.fin = { reussi: false, raison: 'trou' };
   else if (reussi) e.fin = { reussi: true, sauts: e.sauts, etoiles: etoiles(e.n, e), mesure: CRITERES[e.n.etoiles[0]].mesure(e) };
