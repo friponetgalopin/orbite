@@ -17,6 +17,14 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Anneaux au stylo rouge ; plus de porte de vitesse dans la galaxie 1 (gacarrere + Claude)
+
+- Fait : les anneaux repassent au rouge (pas de turquoise), avec le lavis rouge dans l'ellipse. « La fronde »
+  est retirée et la porte du « Slalom » devient un anneau simple : la galaxie 1 n'a plus de porte de vitesse
+  (9 niveaux). La seule porte restante est « Coup de fouet », dans la galaxie 2.
+- Décision (gacarrere) : rouge pour cette galaxie ; les portes de vitesse auront leur propre dessin, dans une
+  galaxie qui les introduira. En attendant, une porte ne se distingue d'un anneau que par son étiquette.
+
 ## 2026-12-08 — Anneaux orientés et turquoise ; décollage par le haut rétabli (gacarrere + Claude)
 
 - Fait : chaque anneau a son angle (`[x, y, rayon, angle, vitesse ?]` dans niveaux.js) : on le traverse

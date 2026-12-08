@@ -20,6 +20,8 @@ Demandés par gacarrere le 8 déc. :
   un écran de fin ratée qui dit pourquoi (dérive hors de la galaxie, trou noir, contrainte non respectée) au lieu
   d'un simple retour au décollage. Renommer la « brume » du bord en « dérive »
 - [ ] [S] Distinguer visuellement la planète de départ
+- [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
+  les distingue des anneaux (« Coup de fouet », galaxie 2)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
 - [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » (gacarrere, 8 déc.) : pistes proposées le
   8 déc., à trancher (photographier la planète, liée à l'album ; déposer une sonde ; portée de l'atmosphère)

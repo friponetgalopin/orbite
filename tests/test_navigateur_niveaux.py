@@ -92,38 +92,21 @@ def test_niveau_anneaux_et_porte(page):
         page,
         NIV
         + """
-        const e = par('g1-12'); partir(e);
-        const porte = e.anneaux.find((a) => a.vmin), passer = (a, v) => { Object.assign(e.m.joueur, { x: a.x, y: a.y, vx: v, vy: 0 }); suivre(e, DT); };
-        passer(porte, porte.vmin - 50); const lent = { passe: porte.passe, message: e.message };
-        for (const a of [...e.anneaux].reverse()) passer(a, (a.vmin || 0) + 50);
-        const f = par('g1-10'); P.viser(f.m, 0, -2000);
+        const passer = (e, a, v) => { Object.assign(e.m.joueur, { x: a.x, y: a.y, vx: v, vy: 0 }); suivre(e, DT); };
+        const e = par('g1-12'); partir(e); for (const a of [...e.anneaux].reverse()) passer(e, a, 0);
+        const g = par('g2-2'); partir(g); const porte = g.anneaux[0];
+        passer(g, porte, porte.vmin - 50); const lent = { passe: porte.passe, message: g.message }; passer(g, porte, porte.vmin + 50);
+        P.NIVEAUX[0].decollage = 300; const f = P.lancerNiveau(0); delete P.NIVEAUX[0].decollage; P.viser(f.m, 0, -2000);
         const a = { x: 0, y: 0, r: 100, rot: 0 }, ellipse = [P.dansAnneau(a, 90, 0), P.dansAnneau(a, 0, 30), P.dansAnneau(a, 0, 60)];
         const d = { ...a, rot: Math.PI / 2 }, debout = [P.dansAnneau(d, 0, 90), P.dansAnneau(d, 90, 0)];
-        return { lent, fin: e.fin, force: f.m.force, max: f.n.decollage, ellipse, debout };
+        return { lent, fin: e.fin, porte: g.fin, force: f.m.force, ellipse, debout };
         """,
     )
     assert not r["lent"]["passe"] and "Trop lent" in r["lent"]["message"]
-    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1
-    assert r["force"] == r["max"] == 300
+    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1 and r["porte"]["reussi"]
+    assert r["force"] == 300
     assert r["ellipse"] == [True, True, False]  # vu en perspective : on le passe dans l'ellipse, pas dans le cercle
     assert r["debout"] == [True, False]  # tourné d'un quart de tour : grand axe vertical
-
-
-def test_porte_de_la_fronde_passable(page):
-    """« La fronde » : décollage à 300 px/s au plus, et pourtant la porte se passe en vol libre, sans s'accrocher,
-    en frôlant la planète qui la porte (on cherche un lancer qui marche)."""
-    r = run(
-        page,
-        NIV
-        + """
-        for (let k = 0; k < 360; k++) for (const f of [300, 270]) {
-            const e = par('g1-10'), a = (k * Math.PI) / 180; P.viser(e.m, f * Math.cos(a), f * Math.sin(a)); P.decoller(e.m);
-            suivre(e, 8); if (e.fin && e.fin.reussi) return { k, f, vmax: e.vmax };
-        }
-        return null;
-        """,
-    )
-    assert r is not None
 
 
 def test_trou_noir_coup_de_fouet_faisable(page):

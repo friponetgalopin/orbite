@@ -25,23 +25,18 @@ export const NIVEAUX = [
     aide: "Pas besoin d'aller tout droit : accroche-toi à une planète en chemin pour tourner, et relâche quand tu files vers la cible." },
   // Grand axe face au départ : on le traverse dans sa largeur.
   { id: 'g1-8', galaxie: 0, nom: 'Premier anneau', objectif: { type: 'anneaux', anneaux: [[450, -150, 100, 72]] }, etoiles: [1, 2],
-    aide: "Traverse l'anneau turquoise. Il est vu en perspective : on passe dans l'ellipse. L'attraction des planètes courbe ta route, la ligne pointillée montre où tu vas." },
+    aide: "Traverse l'anneau rouge. Il est vu en perspective : on passe dans l'ellipse. L'attraction des planètes courbe ta route, la ligne pointillée montre où tu vas." },
   // Grand axe à l'horizontale : depuis le départ, on arrive par la tranche ; mieux vaut tourner autour d'une
   // voisine pour arriver par-dessus ou par-dessous.
   { id: 'g1-15', galaxie: 0, nom: 'Le bon angle', objectif: { type: 'anneaux', anneaux: [[1150, -100, 90, 0]] }, etoiles: [2, 3],
     aide: "Un anneau se traverse facilement de face, difficilement par la tranche. Celui-ci est couché : arrive par-dessus ou par-dessous." },
-  // Décollage limité à 300 px/s : la porte (450) ne se passe qu'en tombant vers la grosse planète (R 44) qui la
-  // porte, en la frôlant ou en s'y accrochant au ras.
-  { id: 'g1-10', galaxie: 0, nom: 'La fronde', decollage: 300,
-    objectif: { type: 'anneaux', anneaux: [[907, -478, 55, -7, 450]] }, etoiles: [1, 3],
-    aide: "Une porte rouge ne s'ouvre qu'au-dessus d'une vitesse, et ton décollage est limité. Près d'une planète, on va plus vite : frôle la grosse planète, ou accroche-toi au ras de sa surface, et passe la porte à ce moment-là." },
   { id: 'g1-9', galaxie: 0, nom: 'Au plus près', objectif: { type: 'cible', cible: [632, -919], distance: 130 }, etoiles: [2, 4],
     aide: "Il faut être dans le cercle pointillé au moment où tu t'accroches : passe près de la cible avant d'appuyer." },
   { id: 'g1-14', galaxie: 0, nom: 'La dérive', objectif: { type: 'cible', cible: [346, -1944] }, etoiles: [2, 4],
     aide: "La cible est au bord de la galaxie. Au-delà, c'est la dérive : tu as 3 secondes pour revenir, sinon retour au décollage." },
   { id: 'g1-12', galaxie: 0, nom: 'Slalom',
-    objectif: { type: 'anneaux', anneaux: [[-500, -150, 90, 60], [-1100, -650, 90, -30], [-1300, 500, 90, 0, 500], [-600, 700, 90, 100]] },
-    etoiles: [4, 6], aide: "Quatre anneaux, chacun tourné à sa façon, dont une porte rouge. Enchaîne-les en t'accrochant aux planètes pour tourner." },
+    objectif: { type: 'anneaux', anneaux: [[-500, -150, 90, 60], [-1100, -650, 90, -30], [-1300, 500, 90, 0], [-600, 700, 90, 100]] },
+    etoiles: [4, 6], aide: "Quatre anneaux, chacun tourné à sa façon. Enchaîne-les en t'accrochant aux planètes pour tourner." },
   { id: 'g1-11', galaxie: 0, nom: 'Grand tour', objectif: { type: 'explorer', n: 6 }, etoiles: [6, 8],
     aide: "Six planètes différentes, en le moins de sauts possible." },
 
