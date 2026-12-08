@@ -42,6 +42,7 @@ Format d'une entrée :
   rien n'est encore dans le code). Les astéroïdes de la galaxie 3 n'y sont qu'un dessin, sans rebond.
 - Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde. Depuis l'entrée
   suivante, chaque galaxie a déjà son propre ciel (graine) : les annotations par galaxie s'y ajouteraient.
+
 ## 2026-12-08 — Galaxie 2 recalée pour le départ par le haut ; un ciel par galaxie (gacarrere + Claude)
 
 - Fait : le premier trou noir de la galaxie 2 passe de (600, 450), sous le départ, à (450, −600), au-dessus :
