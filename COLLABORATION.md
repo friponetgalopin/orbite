@@ -54,6 +54,12 @@ Format d'une entrée :
   `atlas.js`. La grille pliée coûte des polylignes au lieu de droites : à mesurer sur téléphone.
 - Maquettes : captures du vrai jeu avec palette, réglure et annotations changées à la volée (script hors dépôt,
   rien n'est encore dans le code). Les astéroïdes de la galaxie 3 n'y sont qu'un dessin, sans rebond.
+- Pistes plus poussées (maquettes aussi) : le trou noir en tache d'encre qui bave dans le papier, avec
+  éclaboussures ; une lentille, les étoiles proches étirées en arcs autour du trou ; le bord de la galaxie comme
+  bord déchiré de la feuille, avec son ombre sur la feuille d'en dessous (la dérive : sortir de la page) ; un
+  outil de dessin par galaxie (plume tremblée, stylo technique net, pointillé) ; l'inventaire des blocs étiquetés
+  (n° 431, 6 km). Non maquettées : les repères de temps de la trace qui s'écartent près du trou (le temps
+  ralentit), le sommaire en table des matières, la page qui se tourne entre deux galaxies.
 - Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde. Depuis l'entrée
   suivante, chaque galaxie a déjà son propre ciel (graine) : les annotations par galaxie s'y ajouteraient.
 
