@@ -14,6 +14,22 @@ Cocher quand c'est fait **et** en ligne. Dans chaque rubrique, du plus urgent au
 Méthode décidée le 7 déc. : un document court par chantier (règles, chiffres visés, mesures), tranché par
 gacarrere, puis le code et la mesure.
 
+Demandés par gacarrere le 8 déc. :
+
+- [ ] [L] Menus : un menu d'entrée du jeu ; un écran de début de niveau (but, contrainte, mécanique expliquée) ;
+  un écran de fin ratée qui dit pourquoi (dérive hors de la galaxie, trou noir, contrainte non respectée) au lieu
+  d'un simple retour au décollage. Renommer la « brume » du bord en « dérive »
+- [ ] [S] Distinguer visuellement la planète de départ
+- [ ] [S] Niveaux à jouer à la main (8 déc.) : « Premiers anneaux » (1 % de réussite pour le joueur au hasard,
+  3e niveau d'apprentissage : peut-être trop dur), « Slalom » et « Derrière les trous » (0 %) ; la consigne
+  d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
+- [ ] [S] Rendre les planètes visitées plus visibles, et garder ce marqueur d'un niveau à l'autre dans une même
+  galaxie (à trancher : le garder ou non)
+- [ ] [L] Collection, façon album photo : planètes de départ à débloquer, planètes spéciales à visiter dans
+  chaque galaxie
+- [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
+- [ ] [M] Identité visuelle de chaque galaxie : un document court à trancher avant le code
+
 - [x] [M] Porter les parties « Ressenti » et « Cible » du banc : `uv run banc`, ~40 s (origine : raccourci du
   portage)
 - [ ] [M] Gravité : traiter les questions ouvertes de la passation, une seule à la fois, comparée à l'état précédent
@@ -42,13 +58,13 @@ gacarrere, puis le code et la mesure.
 - [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
 - [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
 - [x] [M] Trous noirs : choisir entre accrochable et non accrochable après essai → non accrochable (8 déc.)
-- [ ] [M] Placer les trous noirs dans la galaxie 2 (aujourd'hui un seul, dans la galaxie « Essai », niveau 13)
+- [x] [M] Placer les trous noirs dans la galaxie 2 : trois trous noirs, six niveaux (8 déc.)
 - [ ] [L] Progression par galaxie (gacarrere, 8 déc.) : galaxie 1 simple et petite, pour apprendre ; galaxie 2
   introduit le trou noir ; galaxie 3 un autre mécanisme (amas d'astéroïdes : on rebondit dessus, on ne s'y
   accroche pas) ; et ainsi de suite, pour monter la difficulté et ne pas lasser
 - [ ] [M] Idée d'élément (gacarrere, 8 déc.) : trou de ver. Un anneau qu'on ne traverse que dans un sens et qui
   renvoie dans une direction donnée à une vitesse donnée, quelles que soient la vitesse et la direction d'entrée
-- [ ] [XS] Galaxie 1 plus petite (aujourd'hui 3 500 px de rayon, 50 planètes)
+- [x] [XS] Galaxie 1 plus petite : 2 100 px de rayon, 23 planètes, 8 niveaux d'apprentissage (8 déc.)
 - [ ] [XS] Étiquette de la porte qui chevauche celle de la vitesse quand on passe dessous
 - [ ] [M] Niveaux encore trop faciles (gacarrere, 8 déc. : « le concept est bien ») : rendre la difficulté
   progressive (zones plus petites, portes plus exigeantes, décollage limité plus souvent, contraintes)
