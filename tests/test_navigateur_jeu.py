@@ -284,3 +284,17 @@ def test_decollage(page):
     assert not r["faible"] and r["parti"] and r["bouge"] > 50
     assert abs(r["sortie"] - 500) < 1  # la force choisie est la vitesse une fois sorti de l'attraction
     assert r["retour"] and r["surface"] == 3
+
+
+def test_reinitialiser_progression(page):
+    """Réglages → « Réinitialiser ma progression » : les étoiles sont effacées et la page revient au sommaire."""
+    page.evaluate("localStorage.setItem('orbite-progression', JSON.stringify({ 'g1-1': 3 }))")
+    page.reload()
+    page.locator("#m-continuer").click()
+    page.locator("#d-partir").click()
+    page.once("dialog", lambda d: d.accept())
+    page.locator("#b-set").click()
+    with page.expect_navigation():
+        page.locator("#s-raz").click()
+    assert page.evaluate("localStorage.getItem('orbite-progression')") is None
+    assert page.locator("#sommaire").is_visible()

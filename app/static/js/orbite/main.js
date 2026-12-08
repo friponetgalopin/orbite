@@ -1,11 +1,12 @@
-// Jeu : niveaux enchaînés (fiche de fin, progression), entrées (décoller, tenir / lâcher), menu Réglages,
-// boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardés dans le navigateur
-// (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
+// Jeu : niveaux enchaînés (fiche de fin, progression), entrées (décoller, tenir / lâcher), menu Réglages (remise à zéro),
+// boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
+// (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
+import { T, habiller } from "./plume.js";
 import { dessiner, noterTrace } from "./rendu.js";
 import { kms, ua } from "./unites.js";
 
@@ -14,8 +15,7 @@ const cv = $('cv');
 if (cv) demarrer();
 
 function demarrer() {
-  let cfg = { ...CFG_DEF };
-  try { Object.assign(cfg, JSON.parse(localStorage.getItem('orbite-bac-cfg6') || '{}')); } catch {}
+  const cfg = { ...CFG_DEF }; // réglages de la physique : ceux par défaut (gravite.js), plus de menu pour les changer
   let prog = {}; // id du niveau → meilleures étoiles
   try { prog = JSON.parse(localStorage.getItem('orbite-progression') || '{}'); } catch {}
   const v = { ctx: cv.getContext('2d'), monde: null, voirPred: true, trace: [], reperes: [], notes: [], W: 0, H: 0, dpr: 1, echelle: 1 };
@@ -24,6 +24,7 @@ function demarrer() {
   const AIDE_DECOLLAGE = "Paré au décollage : tirer, puis relâcher.";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
+    habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
     $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
     $('objectif').textContent = texteObjectif(e);
@@ -124,46 +125,11 @@ function demarrer() {
   $('b-back').addEventListener('click', retour);
   $('b-set').addEventListener('click', () => { const o = $('set').hidden; $('set').hidden = !o; $('b-set').setAttribute('aria-expanded', String(o)); });
 
-  function syncReglages() {
-    const k = String(cfg.k).replace('.', ',');
-    $('a-orb').setAttribute('aria-pressed', String(cfg.action === 'orbite'));
-    $('a-grav').setAttribute('aria-pressed', String(cfg.action === 'gravite'));
-    $('a-corde').setAttribute('aria-pressed', String(cfg.action === 'corde'));
-    $('t-dist').setAttribute('aria-pressed', String(cfg.taille === 'distance'));
-    $('t-vit').setAttribute('aria-pressed', String(cfg.taille === 'vitesse'));
-    $('c-reb').setAttribute('aria-pressed', String(cfg.choc === 'rebond'));
-    $('c-gli').setAttribute('aria-pressed', String(cfg.choc === 'glisse'));
-    $('l-taille').hidden = cfg.action !== 'orbite';
-    $('t-k').textContent = cfg.action === 'orbite' ? "Attraction de l'orbite" : 'Gravité de la planète tenue';
-    $('l-k').hidden = cfg.action === 'corde'; $('l-tr').hidden = cfg.action !== 'corde';
-    $('l-loin').hidden = cfg.action !== 'orbite';
-    $('s-loin').value = cfg.loin; $('v-loin').textContent = cfg.loin >= 1 ? '100 % (Kepler)' : cfg.loin <= 0 ? '0 % (vitesse constante)' : Math.round(cfg.loin * 100) + ' %';
-    $('s-portee').value = cfg.portee; $('v-portee').textContent = cfg.portee + ' rayons';
-    $('s-k').value = cfg.k; $('v-k').textContent = '×' + k;
-    $('s-tr').value = cfg.treuil; $('v-tr').textContent = kms(cfg.treuil);
-    $('explic').textContent = cfg.action === 'orbite'
-      ? `En tenant, on se place sur une orbite qui passe par sa position : un cercle si l'on arrive perpendiculairement à la planète, une ellipse si l'on arrive en biais (jamais sous la surface). On la suit exactement jusqu'au lâcher. ${cfg.loin >= 1 ? "Comme une vraie orbite, on va bien moins vite au point lointain." : cfg.loin <= 0 ? "On la parcourt à vitesse constante." : `Au point lointain, on ralentit moins qu'une vraie orbite (${Math.round(cfg.loin * 100)} % de l'écart de Kepler, en échelle logarithmique).`} ${cfg.taille === 'distance' ? "Sa taille vient de la distance à la planète." : "Sa taille vient de la vitesse d'arrivée : plus on arrive vite, plus elle est grande."} Elle tourne comme si la planète attirait ${k} fois plus fort.`
-      : cfg.action === 'gravite'
-      ? `En tenant, la planète attire ${k} fois plus fort. On tombe dans un puits plus profond que celui dont on ressort : plus on lâche près de la surface, plus on garde de vitesse.`
-      : `En tenant, une corde s'attache à la planète et le treuil la raccourcit. Comme une patineuse qui ramène les bras, on tourne plus vite quand la corde raccourcit : vitesse × (longueur de départ / longueur finale).`;
-    $('mode').textContent = cfg.action === 'orbite' ? `Tenir : orbite imposée (${cfg.taille === 'distance' ? 'distance' : 'vitesse'}), ×${k}` : cfg.action === 'gravite' ? `Tenir : gravité ×${k}` : `Tenir : corde, treuil ${kms(cfg.treuil)}`;
-    Object.assign(v.monde.cfg, cfg);
-    try { localStorage.setItem('orbite-bac-cfg6', JSON.stringify(cfg)); } catch {}
-  }
-  const choisir = (cle, val) => () => { if (v.monde.prise) { lacher(v.monde); tenir = false; } cfg[cle] = val; syncReglages(); };
-  $('a-orb').addEventListener('click', choisir('action', 'orbite'));
-  $('a-grav').addEventListener('click', choisir('action', 'gravite'));
-  $('a-corde').addEventListener('click', choisir('action', 'corde'));
-  $('t-dist').addEventListener('click', choisir('taille', 'distance'));
-  $('t-vit').addEventListener('click', choisir('taille', 'vitesse'));
-  $('c-reb').addEventListener('click', choisir('choc', 'rebond'));
-  $('c-gli').addEventListener('click', choisir('choc', 'glisse'));
-  $('s-portee').addEventListener('input', (e) => { cfg.portee = +e.target.value; syncReglages(); });
-  $('s-loin').addEventListener('input', (e) => { cfg.loin = +e.target.value; syncReglages(); });
-  $('s-k').addEventListener('input', (e) => { cfg.k = +e.target.value; syncReglages(); });
-  $('s-tr').addEventListener('input', (e) => { cfg.treuil = +e.target.value; syncReglages(); });
-  $('s-pred').addEventListener('change', (e) => { v.voirPred = e.target.checked; });
-  syncReglages();
+  $('s-raz').addEventListener('click', () => {
+    if (!confirm('Effacer les étoiles de tous les niveaux ?')) return;
+    try { localStorage.removeItem('orbite-progression'); localStorage.removeItem('orbite-bac-cfg6'); } catch {}
+    location.reload();
+  });
 
   let avant = performance.now(), reste = 0, compte = 0;
   function image(t) {

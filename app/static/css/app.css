@@ -142,20 +142,7 @@
     width: min(20rem, 100% - 2 * var(--space-3)); max-height: calc(100% - 6rem); overflow-y: auto;
     display: grid; gap: var(--space-3); padding: var(--space-3); color: var(--color-soft);
     background: var(--color-surface); border: 1px solid var(--color-line);
-    & label { display: grid; gap: var(--space-1); }
-    & .row { display: flex; justify-content: space-between; }
-    & select { min-height: var(--tap); padding-inline: var(--space-2); border: 1px solid var(--color-line); background: var(--color-surface); }
-    & input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--color-ink); }
-    & .check { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); }
     & .note { margin-bottom: var(--space-1); }
-  }
-  .seg {
-    display: flex; gap: var(--space-1);
-    & button {
-      flex: 1; min-height: var(--tap); border: 1px solid var(--color-line); background: none; cursor: pointer;
-      color: var(--color-soft); font-weight: 600;
-    }
-    & button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); } /* le rouge reste au jeu */
   }
   .note { color: var(--color-mute); line-height: 1.4; }
   /* État du niveau : un cadre de papier, sinon l'atlas dessiné dessous brouille la lecture. */

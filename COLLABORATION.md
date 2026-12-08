@@ -32,6 +32,47 @@ Format d'une entrée :
   atteintes en simulation. Un anneau strictement impossible d'un seul lancer demanderait un obstacle ou une règle
   (anneau à sens unique, trou de ver) : la gravité courbe assez pour presque tout atteindre.
 
+## 2026-12-08 — Galaxie 3 « La Carrière » : game design proposé (Claude, à trancher par gacarrere)
+
+- Demande (gacarrere) : la galaxie 1 apprend, la 2 fait comprendre les trous noirs ; à partir de la 3, de vrais
+  niveaux avec du jeu dedans, sinon c'est trop long et trop chiant.
+- Principes proposés : chaque niveau peut se rater (une contrainte qui fait perdre, pas seulement des étoiles) ;
+  un niveau dure 10 à 40 s et se relance tout de suite ; un but et une contrainte, lisibles sur la fiche ; la
+  mécanique nouvelle s'apprend dans un vrai niveau, sans niveau d'explication ; 6 niveaux, le dernier combine tout.
+- Deux mécaniques, liées au thème : les amas d'astéroïdes (solides, sans gravité, on ne s'y accroche pas, on
+  rebondit en perdant 30 % de sa vitesse) ; les planètes friables (une accroche, et au lâcher elles s'effondrent
+  en amas : on ne revient pas en arrière, et chaque planète utilisée devient un obstacle).
+- Contraintes qui font perdre (déjà validées le 8 déc., pas encore codées) : sauts comptés, chrono, anneaux
+  dans l'ordre.
+- Niveaux : Le Mur (cible derrière une ceinture, 3 sauts), La Bande (porte de vitesse à prendre par un
+  rebond, décollage limité), Le Pont (chaîne de friables, 20 s), Dans l'ordre (4 anneaux numérotés autour
+  d'un amas, 25 s), L'Éboulis (5 friables, 6 sauts, l'ordre de visite compte), Le Concasseur (tout ensemble).
+- Question ouverte : limiter l'accroche au cercle pointillé visible (9 R au lieu de 30 R) à partir de la
+  galaxie 3, pour que viser compte. Recommandé : oui.
+
+## 2026-12-08 — Réglages réduits à « Réinitialiser ma progression » (gacarrere + Claude)
+
+- Fait : le menu Réglages ne contient plus qu'un bouton qui efface les étoiles (après confirmation) et recharge
+  la page sur le sommaire d'arrivée, pour tester ce que voit un nouveau joueur. La ligne « Tenir : … » du cadre
+  d'état est retirée avec eux.
+- Données : localStorage — `orbite-progression` effacée par le bouton ; `orbite-bac-cfg6` (anciens réglages)
+  n'est plus lue, et le bouton l'efface aussi. La physique tourne toujours avec `CFG_DEF` (gravite.js) :
+  orbite imposée, taille à la distance, rebond, trajectoire prévue affichée.
+- Décision : les modes « gravité » et « corde » restent dans physique.js mais ne sont plus accessibles depuis le jeu.
+
+## 2026-12-08 — Thème « Le Gouffre » en jeu, galaxie 2 (gacarrere + Claude)
+
+- Fait : la galaxie 2 s'appelle « Le Gouffre » (la 1 « Le Berceau ») et prend son thème : papier gris-bleu
+  #e7eaee, ombres et bandes des planètes au violet #5b3f8e, quadrillage plié vers les trous noirs, lunes en
+  orbite pointillée, double anneau, planètes étirées près d'un trou, navette au lieu de la fusée, formules et
+  constellations propres au thème.
+- Données : rien de nouveau en base ni dans localStorage. Le thème est un objet `theme` dans `GALAXIES`
+  (niveaux.js) → `m.theme` (niveau.js) → `habiller()` (plume.js) change les couleurs de `T` et les variables CSS
+  `--color-paper`/`--color-surface` (main.js) → rendu.js et atlas.js lisent `m.theme`.
+- Décision : tout est décor ; la physique ne change pas (une planète étirée reste un cercle pour l'accroche,
+  les lunes n'attirent rien). Une galaxie sans thème garde exactement le carnet d'avant.
+- À suivre : thèmes III à VIII, fluidité de la grille pliée sur téléphone → TODO.md
+
 ## 2026-12-08 — Trois étoiles atteignables, vérifié par simulation (Claude)
 
 - Mesure : pour chaque niveau, une réussite simulée (lancers directs, joueur au hasard) atteint le seuil des

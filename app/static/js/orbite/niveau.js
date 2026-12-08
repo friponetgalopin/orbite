@@ -61,6 +61,7 @@ export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
   const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
   poser(m);
+  m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
   return { i, n, o, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,

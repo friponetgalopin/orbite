@@ -1,7 +1,7 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, corps, dessinerCiel, famille, texteCiel, vaisseau } from "./atlas.js";
+import { anneau, corps, dessinerCiel, famille, lune, texteCiel, vaisseau } from "./atlas.js";
 import { INCL } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
@@ -47,9 +47,8 @@ export function dessiner(v) {
   ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (W / 2 - j.x * s), dpr * (H / 2 - j.y * s));
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement).
-  ctx.lineWidth = 1 / s;
-  for (let x = Math.floor((j.x - vue) / 100) * 100; x < j.x + vue; x += 100) { ctx.strokeStyle = x % 500 ? T.g1 : T.g2; ctx.beginPath(); ctx.moveTo(x, j.y - vue); ctx.lineTo(x, j.y + vue); ctx.stroke(); }
-  for (let y = Math.floor((j.y - vue) / 100) * 100; y < j.y + vue; y += 100) { ctx.strokeStyle = y % 500 ? T.g1 : T.g2; ctx.beginPath(); ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); ctx.stroke(); }
+  const th = m.theme || {}, trous = m.planetes.filter((p) => p.trou);
+  quadrillage(j, vue, s, th.plis ? trous.filter((t) => Math.hypot(t.x - j.x, t.y - j.y) < vue + 3000) : []);
   dessinerCiel(m, vue);
   if (Number.isFinite(m.rayon) && Math.hypot(j.x, j.y) > m.rayon - vue * 1.5) { // bord de galaxie : papier voilé et hachuré
     const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.moveTo(R, 0); ctx.arc(0, 0, R, 0, 7); ctx.clip('evenodd'); // un arc « à rebours » de 0 à 7 ne fait pas le tour
@@ -67,11 +66,15 @@ export function dessiner(v) {
   ctx.setLineDash([]);
   for (const p of vis) {
     if (p.trou) { trou(p); continue; }
-    const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1;
-    if (bague) anneau(p, Math.PI, 2 * Math.PI);
+    const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1, lunes = th.lunes && Math.floor(p.teinte * 10) % 4 === 0;
+    const double = th.doubles && bague && { ...p, teinte: p.teinte + 3, R: p.R * 1.18 }, tire = th.etirees && etirer(p, trous);
+    if (lunes) lune(p, now, false);
+    if (bague) { anneau(p, Math.PI, 2 * Math.PI); if (double) anneau(double, Math.PI, 2 * Math.PI, 1.2); }
     corps(p);
     plume(ptsCercle(p.x, p.y, p.R, p.teinte), tenue ? 3.6 : 1.9, T.ink, p.teinte, 0.4);
-    if (bague) anneau(p, 0, Math.PI);
+    if (bague) { anneau(p, 0, Math.PI); if (double) anneau(double, 0, Math.PI, 1.2); }
+    if (tire) ctx.restore();
+    if (lunes) lune(p, now, true);
     if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
     if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
     ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
@@ -134,7 +137,7 @@ export function dessiner(v) {
   const vit = m.decollage ? m.force : vitesse(m), ang = Math.atan2(j.vy, j.vx), choisi = m.decollage || m.prise, L = (choisi ? 0.3 : 0.22) * vit;
   const x2 = j.x + L * Math.cos(ang), y2 = j.y + L * Math.sin(ang);
   if (vit > 1) flechePlume(j.x + (16 / s) * Math.cos(ang), j.y + (16 / s) * Math.sin(ang), x2 + (7 / s) * Math.cos(ang), y2 + (7 / s) * Math.sin(ang), choisi ? T.rouge : T.ink, choisi ? 3.6 : 2.2, 11);
-  vaisseau(j.x, j.y, vit > 1 ? ang : -Math.PI / 2);
+  vaisseau(j.x, j.y, vit > 1 ? ang : -Math.PI / 2, th.fusee);
 
   // ---- Annotations, en pixels d'écran ----
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -260,4 +263,31 @@ function flecheCible(v, e, cible, ecran) {
   const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
   P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
   ecrire(`${cible ? 'cible' : 'anneau'} : ${ua(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
+}
+
+// Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement). Près d'un trou noir
+// (thème « plis »), chaque point de ligne glisse vers lui, d'autant plus qu'il est proche : la grille se creuse.
+function quadrillage(j, vue, s, trous) {
+  const { ctx } = P, pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
+  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.hypot(dx, dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
+  ctx.lineWidth = 1 / s;
+  for (const vert of [true, false]) {
+    const a0 = vert ? j.x : j.y, b0 = vert ? j.y : j.x;
+    for (let a = Math.floor((a0 - vue - marge) / 100) * 100; a < a0 + vue + marge; a += 100) {
+      ctx.strokeStyle = a % 500 ? T.g1 : T.g2; ctx.beginPath();
+      for (let b = b0 - vue - marge; b <= b0 + vue + marge + pas / 2; b += pas) { const [x, y] = vert ? pli(a, b) : pli(b, a); ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+  }
+}
+
+// Planète étirée vers un trou noir proche (thème « étirées ») : le dessin seul, la physique garde un cercle.
+// Ouvre un ctx.save() que l'appelant referme ; renvoie false si aucun trou n'est assez près.
+function etirer(p, trous) {
+  const { ctx } = P; let t = null, d = 1100;
+  for (const u of trous) { const du = Math.hypot(u.x - p.x, u.y - p.y); if (du < d) { d = du; t = u; } }
+  if (!t) return false;
+  const k = 0.18 * (1 - d / 1100), a = Math.atan2(t.y - p.y, t.x - p.x);
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a); ctx.scale(1 + k, 1 - 0.6 * k); ctx.rotate(-a); ctx.translate(-p.x, -p.y);
+  return true;
 }

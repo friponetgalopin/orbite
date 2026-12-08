@@ -7,7 +7,7 @@
   <h1 class="visually-hidden">{{ config.TITLE }} : niveaux</h1>
   <canvas id="cv" aria-label="Espace de jeu. Au départ, flèches pour viser et Espace pour décoller. Ensuite, maintenir Espace pour s'accrocher, relâcher pour partir. R pour recommencer le niveau."></canvas>
   <div class="hud">
-    <div class="etat"><p id="niveau"></p><p id="objectif" class="sub"></p><b id="spd" class="tabular">0</b> <span class="sub">km/s</span><div class="sub" id="mode"></div></div>
+    <div class="etat"><p id="niveau"></p><p id="objectif" class="sub"></p><b id="spd" class="tabular">0</b> <span class="sub">km/s</span></div>
     <div class="btns">
       <button class="btn" id="b-menu" type="button">Sommaire</button>
       <button class="btn" id="b-back" type="button">Recommencer (R)</button>
@@ -15,24 +15,8 @@
     </div>
   </div>
   <div class="set" id="set" hidden>
-    <div>
-      <p class="note">Ce que fait « tenir »</p>
-      <div class="seg"><button type="button" id="a-orb" aria-pressed="true">Orbite imposée</button><button type="button" id="a-grav" aria-pressed="false">Gravité ×k</button><button type="button" id="a-corde" aria-pressed="false">Corde</button></div>
-    </div>
-    <div id="l-taille">
-      <p class="note">Taille de l'orbite</p>
-      <div class="seg"><button type="button" id="t-dist" aria-pressed="true">Distance actuelle</button><button type="button" id="t-vit" aria-pressed="false">Vitesse d'arrivée</button></div>
-    </div>
-    <label><span class="row"><span>Portée de l'accroche</span><span id="v-portee"></span></span><input id="s-portee" type="range" min="9" max="30" step="1"></label>
-    <label id="l-loin"><span class="row"><span>Ralentissement au loin</span><span id="v-loin"></span></span><input id="s-loin" type="range" min="0" max="1" step="0.05"></label>
-    <label id="l-k"><span class="row"><span id="t-k">Gravité de la planète tenue</span><span id="v-k"></span></span><input id="s-k" type="range" min="1.2" max="5" step="0.1"></label>
-    <label id="l-tr" hidden><span class="row"><span>Vitesse du treuil</span><span id="v-tr"></span></span><input id="s-tr" type="range" min="30" max="300" step="10"></label>
-    <div>
-      <p class="note">Contact avec une planète</p>
-      <div class="seg"><button type="button" id="c-reb" aria-pressed="true">Rebond</button><button type="button" id="c-gli" aria-pressed="false">Glissade</button></div>
-    </div>
-    <label class="check"><input id="s-pred" type="checkbox" checked> Trajectoire si je lâche maintenant</label>
-    <p class="note" id="explic"></p>
+    <p class="note">Efface les étoiles de tous les niveaux et revient à l'écran d'arrivée.</p>
+    <button class="btn" id="s-raz" type="button">Réinitialiser ma progression</button>
   </div>
   <section class="fiche" id="fiche" hidden aria-labelledby="f-titre">
     <h2 id="f-titre">Niveau réussi</h2>

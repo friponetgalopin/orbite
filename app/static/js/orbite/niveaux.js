@@ -8,11 +8,20 @@
 // l'écran) tourne son grand axe : on y entre le mieux en le traversant, il choisit donc d'où l'on arrive. Avec une
 // vitesse minimale, c'est une porte de vitesse.
 // raccourci : seuils d'étoiles calés sur des lancers simulés (8 déc.), à régler en jouant (TODO.md).
+// Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
+// et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
+// planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
-  { nom: 'Première galaxie', graine: 1, rayon: 2100 },
+  { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {} },
   // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
-  { nom: 'Deuxième galaxie', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]] },
+  { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
+    theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
+      plis: true, lunes: true, doubles: true, etirees: true,
+      formules: ['r_s = 2GM/c²', 'horizon : ne pas franchir', 'Φ = −μ / r', 'fronde : Δv ≈ 2u', "fronde, pas d'accroche",
+        'la grille se plie', 'rayon de non-retour', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
+      constellations: ['le Puits', 'la Spirale', "l'Œil", 'le Siphon', 'la Lanterne', 'le Gouffre', 'la Toupie', 'le Remous',
+        'la Meule', 'la Bonde'] } },
 ];
 
 export const NIVEAUX = [

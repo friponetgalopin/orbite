@@ -24,13 +24,13 @@ function zone(m, i, k) {
     if (q < 0.28) { // constellation : 4 à 6 étoiles reliées ; deux zones voisines n'ont pas le même nom
       const pts = []; let a = r() * 6.3, px = x, py = y;
       for (let n = 0, nb = 4 + Math.floor(r() * 3); n < nb; n++) { pts.push({ x: px, y: py, t: 1.6 + r() * 1.4 }); a += (r() - 0.5) * 2.2; const l = 70 + r() * 70; px += l * Math.cos(a); py += l * Math.sin(a); }
-      Z.objets.push({ k: 'c', x, y, pts, nom: CONSTELLATIONS[(((i * 7 + k * 3 + m.seed) % 10) + 10) % 10] });
+      Z.objets.push({ k: 'c', x, y, pts, nom: (m.theme?.constellations || CONSTELLATIONS)[(((i * 7 + k * 3 + m.seed) % 10) + 10) % 10] });
     } else if (q < 0.45) { // nébuleuse : un nuage de points au crayon
       const pts = [];
       for (let n = 0; n < 240; n++) { const u = Math.sqrt(-2 * Math.log(r() + 1e-9)), a = r() * 6.3, e = 0.55 + 0.45 * Math.sin(a * 2 + x); pts.push(x + 85 * u * Math.cos(a) * e, y + 55 * u * Math.sin(a)); }
       Z.objets.push({ k: 'n', x, y, pts, n: 10 + Math.floor(r() * 80) });
     } else if (q < 0.52) Z.objets.push({ k: 'k', x, y, a: r() * 6.3, n: 10 + Math.floor(r() * 80) }); // comète
-    else if (q < 0.85) Z.objets.push({ k: 'f', x, y, txt: FORMULES[Math.floor(r() * FORMULES.length)], rot: (r() - 0.5) * 0.25 });
+    else if (q < 0.85) Z.objets.push({ k: 'f', x, y, txt: (m.theme?.formules || FORMULES)[Math.floor(r() * 10)], rot: (r() - 0.5) * 0.25 });
   }
   zones.set(cle, Z); return Z;
 }
@@ -99,7 +99,7 @@ export function corps(p) {
   ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R * 0.98, 0, 7); ctx.clip();
   if (type === 2) for (const [dy, c] of [[-0.42, 0.1], [-0.05, -0.08], [0.36, 0.12]]) {
     const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push(p.x - p.R + 2 * p.R * t, p.y + p.R * (dy + c * Math.sin(Math.PI * t))); }
-    plume(pts, 1.1, T.ink, p.teinte + dy * 10, 0.2);
+    plume(pts, 1.1, T.ombre, p.teinte + dy * 10, 0.2);
   }
   if (type === 3) { const r = rngGraine(p.teinte + 11); for (let n = 0; n < 3; n++) {
     const a = r() * 6.3, d = r() * 0.55 * p.R, cr = (0.13 + r() * 0.12) * p.R; plume(ptsCercle(p.x + d * Math.cos(a), p.y + d * Math.sin(a), cr, n + p.teinte), 1, T.ink, n, 0.1); } }
@@ -107,18 +107,34 @@ export function corps(p) {
   // Ombre : la planète moins un disque décalé vers la lumière (deux découpes, sinon le disque déborde hachuré).
   ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.clip();
   ctx.beginPath(); ctx.rect(p.x - 2 * p.R, p.y - 2 * p.R, 4 * p.R, 4 * p.R); ctx.arc(p.x - p.R * 0.45, p.y - p.R * 0.45, p.R * 1.05, 0, 7); ctx.clip('evenodd');
-  ctx.strokeStyle = T.ink; ctx.lineWidth = 1 / s; ctx.beginPath();
+  ctx.strokeStyle = T.ombre; ctx.lineWidth = 1 / s; ctx.beginPath();
   for (let k = -p.R * 3; k < p.R * 3; k += 4.5 / s) { ctx.moveTo(p.x + k - p.R, p.y - p.R); ctx.lineTo(p.x + k + p.R, p.y + p.R); }
   ctx.stroke(); ctx.restore();
 }
 
-// Le vaisseau : une petite fusée à l'encre, le nez dans la direction a.
-export function vaisseau(x, y, a) {
+// Le vaisseau, le nez dans la direction a : la fusée, ou la navette (ailes en delta, réacteur à l'accent).
+export function vaisseau(x, y, a, type = 'fusee') {
   const { ctx, s } = P, k = 1.35 / s;
   const vers = (L) => L.flatMap(([u, v]) => [x + (u * Math.cos(a) - v * Math.sin(a)) * k, y + (u * Math.sin(a) + v * Math.cos(a)) * k]);
+  const forme = (L, w) => { const c = vers(L); ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(c[0], c[1]); for (let i = 2; i < c.length; i += 2) ctx.lineTo(c[i], c[i + 1]); ctx.fill(); plume(c, w, T.ink, 3, 0.05, plein); };
+  if (type === 'navette') {
+    for (const g of [-1, 1]) forme([[3, g * 2.4], [-6, g * 10], [-7, g * 10], [-5, g * 2.4], [3, g * 2.4]], 1.5);
+    forme([[13, 0], [8, -2.6], [-7, -2.6], [-7, 2.6], [8, 2.6], [13, 0]], 1.8);
+    plume(vers([[9, -1.2], [7, 0], [9, 1.2]]), 1.2, T.ink, 4, 0, plein); plume(vers([[-7, -1.5], [-10, 0], [-7, 1.5]]), 1.2, T.ombre, 5, 0, plein);
+    return;
+  }
   for (const L of [[[-2, -3.6], [-8, -7.5], [-6, -3.6]], [[-2, 3.6], [-8, 7.5], [-6, 3.6]]]) plume(vers(L), 1.6, T.ink, 7, 0.05, plein);
   const c = vers([[11, 0], [5, -3.6], [-6, -3.6], [-6, 3.6], [5, 3.6], [11, 0]]);
   ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(c[0], c[1]); for (let i = 2; i < c.length; i += 2) ctx.lineTo(c[i], c[i + 1]); ctx.fill();
   plume(c, 1.8, T.ink, 3, 0.05, plein);
   const [hx, hy] = vers([[3, 0]]); plume(ptsCercle(hx, hy, 1.6 * k, 4, 1.05), 1, T.ink, 4, 0, plein);
+}
+
+// Une lune décorative (thème « lunes ») : petite, sur une orbite en pointillé autour de sa planète, elle passe devant
+// puis derrière. Sans gravité : rien ne la touche.
+export function lune(p, now, devant) {
+  const { ctx, s } = P, a = now / 6000 + p.teinte, rx = p.R * 2, ry = p.R * 0.9, x = p.x + rx * Math.cos(a), y = p.y + ry * Math.sin(a);
+  if (devant !== Math.sin(a) > 0) return;
+  if (!devant) { ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.setLineDash([3 / s, 5 / s]); ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  const l = { x, y, R: p.R * 0.26, teinte: p.teinte + 40 }; corps(l); plume(ptsCercle(x, y, l.R, l.teinte), 1.4, T.ink, l.teinte, 0.2);
 }
