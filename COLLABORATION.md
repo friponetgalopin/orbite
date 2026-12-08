@@ -17,6 +17,20 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Difficulté : principes (gacarrere + Claude)
+
+- Constat (gacarrere) : tous les niveaux réussis du premier coup, 3 étoiles en quelques essais ; la moitié se fait
+  en gérant à peu près bien le premier lancer. Le joueur au hasard du banc ne reflète pas ce ressenti (il ne vise
+  pas) : il sert à vérifier qu'un niveau est faisable, pas à juger s'il est facile.
+- Décision (gacarrere) : au moins une partie des niveaux doit avoir un argument de difficulté, qui peut faire
+  échouer. Une galaxie ne change pas d'un niveau à l'autre : un trou noir est là pour tous les niveaux (la
+  difficulté vient de placer l'objectif près de lui) ; un chrono va avec un parcours.
+- Écarté (gacarrere) : les planètes interdites par niveau, puisqu'une planète interdite devrait l'être dans tous
+  les niveaux. À la place : des planètes à usage unique, réinitialisées à chaque niveau. Le code des interdites
+  (commit 06094df, branche de travail, pas en ligne) est à transformer ou à retirer.
+- À revoir (gacarrere) : le nombre d'étoiles et leur attribution.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Retour sur les 12 niveaux (gacarrere)
 
 - Retour : « encore trop facile, mais le concept est bien ». Une nouvelle charte graphique va être déployée par
