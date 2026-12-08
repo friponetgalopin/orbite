@@ -17,6 +17,21 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Les quatre arguments de difficulté (gacarrere + Claude)
+
+- Décision (gacarrere), sur les propositions de Claude :
+  1. pas de ligne directe vers l'objectif (derrière une planète, un trou noir) : oui. Correction de Claude :
+     « trop loin pour le décollage » ne joue pas, sans ralentissement en vol la distance ne coûte que du
+     temps ; et les planètes du bas de la carte ne sont déjà pas en ligne directe (« c'est très bien ») ;
+  2. ressource comptée (sauts, temps, décollage, planètes à usage unique) : oui, mais pas à chaque niveau, et
+     le but comme la contrainte doivent être expliqués avant chaque niveau ;
+  3. danger permanent à frôler (trous noirs) : oui, leur fonctionnement est à définir ensemble ;
+  4. enchaînement imposé (ordre, parcours sous chrono, poursuite) : oui.
+- Constat partagé : l'accroche à 30 rayons est « gratuite », passer dans le coin suffit.
+- Départ variable selon le niveau : pas tranché ; gacarrere aime « découvrir la galaxie depuis la planète où
+  on habite », reste ouvert.
+- À suivre : → TODO.md (écran avant niveau, trous noirs)
+
 ## 2026-12-08 — Difficulté : principes (gacarrere + Claude)
 
 - Constat (gacarrere) : tous les niveaux réussis du premier coup, 3 étoiles en quelques essais ; la moitié se fait

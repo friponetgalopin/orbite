@@ -40,6 +40,9 @@ gacarrere, puis le code et la mesure.
   l'on place l'objectif et de règles propres au niveau. Pistes : objectif près d'un trou noir, chrono sur un
   parcours, planètes à usage unique (réinitialisées à chaque niveau)
 - [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
+- [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
+- [ ] [M] Trous noirs : définir leur fonctionnement ensemble (ils n'existent pas encore), puis les placer dans la
+  galaxie, pour tous les niveaux
 - [ ] [M] Niveaux encore trop faciles (gacarrere, 8 déc. : « le concept est bien ») : rendre la difficulté
   progressive (zones plus petites, portes plus exigeantes, décollage limité plus souvent, contraintes)
 - [ ] [S] Faire jouer les 12 niveaux : seul « La fronde » est vérifié faisable par un test ; anneaux et explorer
