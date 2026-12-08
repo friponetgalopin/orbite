@@ -34,21 +34,19 @@ Format d'une entrée :
 
 ## 2026-12-08 — Galaxie 3 « La Carrière » : game design proposé (Claude, à trancher par gacarrere)
 
+## 2026-12-08 — Galaxie 3 « La Carrière » : game design (gacarrere + Claude)
+
 - Demande (gacarrere) : la galaxie 1 apprend, la 2 fait comprendre les trous noirs ; à partir de la 3, de vrais
   niveaux avec du jeu dedans, sinon c'est trop long et trop chiant.
-- Principes proposés : chaque niveau peut se rater (une contrainte qui fait perdre, pas seulement des étoiles) ;
-  un niveau dure 10 à 40 s et se relance tout de suite ; un but et une contrainte, lisibles sur la fiche ; la
-  mécanique nouvelle s'apprend dans un vrai niveau, sans niveau d'explication ; 6 niveaux, le dernier combine tout.
-- Deux mécaniques, liées au thème : les amas d'astéroïdes (solides, sans gravité, on ne s'y accroche pas, on
-  rebondit en perdant 30 % de sa vitesse) ; les planètes friables (une accroche, et au lâcher elles s'effondrent
-  en amas : on ne revient pas en arrière, et chaque planète utilisée devient un obstacle).
-- Contraintes qui font perdre (déjà validées le 8 déc., pas encore codées) : sauts comptés, chrono, anneaux
-  dans l'ordre.
-- Niveaux : Le Mur (cible derrière une ceinture, 3 sauts), La Bande (porte de vitesse à prendre par un
-  rebond, décollage limité), Le Pont (chaîne de friables, 20 s), Dans l'ordre (4 anneaux numérotés autour
-  d'un amas, 25 s), L'Éboulis (5 friables, 6 sauts, l'ordre de visite compte), Le Concasseur (tout ensemble).
-- Question ouverte : limiter l'accroche au cercle pointillé visible (9 R au lieu de 30 R) à partir de la
-  galaxie 3, pour que viser compte. Recommandé : oui.
+- Décision (gacarrere) : pas de niveaux courts, l'inverse. Naviguer est le plaisir du jeu : des niveaux longs,
+  le moins de temps possible dans les menus. Les deux mécaniques sont validées, avec un seul niveau pour
+  apprendre chacune.
+- Mécaniques : les amas d'astéroïdes (solides, sans gravité, pas d'accroche, rebond qui fait perdre 30 % de la
+  vitesse) ; les planètes friables (une accroche, puis elles s'effondrent en amas au lâcher).
+- Proposition (Claude, après correction) : 2 niveaux d'apprentissage, puis 3 expéditions de 2 à 4 minutes,
+  chacune une suite d'étapes enchaînées en vol, sans menu entre elles. Rater une étape ramène à son début, sur
+  place (pas d'écran) ; la fiche n'apparaît qu'à la fin de l'expédition.
+- Question ouverte : l'accroche limitée au cercle pointillé visible (9 R au lieu de 30 R) dès la galaxie 3.
 
 ## 2026-12-08 — Réglages réduits à « Réinitialiser ma progression » (gacarrere + Claude)
 
