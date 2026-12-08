@@ -9,12 +9,12 @@
   <div class="hud">
     <div class="etat"><p id="niveau"></p><p id="objectif" class="sub"></p><b id="spd" class="tabular">0</b> <span class="sub">km/s</span><div class="sub" id="mode"></div></div>
     <div class="btns">
+      <button class="btn" id="b-menu" type="button">Sommaire</button>
       <button class="btn" id="b-back" type="button">Recommencer (R)</button>
       <button class="btn" id="b-set" type="button" aria-expanded="false" aria-controls="set">Réglages</button>
     </div>
   </div>
   <div class="set" id="set" hidden>
-    <label><span class="row"><span>Aller au niveau</span></span><select id="s-niveau"></select></label>
     <div>
       <p class="note">Ce que fait « tenir »</p>
       <div class="seg"><button type="button" id="a-orb" aria-pressed="true">Orbite imposée</button><button type="button" id="a-grav" aria-pressed="false">Gravité ×k</button><button type="button" id="a-corde" aria-pressed="false">Corde</button></div>
@@ -44,8 +44,31 @@
       <div><dt>Vitesse min</dt><dd id="f-vmin"></dd></div>
     </dl>
     <p class="note" id="f-objectif"></p>
-    <div class="btns"><button class="btn" id="f-rejouer" type="button">Rejouer</button><button class="btn" id="f-suivant" type="button">Niveau suivant</button></div>
+    <div class="btns"><button class="btn" id="f-menu" type="button">Sommaire</button><button class="btn" id="f-rejouer" type="button">Rejouer</button><button class="btn" id="f-suivant" type="button">Niveau suivant</button></div>
   </section>
+  <!-- Menus (main.js) : sommaire à l'entrée, fiche de départ de chaque niveau, niveau raté et pourquoi. -->
+  <dialog class="menu" id="sommaire" aria-labelledby="m-titre">
+    <h2 id="m-titre">Orbite</h2>
+    <p class="note">Tiens pour t'accrocher à la planète la plus proche, lâche pour repartir.</p>
+    <button class="btn btn-primary" id="m-continuer" type="button" autofocus></button>
+    <div id="m-galaxies"></div>
+  </dialog>
+  <dialog class="menu" id="depart" aria-labelledby="d-titre">
+    <p class="note" id="d-rang"></p>
+    <h2 id="d-titre"></h2>
+    <p class="but" id="d-but"></p>
+    <ul class="contraintes" id="d-contraintes"></ul>
+    <p id="d-aide"></p>
+    <p class="note" id="d-perdre"></p>
+    <p class="note" id="d-etoiles"></p>
+    <div class="btns"><button class="btn" id="d-menu" type="button">Sommaire</button><button class="btn btn-primary" id="d-partir" type="button" autofocus>Commencer</button></div>
+  </dialog>
+  <dialog class="menu rate" id="rate" aria-labelledby="r-titre">
+    <h2 id="r-titre"></h2>
+    <p id="r-texte"></p>
+    <p class="note" id="r-temps"></p>
+    <div class="btns"><button class="btn" id="r-menu" type="button">Sommaire</button><button class="btn btn-primary" id="r-reessayer" type="button" autofocus>Réessayer</button></div>
+  </dialog>
   <p id="info" aria-live="polite">Tire vers l'arrière puis relâche pour décoller.</p>
 </main>
 {% endblock %}

@@ -3,7 +3,8 @@
 // (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { BORD, lancerNiveau, suivreNiveau, texteObjectif } from "./niveau.js";
-import { GALAXIES, NIVEAUX } from "./niveaux.js";
+import { ouvert, ouvrir, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
+import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { dessiner, noterTrace } from "./rendu.js";
 import { kms, ua } from "./unites.js";
@@ -21,19 +22,19 @@ function demarrer() {
   let tenir = false, tir = null; // tir : point où le geste de décollage a commencé (pixels écran)
   let e = null; // état du niveau en cours (niveau.js)
   const AIDE_DECOLLAGE = "Tire vers l'arrière puis relâche pour décoller : plus tu tires, plus tu pars vite. Au clavier : flèches pour viser, Espace pour partir.";
-  // Rang du niveau dans sa galaxie, et nombre de niveaux de la galaxie.
-  const rang = (n) => { const L = NIVEAUX.filter((q) => q.galaxie === n.galaxie); return [L.indexOf(n) + 1, L.length]; };
-  function jouer(i, message = NIVEAUX[i].aide || AIDE_DECOLLAGE) {
+  function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     $('fiche').hidden = true;
-    $('s-niveau').value = i;
     const [k, nb] = rang(e.n);
     $('niveau').textContent = `${e.g.nom}, niveau ${k} sur ${nb} : ${e.n.nom}`;
     $('objectif').textContent = texteObjectif(e);
     $('info').textContent = (e.m.forceMax ? `Décollage limité à ${kms(e.m.forceMax)}. ` : '') + message;
   }
-  // Premier niveau sans étoile, ou le premier si tout est fini.
-  jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id])));
+  // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
+  function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
+  function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
+  // À l'entrée : le sommaire, devant le premier niveau sans étoile (ou le premier si tout est fini).
+  jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
   function redim() {
     v.dpr = Math.min(devicePixelRatio || 1, 2); v.W = innerWidth; v.H = innerHeight;
@@ -63,7 +64,7 @@ function demarrer() {
   const retour = () => jouer(e.i);
   function finir() {
     const f = e.fin, n = e.n, temps = e.temps;
-    if (!f.reussi) { jouer(e.i, f.raison === 'trou' ? 'Aspiré par le trou noir : retour au décollage.' : 'Parti à la dérive hors de la galaxie : retour au décollage.'); return; }
+    if (!f.reussi) { remplirRate(f.raison, temps); jouer(e.i); ouvrir('rate'); return; }
     prog[n.id] = Math.max(prog[n.id] || 0, f.etoiles);
     try { localStorage.setItem('orbite-progression', JSON.stringify(prog)); } catch {}
     $('f-etoiles').textContent = '★'.repeat(f.etoiles) + '☆'.repeat(3 - f.etoiles);
@@ -80,7 +81,10 @@ function demarrer() {
     $('f-suivant').focus();
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
-  $('f-suivant').addEventListener('click', () => jouer((e.i + 1) % NIVEAUX.length));
+  $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
+  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu']) $(id).addEventListener('click', menu);
+  $('d-partir').addEventListener('click', () => $('depart').close());
+  $('r-reessayer').addEventListener('click', () => $('rate').close());
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).
   function tirer(ev) { if (tir) viser(v.monde, ((tir.x - ev.clientX) / v.echelle) * 4, ((tir.y - ev.clientY) / v.echelle) * 4); }
   function partir() {
@@ -108,7 +112,7 @@ function demarrer() {
   addEventListener('blur', relacher);
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('keydown', (ev) => {
-    if (ev.target.closest && ev.target.closest('#set, .btns')) return; // Espace sur un bouton du menu : pas de prise
+    if (ouvert() || (ev.target.closest && ev.target.closest('#set, .btns'))) return; // menu ouvert, ou Espace sur un bouton : pas de prise
     if (ev.code === 'KeyR') retour();
     if (e.fin) return; // fiche de fin ouverte : seuls ses boutons agissent
     if (v.monde.decollage) {
@@ -159,18 +163,12 @@ function demarrer() {
   $('s-k').addEventListener('input', (e) => { cfg.k = +e.target.value; syncReglages(); });
   $('s-tr').addEventListener('input', (e) => { cfg.treuil = +e.target.value; syncReglages(); });
   $('s-pred').addEventListener('change', (e) => { v.voirPred = e.target.checked; });
-  // Aller directement à un niveau (essais, revue) : la liste vient de niveaux.js.
-  for (const [gi, g] of GALAXIES.entries()) {
-    const grp = document.createElement('optgroup'); grp.label = g.nom; $('s-niveau').append(grp);
-    for (const [i, n] of NIVEAUX.entries()) if (n.galaxie === gi) grp.append(new Option(`${rang(n)[0]}. ${n.nom}`, i));
-  }
-  $('s-niveau').value = e.i;
-  $('s-niveau').addEventListener('change', (ev) => { document.activeElement.blur(); fermerReglages(); jouer(+ev.target.value); }); // sans blur, flèches et Espace iraient au menu
   syncReglages();
 
   let avant = performance.now(), reste = 0, compte = 0;
   function image(t) {
     const dt = Math.min((t - avant) / 1000, 0.05); avant = t; reste += dt;
+    if (ouvert()) reste = 0; // menu ouvert : le jeu est en pause
     while (reste >= PHYS.dt && !e.fin) { pas(v.monde); suivreNiveau(e, PHYS.dt); reste -= PHYS.dt; }
     if (e.fin) { reste = 0; if ($('fiche').hidden) finir(); }
     // À la dérive, hors de la galaxie : compte à rebours, annoncé une fois par seconde.

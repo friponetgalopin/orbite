@@ -16,9 +16,12 @@ gacarrere, puis le code et la mesure.
 
 Demandés par gacarrere le 8 déc. :
 
-- [ ] [L] Menus : un menu d'entrée du jeu ; un écran de début de niveau (but, contrainte, mécanique expliquée) ;
-  un écran de fin ratée qui dit pourquoi (dérive hors de la galaxie, trou noir, contrainte non respectée) au lieu
-  d'un simple retour au décollage. Renommer la « brume » du bord en « dérive »
+- [x] [L] Menus : sommaire d'entrée (galaxies, niveaux, étoiles), fiche de départ de chaque niveau (but,
+  contraintes, mécanique, ce qui fait perdre, étoiles), écran de niveau raté avec la cause ; « dérive » au lieu
+  de « brume » (8 déc.)
+- [ ] [S] Échec « contrainte non respectée » : à ajouter avec la première contrainte qui fait perdre (planètes
+  à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
+- [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
 - [ ] [S] Distinguer visuellement la planète de départ
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (« Coup de fouet », galaxie 2)
@@ -66,7 +69,7 @@ Demandés par gacarrere le 8 déc. :
   l'on place l'objectif et de règles propres au niveau. Pistes : objectif près d'un trou noir, chrono sur un
   parcours, planètes à usage unique (réinitialisées à chaque niveau)
 - [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
-- [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
+- [x] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
 - [x] [M] Trous noirs : choisir entre accrochable et non accrochable après essai → non accrochable (8 déc.)
 - [x] [M] Placer les trous noirs dans la galaxie 2 : trois trous noirs, six niveaux (8 déc.)
 - [ ] [L] Progression par galaxie (gacarrere, 8 déc.) : galaxie 1 simple et petite, pour apprendre ; galaxie 2

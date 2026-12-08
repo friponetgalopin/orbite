@@ -17,6 +17,19 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Menus : sommaire, fiche de départ, niveau raté (gacarrere + Claude)
+
+- Fait : à l'entrée, un sommaire façon table des matières du carnet : « Continuer » au premier niveau sans
+  étoile, puis chaque galaxie, ses niveaux et leurs étoiles (lus dans localStorage, orbite-progression). Un
+  niveau choisi, ou « Niveau suivant », ouvre sa fiche de départ : but, contraintes (en rouge), la mécanique
+  (`aide`), ce qui fait perdre dans cette galaxie, seuils d'étoiles. Niveau raté : un écran dit la cause (dérive,
+  trou noir) et comment faire mieux, puis « Réessayer » (sans repasser par la fiche). Bouton « Sommaire » dans
+  le jeu, sur chaque fiche. Le choix du niveau dans Réglages est retiré (le sommaire le remplace).
+- Décision : les menus sont des `<dialog>` modaux (focus, clavier, fond inerte fournis par le navigateur) ;
+  menu ouvert = jeu en pause. Textes dans niveau.js (`consigne`, `ECHECS`), remplissage dans menus.js.
+- Fait aussi : les fichiers statiques sans empreinte (modules importés par main.js) partent avec
+  `Cache-Control: no-cache` : après un déploiement, le navigateur pouvait garder un ancien physique.js.
+
 ## 2026-12-08 — Anneaux au stylo rouge ; plus de porte de vitesse dans la galaxie 1 (gacarrere + Claude)
 
 - Fait : les anneaux repassent au rouge (pas de turquoise), avec le lavis rouge dans l'ellipse. « La fronde »

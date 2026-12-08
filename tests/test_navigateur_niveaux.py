@@ -147,3 +147,23 @@ def test_trou_noir_regles(page):
     )
     assert r["ignore"]
     assert not r["apresPred"] and r["chute"] == {"reussi": False, "raison": "trou"}
+
+
+def test_consigne_et_echecs(page):
+    """Fiche de départ : but, contraintes (cercle, décollage limité, porte), ce qui fait perdre selon la galaxie ;
+    chaque cause d'échec a son texte."""
+    r = run(
+        page,
+        NIV
+        + """
+        const c = (id) => P.consigne(P.NIVEAUX.find((n) => n.id === id));
+        P.NIVEAUX[0].decollage = 300; const limite = c('g1-1'); delete P.NIVEAUX[0].decollage;
+        return { cercle: c('g1-9'), limite, porte: c('g2-2'), explorer: c('g1-13'), raisons: Object.keys(P.ECHECS) };
+        """,
+    )
+    assert "entourée de rouge" in r["cercle"]["but"] and "cercle pointillé" in r["cercle"]["contraintes"][0]
+    assert "trou noir" not in r["cercle"]["perdre"] and "trou noir" in r["porte"]["perdre"]
+    assert r["limite"]["contraintes"] == ["Ton décollage est limité à 30 km/s."]
+    assert "110 km/s" in r["porte"]["contraintes"][0]
+    assert r["explorer"]["but"] == "Accroche-toi à 2 planètes différentes." and r["explorer"]["contraintes"] == []
+    assert sorted(r["raisons"]) == ["bord", "trou"]
