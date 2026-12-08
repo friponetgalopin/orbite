@@ -114,8 +114,8 @@ def test_porte_de_la_fronde_passable(page):
         page,
         NIV
         + """
-        for (let k = 0; k < 72; k++) for (const f of [300, 250]) {
-            const e = par('g1-10'), a = (k * 5 * Math.PI) / 180; P.viser(e.m, f * Math.cos(a), f * Math.sin(a)); P.decoller(e.m);
+        for (let k = 0; k < 360; k++) for (const f of [300, 270]) {
+            const e = par('g1-10'), a = (k * Math.PI) / 180; P.viser(e.m, f * Math.cos(a), f * Math.sin(a)); P.decoller(e.m);
             suivre(e, 8); if (e.fin && e.fin.reussi) return { k, f, vmax: e.vmax };
         }
         return null;
