@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Galaxie 2 recalée pour le départ par le haut ; un ciel par galaxie (gacarrere + Claude)
+
+- Fait : le premier trou noir de la galaxie 2 passe de (600, 450), sous le départ, à (450, −600), au-dessus :
+  avec le départ par le haut, il fallait un détour avant même de l'approcher (« Coup de fouet » super dur,
+  gacarrere). « Le trou noir », « Coup de fouet » (porte à 100 km/s, par-dessus le trou noir) et « De l'autre
+  côté » sont replacés autour. Lancers directs qui réussissent « Coup de fouet » : 89 sur 1 440 (17 avant).
+- Fait : le fond (étoiles, constellations, nébuleuses, formules) dépend de la graine de la galaxie en plus de la
+  zone : chaque galaxie a son ciel, toujours le même. Avant, toutes les galaxies avaient le même.
+
 ## 2026-12-08 — Menus : sommaire, fiche de départ, niveau raté (gacarrere + Claude)
 
 - Fait : à l'entrée, un sommaire façon table des matières du carnet : « Continuer » au premier niveau sans

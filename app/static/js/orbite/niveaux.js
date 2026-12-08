@@ -11,8 +11,8 @@
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
   { nom: 'Première galaxie', graine: 1, rayon: 2100 },
-  // Trois trous noirs : un près du départ, deux qui se font face au sud-ouest.
-  { nom: 'Deuxième galaxie', graine: 2, rayon: 3000, trous: [[600, 450], [-900, -1000], [-1500, -500]] },
+  // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
+  { nom: 'Deuxième galaxie', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]] },
 ];
 
 export const NIVEAUX = [
@@ -40,12 +40,12 @@ export const NIVEAUX = [
   { id: 'g1-11', galaxie: 0, nom: 'Grand tour', objectif: { type: 'explorer', n: 6 }, etoiles: [6, 8],
     aide: "Six planètes différentes, en le moins de sauts possible." },
 
-  { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[600, 600, 60, -7]] }, etoiles: [1, 2],
+  { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[563, -487, 60, 45]] }, etoiles: [1, 2],
     aide: "Cette galaxie a des trous noirs : des disques d'encre entourés de spirales. On ne s'y accroche pas, et toucher leur bord, c'est être aspiré. Traverse l'anneau, à côté du premier, pour sentir comme il attire." },
-  // Porte à 1 100 px/s quand le décollage plafonne à 800 : elle se passe en plongeant près du trou noir.
-  { id: 'g2-2', galaxie: 1, nom: 'Coup de fouet', objectif: { type: 'anneaux', anneaux: [[600, 340, 40, -7, 1100]] }, etoiles: [1, 3],
+  // Porte à 1 000 px/s quand le décollage plafonne à 800 : elle se passe en plongeant près du trou noir, par-dessus.
+  { id: 'g2-2', galaxie: 1, nom: 'Coup de fouet', objectif: { type: 'anneaux', anneaux: [[450, -710, 45, 270, 1000]] }, etoiles: [1, 3],
     aide: "Près d'un trou noir, on va beaucoup plus vite : cette porte demande plus que ton décollage le plus fort. Plonge vers lui sans toucher son bord." },
-  { id: 'g2-3', galaxie: 1, nom: "De l'autre côté", objectif: { type: 'cible', cible: [757, 1163] }, etoiles: [1, 3],
+  { id: 'g2-3', galaxie: 1, nom: "De l'autre côté", objectif: { type: 'cible', cible: [1033, -1170] }, etoiles: [1, 3],
     aide: "Le trou noir dévie ta route : vise à côté de la cible et laisse-le te courber." },
   { id: 'g2-4', galaxie: 1, nom: 'Le couloir', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 60, 140]] }, etoiles: [2, 4],
     aide: "L'anneau est entre deux trous noirs, tourné pour qu'on file entre eux. Chacun tire de son côté : passe au milieu, bien droit." },
