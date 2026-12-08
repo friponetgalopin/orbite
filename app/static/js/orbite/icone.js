@@ -23,7 +23,7 @@ export function dessinerIcone(ctx, taille) {
 
 // Second anneau, au stylo rouge, incliné dans l'autre sens : moitié arrière (π → 2π) avant la planète.
 function rouge(p, de, a) {
-  const pts = [], rot = 0.6;
+  const pts = [], rot = 0.15;
   for (let i = 0; i <= 60; i++) {
     const t = de + ((a - de) * i) / 60, x = 1.7 * p.R * Math.cos(t), y = 0.38 * p.R * Math.sin(t);
     pts.push(p.x + x * Math.cos(rot) - y * Math.sin(rot), p.y + x * Math.sin(rot) + y * Math.cos(rot));
