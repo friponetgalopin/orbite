@@ -92,6 +92,15 @@ Format d'une entrée :
   avec lune, à double anneau, étirées par un trou noir, papier un peu plus froid (#e7eaee), fusée navette ;
   galaxie 3, ombre sépia (#8a5a2e), ceintures de cailloux, planètes cabossées, amas, papier un peu plus chaud
   (#eeefe7), fusée sonde. Le rouge reste réservé à ce qui va arriver. À valider par gacarrere.
+- Suite (gacarrere) : la galaxie 3 garde la réglure millimétrée (#f1f2ec). Huit thèmes nommés, chacun avec une
+  couleur d'accent, ses planètes et sa fusée (planches de maquettes) : I le Berceau (encre, la fusée), II le
+  Gouffre (trous noirs, violet #5b3f8e, navette), III la Carrière (astéroïdes, sépia #8a5a2e, sonde), IV le Givre
+  (comètes et glace, bleu #2e6b8a, atterrisseur), V les Jumelles (étoiles doubles, olive #5f6f1e, fusée à étages),
+  VI le Dédale (trous de ver, sarcelle #1d6e66, soucoupe), VII la Brume (nébuleuses, mauve #6a5f80, dirigeable),
+  VIII le Phare (pulsars, ocre #9a7416, voilier solaire). Les thèmes IV à VIII supposent chacun une mécanique
+  (corps qui traversent, planètes qui tournent ensemble, portails, freinage, faisceaux) : à décider une par une.
+- Grille pliée corrigée dans la maquette : chaque trou noir ne plie que sa région (portée en exp(−d/380)) et les
+  déplacements se calculent depuis le point d'origine ; avant, les trous se décalaient l'un l'autre.
 - Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde. Depuis l'entrée
   suivante, chaque galaxie a déjà son propre ciel (graine) : les annotations par galaxie s'y ajouteraient.
 
