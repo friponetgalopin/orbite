@@ -17,6 +17,12 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Retour sur les 12 niveaux (gacarrere)
+
+- Retour : « encore trop facile, mais le concept est bien ». Une nouvelle charte graphique va être déployée par
+  un autre agent ; Claude fera ses retours sur ce qu'elle implique pour les niveaux une fois en ligne.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Nouveaux objectifs, 12 niveaux (gacarrere + Claude)
 
 - Fait, côté joueur : 6 niveaux de plus, intercalés (12 au total), avec trois nouveaux objectifs. « Au plus
