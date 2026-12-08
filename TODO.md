@@ -26,12 +26,16 @@ gacarrere, puis le code et la mesure.
 - [x] [L] Squelette des niveaux : galaxie finie (graine 1, rayon 3 500 px, 50 planètes), 6 niveaux « atteindre
   la cible », décollage → objectif → fiche de fin → niveau suivant, mort dans la brume du bord (3 s),
   progression dans le navigateur (7 déc.)
-- [ ] [S] Régler les seuils d'étoiles des 6 niveaux en jouant (posés à l'estime, raccourci dans niveaux.js)
-- [ ] [S] Niveaux trop faciles (retour de gacarrere, 8 déc.) : avec l'accroche à 30 rayons, on attrape la cible
-  jusqu'à ~1 300 px pour une grosse planète. Piste : ne valider que dans une zone dessinée autour de la cible
+- [ ] [S] Régler les seuils d'étoiles des 12 niveaux en jouant (posés à l'estime, raccourci dans niveaux.js)
+- [x] [S] Niveaux trop faciles (retour de gacarrere, 8 déc.) : objectif « s'accrocher à moins de X de la cible »,
+  avec un cercle pointillé autour (niveaux « Au plus près », « Au bord »)
 - [ ] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) ; à revoir avec le plan de design
-- [ ] [M] Objectifs suivants, un par un avec test et 2-3 niveaux : explorer N planètes, anneaux, porte de vitesse,
-  poursuite
+- [x] [M] Objectifs explorer N planètes, anneaux, porte de vitesse (anneau à vitesse minimale), cible « à moins
+  de X » ; décollage limitable par niveau ; 12 niveaux (8 déc.)
+- [ ] [M] Objectif poursuite, puis les autres du catalogue (tournée, aller-retour, vitesse à atteindre ou à
+  tenir, 3 tours, frôler, contraintes)
+- [ ] [S] Faire jouer les 12 niveaux : seul « La fronde » est vérifié faisable par un test ; anneaux et explorer
+  sont vérifiés en logique, pas en jouabilité
 - [ ] [L] Boucle de jeu : document puis prototype — objectif d'une partie, défaite ou pression (onde de supernova,
   trous noirs), durée visée, tenir 10 minutes (origine : 7 déc., plan du 2 déc.)
 - [ ] [L] Score et récompense : document puis prototype — combo de planètes, frôlements, étoiles, multiplicateur

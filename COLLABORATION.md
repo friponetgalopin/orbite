@@ -17,6 +17,27 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Nouveaux objectifs, 12 niveaux (gacarrere + Claude)
+
+- Fait, côté joueur : 6 niveaux de plus, intercalés (12 au total), avec trois nouveaux objectifs. « Au plus
+  près » : s'accrocher à la cible depuis son cercle pointillé (« à moins de X », idée de gacarrere), sinon un
+  message dit d'entrer dans le cercle. « Explorer » : s'accrocher à N planètes différentes, marquées d'un anneau
+  vert une fois visitées. « Anneaux » : les traverser tous, dans n'importe quel ordre ; une porte de vitesse est
+  un anneau vert qui affiche sa vitesse minimale et refuse le joueur trop lent (message). Un niveau peut limiter
+  le décollage (« La fronde » : 300 px/s, la porte à 450 se passe en frôlant une grosse planète). L'objectif
+  et sa progression s'affichent sous le nom du niveau ; sur téléphone, cet état passe sous les boutons.
+- Fait, côté données : toujours tout dans le navigateur. `niveaux.js` : `objectif` { type, cible, distance, n,
+  anneaux [x, y, rayon, vitesse min] } et `decollage`. `niveau.js` réécrit : il détecte lui-même accroches et
+  lâchers (changement de `m.prise` à chaque pas), compte les sauts, gère les trois types ; il coupe la chaîne de
+  cibles du monde sans bord (`m.cible = null`), dont il ne dépend plus. `physique.js` : `m.forceMax` remplace
+  `DECOLLAGE.vmax` s'il est donné. `rendu.js` reçoit l'état du niveau (`v.niveau`) : cercle de la cible,
+  anneaux, planètes visitées, flèche vers la cible ou l'anneau restant le plus proche.
+- Fait, tests : tests des niveaux dans `tests/test_navigateur_niveaux.py` (galaxie et géométrie des anneaux,
+  cible et distance, explorer, anneaux et porte, fronde faisable) ; fixture `page` déplacée dans conftest.py.
+- Question ouverte : jouabilité des niveaux à anneaux et à exploration non mesurée ; seuils d'étoiles à
+  l'estime.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Premier retour sur les niveaux (gacarrere)
 
 - Retour : « c'est top les niveaux. C'est très (trop ?) facile mais c'est top ».

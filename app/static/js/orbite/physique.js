@@ -128,9 +128,9 @@ export function energie(m) {
 
 // ---- Décollage ----
 // Au départ, posé sur la planète de départ : on choisit la direction et la force, puis on part en vol libre.
-// La force est la vitesse qu'on aura une fois sorti de l'attraction (au plus 800 px/s) : le joueur part
-// assez vite pour s'arracher au puits (427 px/s depuis la surface) et ralentit en grimpant. C'est le seul
-// lancer libre de la partie ; « Retour » y ramène.
+// La force est la vitesse qu'on aura une fois sorti de l'attraction (au plus 800 px/s, ou m.forceMax si un niveau
+// la limite) : le joueur part assez vite pour s'arracher au puits (427 px/s depuis la surface) et ralentit
+// en grimpant. C'est le seul lancer libre de la partie ; « Recommencer » y ramène.
 export const DECOLLAGE = { vmax: 800, vmin: 20 };
 export function poser(m) {
   const p = m.p0;
@@ -139,7 +139,7 @@ export function poser(m) {
 }
 // (fx, fy) : direction et force voulues ; le joueur reste immobile, sa vitesse est celle du lancer.
 export function viser(m, fx, fy) {
-  const f = Math.min(Math.hypot(fx, fy), DECOLLAGE.vmax), v = f && Math.sqrt(f * f - 2 * potentiel(m.p0, distance(m, m.p0)));
+  const f = Math.min(Math.hypot(fx, fy), m.forceMax ?? DECOLLAGE.vmax), v = f && Math.sqrt(f * f - 2 * potentiel(m.p0, distance(m, m.p0)));
   m.force = f; m.joueur.vx = f && (fx / Math.hypot(fx, fy)) * v; m.joueur.vy = f && (fy / Math.hypot(fx, fy)) * v;
 }
 // Trop faible, le lancer est annulé : on reste posé.

@@ -2,24 +2,7 @@
 chaque test exécute un morceau du banc d'origine (orbit-hopper, prototypes/bac-a-sable-banc.mjs, partie
 « Cohérence ») et renvoie des nombres que Python vérifie, avec les mêmes seuils que le banc."""
 
-import pytest
-from playwright.sync_api import sync_playwright
-
-from app.tasks import _browser, _server
-
-JS = "/static/js/orbite/"
-
-
-@pytest.fixture(scope="module")
-def page():
-    with _server() as url, sync_playwright() as p:
-        browser = _browser(p)
-        pg = browser.new_page()
-        pg.errors = []
-        pg.on("pageerror", lambda e: pg.errors.append(str(e)))
-        pg.goto(url + "/", wait_until="networkidle")
-        yield pg
-        browser.close()
+JS = "/static/js/orbite/"  # la fixture `page` (Chromium sur le serveur de test) est dans conftest.py
 
 
 def run(page, body: str):
@@ -280,44 +263,3 @@ def test_decollage(page):
     assert not r["faible"] and r["parti"] and r["bouge"] > 50
     assert abs(r["sortie"] - 500) < 1  # la force choisie est la vitesse une fois sorti de l'attraction
     assert r["retour"] and r["surface"] == 3
-
-
-def test_galaxie_finie(page):
-    """Une galaxie garde ses planètes dans son disque, toujours les mêmes, et chaque niveau y trouve sa cible."""
-    r = run(
-        page,
-        """
-        const tout = (m) => { const L = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) L.push(...P.planetesZone(m, i, j)); return L; };
-        const g = P.GALAXIES[0], a = tout(P.creerMonde(g.graine, {}, null, g.rayon)), b = tout(P.creerMonde(g.graine, {}, null, g.rayon));
-        const cibles = P.NIVEAUX.map((n, i) => { const e = P.lancerNiveau(i), c = e.m.cible;
-            return { ok: !!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= g.rayon, ecart: c ? Math.hypot(c.x - n.cible[0], c.y - n.cible[1]) : 1e9, pose: e.m.decollage }; });
-        return { n: a.length, deborde: Math.max(...a.map((p) => Math.hypot(p.x, p.y) + p.R)) - g.rayon,
-                 memes: a.length === b.length && a.every((p, k) => p.x === b[k].x && p.y === b[k].y), cibles };
-        """,
-    )
-    assert r["n"] >= 30 and r["deborde"] <= 0 and r["memes"]
-    for c in r["cibles"]:
-        assert c["ok"] and c["ecart"] < 5 and c["pose"]
-
-
-def test_niveau_reussi_et_mort_au_bord(page):
-    """Réussite : accroché à la cible, sauts = décollage + lâchers. Mort : BORD.delai s hors de la galaxie."""
-    r = run(
-        page,
-        """
-        const suivre = (e, s) => { for (let t = 0; t < s && !e.fin; t += DT) { P.pas(e.m); P.suivreNiveau(e, DT); } };
-        const e = P.lancerNiveau(0); P.viser(e.m, 0, -300); P.decoller(e.m); suivre(e, 0.3);
-        const p0 = e.m.p0, c = e.m.cible;
-        Object.assign(e.m.joueur, { x: p0.x, y: p0.y - 3 * p0.R, vx: 200, vy: 0 }); P.appuyer(e.m); P.lacher(e.m);
-        Object.assign(e.m.joueur, { x: c.x, y: c.y - 3 * c.R, vx: 200, vy: 0 }); P.appuyer(e.m); suivre(e, DT);
-        const b = P.lancerNiveau(0); P.viser(b.m, 0, -300); P.decoller(b.m);
-        Object.assign(b.m.joueur, { x: b.g.rayon + 300, y: 0, vx: 0, vy: 0 });
-        suivre(b, P.BORD.delai - 0.1); const vivant = !b.fin; suivre(b, 0.2);
-        return { fin: e.fin, temps: e.temps, vmax: e.vmax, vivant, mort: b.fin,
-                 etoiles: [1, 2, 3, 9].map((s) => P.etoiles({ etoiles: [1, 2] }, s)) };
-        """,
-    )
-    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 2 and r["fin"]["etoiles"] == 2
-    assert r["temps"] > 0.29 and r["vmax"] > 0
-    assert r["vivant"] and r["mort"] == {"reussi": False}
-    assert r["etoiles"] == [3, 2, 1, 1]

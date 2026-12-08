@@ -25,3 +25,20 @@ def conn(data_dir):
     c = db.connect()
     yield c
     c.close()
+
+
+@pytest.fixture(scope="module")
+def page():
+    """Chromium ouvert sur l'accueil, servi par un vrai serveur (tests navigateur du jeu)."""
+    from playwright.sync_api import sync_playwright
+
+    from app.tasks import _browser, _server
+
+    with _server() as url, sync_playwright() as p:
+        browser = _browser(p)
+        pg = browser.new_page()
+        pg.errors = []
+        pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+        pg.goto(url + "/", wait_until="networkidle")
+        yield pg
+        browser.close()

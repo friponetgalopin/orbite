@@ -2,7 +2,7 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardés dans le navigateur
 // (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { BORD, lancerNiveau, suivreNiveau } from "./niveau.js";
+import { BORD, lancerNiveau, suivreNiveau, texteObjectif } from "./niveau.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { dessiner } from "./rendu.js";
@@ -21,10 +21,11 @@ function demarrer() {
   let e = null; // état du niveau en cours (niveau.js)
   const AIDE_DECOLLAGE = "Tire vers l'arrière puis relâche pour décoller : plus tu tires, plus tu pars vite. Au clavier : flèches pour viser, Espace pour partir.";
   function jouer(i, message = AIDE_DECOLLAGE) {
-    e = lancerNiveau(i, cfg); v.monde = e.m; v.trace = []; tenir = false; tir = null;
+    e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; tenir = false; tir = null;
     $('fiche').hidden = true;
     $('niveau').textContent = `Niveau ${i + 1} sur ${NIVEAUX.length} : ${e.n.nom}`;
-    $('info').textContent = `Accroche-toi à la planète entourée de jaune. ${message}`;
+    $('objectif').textContent = texteObjectif(e);
+    $('info').textContent = (e.m.forceMax ? `Décollage limité à ${e.m.forceMax} px/s. ` : '') + message;
   }
   // Premier niveau sans étoile, ou le premier si tout est fini.
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id])));
@@ -75,7 +76,7 @@ function demarrer() {
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
   $('f-suivant').addEventListener('click', () => jouer((e.i + 1) % NIVEAUX.length));
-  // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné à DECOLLAGE.vmax.
+  // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).
   function tirer(ev) { if (tir) viser(v.monde, ((tir.x - ev.clientX) / v.echelle) * 4, ((tir.y - ev.clientY) / v.echelle) * 4); }
   function partir() {
     tir = null;
@@ -87,7 +88,7 @@ function demarrer() {
   function viserClavier(code) {
     const j = v.monde.joueur, f = v.monde.force, a = f ? Math.atan2(j.vy, j.vx) : -Math.PI / 2;
     const da = { ArrowLeft: -1, ArrowRight: 1 }[code] || 0, df = { ArrowUp: 1, ArrowDown: -1 }[code] || 0;
-    const nf = Math.min(Math.max(f + 25 * df, da && !f ? 25 : 0), DECOLLAGE.vmax), na = a + (da * 5 * Math.PI) / 180;
+    const nf = Math.min(Math.max(f + 25 * df, da && !f ? 25 : 0), v.monde.forceMax ?? DECOLLAGE.vmax), na = a + (da * 5 * Math.PI) / 180;
     viser(v.monde, nf * Math.cos(na), nf * Math.sin(na));
   }
   function fermerReglages() { $('set').hidden = true; $('b-set').setAttribute('aria-expanded', 'false'); }
@@ -164,6 +165,8 @@ function demarrer() {
     const r = e.dehors > 0 && !e.fin ? Math.ceil(BORD.delai - e.dehors) : 0;
     if (r && r !== compte) $('info').textContent = `Tu sors de la galaxie : fais demi-tour, sinon retour au décollage dans ${r} s.`;
     compte = r;
+    if (e.message) { $('info').textContent = e.message; e.message = ''; }
+    const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     v.trace.push(v.monde.joueur.x, v.monde.joueur.y); if (v.trace.length > 240) v.trace.splice(0, 2);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
     dessiner(v);

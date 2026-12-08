@@ -1,0 +1,122 @@
+"""Niveaux (app/static/js/orbite/niveau.js, niveaux.js), testés dans Chromium avec le harnais de
+test_navigateur_jeu.py : galaxie finie, objectifs (cible, explorer, anneaux et portes), mort au bord."""
+
+from tests.test_navigateur_jeu import run
+
+
+def test_galaxie_finie(page):
+    """Une galaxie garde ses planètes dans son disque, toujours les mêmes ; chaque niveau y trouve sa cible, et ses
+    anneaux sont dans la galaxie sans toucher de planète."""
+    r = run(
+        page,
+        """
+        const tout = (m) => { const L = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) L.push(...P.planetesZone(m, i, j)); return L; };
+        const g = P.GALAXIES[0], a = tout(P.creerMonde(g.graine, {}, null, g.rayon)), b = tout(P.creerMonde(g.graine, {}, null, g.rayon));
+        const niveaux = P.NIVEAUX.map((n, i) => {
+            const e = P.lancerNiveau(i), c = e.cible, o = n.objectif;
+            const cible = o.type !== 'cible' || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= g.rayon && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
+            const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= g.rayon && a.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > p.R + an.r));
+            return { id: n.id, ok: cible && anneaux && e.m.decollage && e.m.cible === null };
+        });
+        return { n: a.length, deborde: Math.max(...a.map((p) => Math.hypot(p.x, p.y) + p.R)) - g.rayon,
+                 memes: a.length === b.length && a.every((p, k) => p.x === b[k].x && p.y === b[k].y), niveaux,
+                 ids: new Set(P.NIVEAUX.map((n) => n.id)).size === P.NIVEAUX.length };
+        """,
+    )
+    assert r["n"] >= 30 and r["deborde"] <= 0 and r["memes"] and r["ids"]
+    assert [n["id"] for n in r["niveaux"] if not n["ok"]] == []
+
+
+# Harnais des niveaux : `aller(e, p)` place le joueur en orbite de départ autour de p et s'y accroche, puis avance
+# d'un pas ; `suivre(e, s)` joue s secondes en suivant le niveau.
+NIV = """
+    const suivre = (e, s) => { for (let t = 0; t < s && !e.fin; t += DT) { P.pas(e.m); P.suivreNiveau(e, DT); } };
+    const partir = (e) => { P.viser(e.m, 0, -300); P.decoller(e.m); suivre(e, DT); };
+    const aller = (e, p, d = 3) => { Object.assign(e.m.joueur, { x: p.x, y: p.y - d * p.R, vx: 200, vy: 0 }); P.appuyer(e.m); suivre(e, DT); };
+    const lacher = (e) => { P.lacher(e.m); suivre(e, DT); };
+    const par = (id) => P.lancerNiveau(P.NIVEAUX.findIndex((n) => n.id === id));
+    // Premier niveau d'un type, avec ou sans limite de distance à la cible.
+    const niveau = (type, { distance } = {}) => P.lancerNiveau(P.NIVEAUX.findIndex((n) => n.objectif.type === type
+        && (distance === undefined || !!n.objectif.distance === distance)));
+"""
+
+
+def test_niveau_cible_et_mort_au_bord(page):
+    """Cible : sauts = décollage + lâchers ; « à moins de X » refuse une accroche trop lointaine.
+    Mort : BORD.delai s hors de la galaxie."""
+    r = run(
+        page,
+        NIV
+        + """
+        const e = niveau('cible', { distance: false }); partir(e); aller(e, e.m.p0); lacher(e); aller(e, e.cible);
+        const d = niveau('cible', { distance: true }); partir(d); aller(d, d.cible, 1 + (d.o.distance + 40) / d.cible.R);
+        const loin = { fin: d.fin, message: d.message }; lacher(d); aller(d, d.cible, 2);
+        const b = P.lancerNiveau(0); partir(b); Object.assign(b.m.joueur, { x: b.g.rayon + 300, y: 0, vx: 0, vy: 0 });
+        suivre(b, P.BORD.delai - 0.1); const vivant = !b.fin; suivre(b, 0.2);
+        return { fin: e.fin, temps: e.temps, vmax: e.vmax, loin, proche: d.fin, vivant, mort: b.fin,
+                 etoiles: [1, 2, 3, 9].map((s) => P.etoiles({ etoiles: [1, 2] }, s)) };
+        """,
+    )
+    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 2
+    assert r["temps"] > 0 and r["vmax"] > 0
+    assert r["loin"]["fin"] is None and "Trop loin" in r["loin"]["message"]
+    assert r["proche"]["reussi"] and r["proche"]["sauts"] == 2
+    assert r["vivant"] and r["mort"] == {"reussi": False}
+    assert r["etoiles"] == [3, 2, 1, 1]
+
+
+def test_niveau_explorer(page):
+    """Explorer : N planètes différentes ; la planète de départ et les doublons ne comptent pas."""
+    r = run(
+        page,
+        NIV
+        + """
+        const e = niveau('explorer'), n = e.o.n; partir(e);
+        const autres = e.m.planetes.filter((p) => p !== e.m.p0).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+        aller(e, e.m.p0); lacher(e); aller(e, autres[0]); lacher(e); aller(e, autres[0]); lacher(e);
+        const apres = e.visitees.size, texte = P.texteObjectif(e);
+        for (let k = 1; k < n; k++) { aller(e, autres[k]); if (!e.fin) lacher(e); }
+        return { n, apres, texte, fin: e.fin };
+        """,
+    )
+    assert r["apres"] == 1 and f"1 sur {r['n']}" in r["texte"]
+    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1 + 3 + (
+        r["n"] - 2
+    )  # décollage, 3 lâchers, puis un par planète sauf la dernière
+
+
+def test_niveau_anneaux_et_porte(page):
+    """Anneaux : tous traversés, dans n'importe quel ordre ; une porte refuse le joueur trop lent.
+    Un niveau peut limiter la force du décollage."""
+    r = run(
+        page,
+        NIV
+        + """
+        const e = par('g1-12'); partir(e);
+        const porte = e.anneaux.find((a) => a.vmin), passer = (a, v) => { Object.assign(e.m.joueur, { x: a.x, y: a.y, vx: v, vy: 0 }); suivre(e, DT); };
+        passer(porte, porte.vmin - 50); const lent = { passe: porte.passe, message: e.message };
+        for (const a of [...e.anneaux].reverse()) passer(a, (a.vmin || 0) + 50);
+        const f = par('g1-10'); P.viser(f.m, 0, -2000);
+        return { lent, fin: e.fin, force: f.m.force, max: f.n.decollage };
+        """,
+    )
+    assert not r["lent"]["passe"] and "Trop lent" in r["lent"]["message"]
+    assert r["fin"]["reussi"] and r["fin"]["sauts"] == 1
+    assert r["force"] == r["max"] == 300
+
+
+def test_porte_de_la_fronde_passable(page):
+    """« La fronde » : décollage à 300 px/s au plus, et pourtant la porte se passe en vol libre, sans s'accrocher,
+    en frôlant la planète qui la porte (on cherche un lancer qui marche)."""
+    r = run(
+        page,
+        NIV
+        + """
+        for (let k = 0; k < 72; k++) for (const f of [300, 250]) {
+            const e = par('g1-10'), a = (k * 5 * Math.PI) / 180; P.viser(e.m, f * Math.cos(a), f * Math.sin(a)); P.decoller(e.m);
+            suivre(e, 8); if (e.fin && e.fin.reussi) return { k, f, vmax: e.vmax };
+        }
+        return null;
+        """,
+    )
+    assert r is not None

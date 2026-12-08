@@ -7,7 +7,7 @@ import { distance, prediction } from "./physique.js";
 const ciel = (() => { const r = rngGraine(7), s = []; for (let i = 0; i < 260; i++) s.push({ x: r() * 4000 - 2000, y: r() * 4000 - 2000, z: 0.15 + r() * 0.5, a: 0.25 + r() * 0.5 }); return s; })();
 
 export function dessiner(v) {
-  const { ctx, monde, W, H, dpr } = v, j = monde.joueur, s = v.echelle;
+  const { ctx, monde, W, H, dpr } = v, j = monde.joueur, s = v.echelle, e = v.niveau, cible = e ? e.cible : monde.cible;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = '#07090f'; ctx.fillRect(0, 0, W, H);
   const span = Math.max(W, H) * 1.5, mod = (x) => ((x % span) + span) % span;
@@ -28,7 +28,10 @@ export function dessiner(v) {
     const g = ctx.createRadialGradient(p.x - p.R / 3, p.y - p.R / 3, p.R / 6, p.x, p.y, p.R);
     g.addColorStop(0, `hsl(${p.teinte},70%,68%)`); g.addColorStop(1, `hsl(${p.teinte},60%,28%)`);
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.fill();
-    if (p === monde.cible) {
+    if (e && e.visitees.has(p)) { // explorer : planète déjà accrochée
+      ctx.strokeStyle = 'rgba(203,243,90,.7)'; ctx.lineWidth = 2 / s; ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 6, 0, 7); ctx.stroke();
+    }
+    if (p === cible) {
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 260);
       ctx.strokeStyle = `rgba(255,214,90,${0.55 + 0.4 * pulse})`; ctx.lineWidth = 3 / s;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 10 + 6 * pulse, 0, 7); ctx.stroke();
@@ -41,6 +44,7 @@ export function dessiner(v) {
     ctx.strokeStyle = 'rgba(154,163,192,.45)'; ctx.lineWidth = 1.5 / s; ctx.setLineDash([8 / s, 8 / s]);
     ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   }
+  if (e) dessinerObjectif(ctx, e, s);
   const trace = v.trace;
   if (trace.length > 2) {
     ctx.lineWidth = 2 / s; ctx.strokeStyle = 'rgba(90,200,255,.45)'; ctx.beginPath(); ctx.moveTo(trace[0], trace[1]);
@@ -71,9 +75,29 @@ export function dessiner(v) {
   flecheCible(v);
 }
 
-// Flèche au bord de l'écran vers la cible quand elle est hors champ, avec la distance.
+// Zone autour de la cible (« à moins de X ») et anneaux ; les portes de vitesse en vert, avec leur vitesse.
+function dessinerObjectif(ctx, e, s) {
+  if (e.cible && e.o.distance) {
+    ctx.strokeStyle = 'rgba(255,214,90,.6)'; ctx.lineWidth = 1.5 / s; ctx.setLineDash([6 / s, 6 / s]);
+    ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  }
+  for (const a of e.anneaux) {
+    const c = a.vmin ? '203,243,90' : '233,236,245';
+    ctx.strokeStyle = `rgba(${c},${a.passe ? 0.2 : 0.85})`; ctx.lineWidth = (a.passe ? 2 : 4) / s;
+    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke();
+    if (a.vmin && !a.passe) {
+      ctx.fillStyle = `rgb(${c})`; ctx.font = `600 ${13 / s}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText(`${a.vmin} px/s`, a.x, a.y - a.r - 8 / s);
+    }
+  }
+}
+
+// Flèche au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ.
 function flecheCible(v) {
-  const { ctx, monde, W, H, dpr, echelle } = v, c = monde.cible, j = monde.joueur; if (!c) return;
+  const { ctx, monde, W, H, dpr, echelle } = v, j = monde.joueur, e = v.niveau;
+  const reste = e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : [];
+  const c = e ? e.cible || reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0] : monde.cible;
+  if (!c) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const sx = W / 2 + (c.x - j.x) * echelle, sy = H / 2 + (c.y - j.y) * echelle, rr = c.R * echelle;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
