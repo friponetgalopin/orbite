@@ -1,0 +1,121 @@
+// Atlas du ciel (charte « carnet ») : étoiles à la magnitude, constellations, nébuleuses au pointillé, comètes et
+// formules en marge, semées par zones de 600 px et toujours les mêmes pour une galaxie ; puis les quatre familles de
+// planètes et le vaisseau. Purement visuel : rien ici ne touche à la physique.
+import { rngGraine } from "./gravite.js";
+import { P, T, ecrire, plein, plume, ptsCercle, ptsLigne } from "./plume.js";
+
+const FORMULES = ['F = μ / r²', 'v² = μ (2/r − 1/a)', 'T² ∝ a³', 'v_lib = √(2μ/r)', 'Δv ?', 'r_p = a (1 − e)', 'L = r · v  (cste)', 'E = ½ v² − μ/r', 'portée : 9 R', 'à revoir !'];
+const CONSTELLATIONS = ['la Fronde', 'le Compas', "l'Hameçon", 'la Corde', 'le Pendule', 'la Balance', 'le Sextant', 'la Plume', 'le Cerf-volant', "l'Ancre"];
+const ZONE = 600;
+const loin = (m, x, y, marge) => !m.planetes.some((p) => Math.hypot(p.x - x, p.y - y) < p.R * 3 + marge);
+
+// Contenu d'une zone, tiré une fois puis gardé dans le monde (m.ciel) : il ne dépend que de la zone.
+function zone(m, i, k) {
+  const zones = m.ciel || (m.ciel = new Map()), cle = i + ',' + k;
+  if (zones.has(cle)) return zones.get(cle);
+  const r = rngGraine((i * 92821 + k * 68917) >>> 0 || 1), Z = { etoiles: [], objets: [] };
+  for (let n = 0; n < 11; n++) {
+    const x = (i + r()) * ZONE, y = (k + r()) * ZONE, mag = r() ** 2.2;
+    if (!m.planetes.some((p) => Math.hypot(p.x - x, p.y - y) < p.R * 1.4)) Z.etoiles.push({ x, y, t: 0.6 + 2.2 * mag });
+  }
+  const q = r(), x = (i + 0.2 + 0.6 * r()) * ZONE, y = (k + 0.2 + 0.6 * r()) * ZONE;
+  if (loin(m, x, y, 140)) {
+    if (q < 0.28) { // constellation : 4 à 6 étoiles reliées ; deux zones voisines n'ont pas le même nom
+      const pts = []; let a = r() * 6.3, px = x, py = y;
+      for (let n = 0, nb = 4 + Math.floor(r() * 3); n < nb; n++) { pts.push({ x: px, y: py, t: 1.6 + r() * 1.4 }); a += (r() - 0.5) * 2.2; const l = 70 + r() * 70; px += l * Math.cos(a); py += l * Math.sin(a); }
+      Z.objets.push({ k: 'c', x, y, pts, nom: CONSTELLATIONS[(((i * 7 + k * 3) % 10) + 10) % 10] });
+    } else if (q < 0.45) { // nébuleuse : un nuage de points au crayon
+      const pts = [];
+      for (let n = 0; n < 240; n++) { const u = Math.sqrt(-2 * Math.log(r() + 1e-9)), a = r() * 6.3, e = 0.55 + 0.45 * Math.sin(a * 2 + x); pts.push(x + 85 * u * Math.cos(a) * e, y + 55 * u * Math.sin(a)); }
+      Z.objets.push({ k: 'n', x, y, pts, n: 10 + Math.floor(r() * 80) });
+    } else if (q < 0.52) Z.objets.push({ k: 'k', x, y, a: r() * 6.3, n: 10 + Math.floor(r() * 80) }); // comète
+    else if (q < 0.85) Z.objets.push({ k: 'f', x, y, txt: FORMULES[Math.floor(r() * FORMULES.length)], rot: (r() - 0.5) * 0.25 });
+  }
+  zones.set(cle, Z); return Z;
+}
+function chaqueZone(m, vue, fn) {
+  const j = m.joueur;
+  for (let i = Math.floor((j.x - vue) / ZONE); i <= Math.floor((j.x + vue) / ZONE); i++)
+    for (let k = Math.floor((j.y - vue) / ZONE); k <= Math.floor((j.y + vue) / ZONE); k++) fn(zone(m, i, k));
+}
+function etoile(x, y, t) { // pastille d'atlas, une croix fine pour les plus brillantes
+  const { ctx, s } = P; ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(x, y, t / s, 0, 7); ctx.fill();
+  if (t > 2.2) { ctx.strokeStyle = T.ink; ctx.lineWidth = 0.8 / s; ctx.beginPath(); ctx.moveTo(x - (3 * t) / s, y); ctx.lineTo(x + (3 * t) / s, y); ctx.moveTo(x, y - (3 * t) / s); ctx.lineTo(x, y + (3 * t) / s); ctx.stroke(); }
+}
+
+// Dans le repère du monde, sous les planètes.
+export function dessinerCiel(m, vue) {
+  const { ctx, s } = P;
+  chaqueZone(m, vue, (Z) => {
+    ctx.globalAlpha = 0.7; for (const e of Z.etoiles) etoile(e.x, e.y, e.t); ctx.globalAlpha = 1;
+    for (const o of Z.objets) {
+      if (o.k === 'c') {
+        ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.beginPath(); o.pts.forEach((p, n) => (n ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
+        for (const p of o.pts) etoile(p.x, p.y, p.t);
+      }
+      if (o.k === 'n') { ctx.fillStyle = T.crayon; for (let n = 0; n < o.pts.length; n += 2) ctx.fillRect(o.pts[n], o.pts[n + 1], 1.3 / s, 1.3 / s); }
+      if (o.k === 'k') { // tête à l'encre, queue en traits de plume qui s'écartent
+        for (let n = -2; n <= 2; n++) {
+          const b = o.a + n * 0.06, l = ((110 - Math.abs(n) * 18) / s) * Math.min(1, s * 2.2);
+          plume(ptsLigne(o.x, o.y, o.x + l * Math.cos(b), o.y + l * Math.sin(b), n + o.n, 0.04), 1.4 - Math.abs(n) * 0.2, T.crayon, n + o.n, 0.3, (t) => 1 - t);
+        }
+        ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(o.x, o.y, 4 / s, 0, 7); ctx.fill(); plume(ptsCercle(o.x, o.y, 4 / s, o.n), 1.6, T.ink, o.n, 0.1);
+      }
+    }
+  });
+}
+// Dans le repère de l'écran : noms et numéros de catalogue. ecran(x, y) convertit un point du monde.
+export function texteCiel(m, vue, ecran, W, H) {
+  const s = P.s;
+  chaqueZone(m, vue, (Z) => {
+    for (const o of Z.objets) {
+      const [x, y] = ecran(o.x, o.y);
+      if (x < -200 || x > W + 200 || y < 80 || y > H + 80) continue; // rien sous le tableau de bord
+      if (o.k === 'f') ecrire(o.txt, x, y, T.crayon, 12, { align: 'center', rot: o.rot });
+      if (o.k === 'c') { const [a, b] = ecran(o.pts[0].x, o.pts[0].y); ecrire(o.nom, a + 8, b + 16, T.crayon, 11); }
+      if (o.k === 'n') ecrire(`nébuleuse N ${o.n}`, x, y + 80 * s + 14, T.crayon, 10, { align: 'center' });
+      if (o.k === 'k') ecrire(`comète C/${o.n}`, x - 10 * Math.cos(o.a), y - 14 * Math.sin(o.a) - 10, T.crayon, 10, { align: 'center' });
+    }
+  });
+}
+
+// ---- Planètes : quatre familles, toujours la même pour une planète (d'après sa teinte) ----
+export const famille = (p) => Math.floor(p.teinte / 90); // 0 simple, 1 à anneau, 2 géante à bandes, 3 cratérisée
+
+// Demi-anneau incliné : la moitié arrière (de π à 2π) se dessine avant la planète, l'autre après.
+export function anneau(p, de, a) {
+  const pts = [], rot = -0.35 + (p.teinte % 7) * 0.05;
+  for (let i = 0; i <= 30; i++) {
+    const t = de + ((a - de) * i) / 30, x = 1.9 * p.R * Math.cos(t), y = 0.45 * p.R * Math.sin(t);
+    pts.push(p.x + x * Math.cos(rot) - y * Math.sin(rot), p.y + x * Math.sin(rot) + y * Math.cos(rot));
+  }
+  plume(pts, 2, T.ink, p.teinte + de, 0.2, (t) => 0.6 + 0.4 * Math.sin(Math.PI * t));
+}
+// Corps de la planète : papier, ombre hachurée en bas à droite, bandes ou cratères selon la famille.
+export function corps(p) {
+  const { ctx, s } = P, type = famille(p);
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R * 0.98, 0, 7); ctx.clip();
+  if (type === 2) for (const [dy, c] of [[-0.42, 0.1], [-0.05, -0.08], [0.36, 0.12]]) {
+    const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push(p.x - p.R + 2 * p.R * t, p.y + p.R * (dy + c * Math.sin(Math.PI * t))); }
+    plume(pts, 1.1, T.ink, p.teinte + dy * 10, 0.2);
+  }
+  if (type === 3) { const r = rngGraine(p.teinte + 11); for (let n = 0; n < 3; n++) {
+    const a = r() * 6.3, d = r() * 0.55 * p.R, cr = (0.13 + r() * 0.12) * p.R; plume(ptsCercle(p.x + d * Math.cos(a), p.y + d * Math.sin(a), cr, n + p.teinte), 1, T.ink, n, 0.1); } }
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.arc(p.x - p.R * 0.45, p.y - p.R * 0.45, p.R * 1.05, 0, 7, true); ctx.clip();
+  ctx.strokeStyle = T.ink; ctx.lineWidth = 1 / s; ctx.beginPath();
+  for (let k = -p.R * 3; k < p.R * 3; k += 4.5 / s) { ctx.moveTo(p.x + k - p.R, p.y - p.R); ctx.lineTo(p.x + k + p.R, p.y + p.R); }
+  ctx.stroke(); ctx.restore();
+}
+
+// Le vaisseau : une petite fusée à l'encre, le nez dans la direction a.
+export function vaisseau(x, y, a) {
+  const { ctx, s } = P, k = 1.35 / s;
+  const vers = (L) => L.flatMap(([u, v]) => [x + (u * Math.cos(a) - v * Math.sin(a)) * k, y + (u * Math.sin(a) + v * Math.cos(a)) * k]);
+  for (const L of [[[-2, -3.6], [-8, -7.5], [-6, -3.6]], [[-2, 3.6], [-8, 7.5], [-6, 3.6]]]) plume(vers(L), 1.6, T.ink, 7, 0.05, plein);
+  const c = vers([[11, 0], [5, -3.6], [-6, -3.6], [-6, 3.6], [5, 3.6], [11, 0]]);
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(c[0], c[1]); for (let i = 2; i < c.length; i += 2) ctx.lineTo(c[i], c[i + 1]); ctx.fill();
+  plume(c, 1.8, T.ink, 3, 0.05, plein);
+  const [hx, hy] = vers([[3, 0]]); plume(ptsCercle(hx, hy, 1.6 * k, 4, 1.05), 1, T.ink, 4, 0, plein);
+}

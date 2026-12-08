@@ -17,6 +17,24 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Charte « carnet de mécanique céleste » (gacarrere + Claude)
+
+- Fait, côté joueur : le jeu passe sur un carnet de papier quadrillé (#eef0ea), tracé à la plume à l'encre
+  (#1c2742). Le rouge (#c0392b) marque ce qui va arriver : cible, direction du lâcher, trajectoire prévue ;
+  l'encre, ce qui s'est passé. La trace pâlit en 4,5 s avec des repères toutes les 0,25 s ; au lâcher un
+  rapporteur note l'angle de départ ; une orbite se trace au compas avec péri, apo et e ; toutes les portées de
+  gravité sont dessinées. Le ciel est un atlas : étoiles, constellations aux noms inventés, nébuleuses, comètes.
+  Quatre familles de planètes (simple, à anneau, géante à bandes, cratérisée), un vaisseau en fusée.
+- Fait, unités joueur : 1 px/s = 0,1 km/s, 1 000 px = 1 UA, diamètre = R × 400 km. Seul l'affichage convertit
+  (`unites.js`) ; la physique, les niveaux et le stockage local (`orbite-bac-cfg6`, `orbite-progression`) ne
+  changent pas.
+- Fait, code : `plume.js` (tracés à la plume), `atlas.js` (ciel, planètes, vaisseau), `rendu.js` réécrit. Polices
+  IBM Plex Mono (interface, chiffres) et EB Garamond italique (annotations) dans `vendor.toml` ; Inter retirée.
+- Décision : carnet préféré par gacarrere après des maquettes jouables ; affiche, cyanotype, ardoise et main levée
+  écartés. Architects Daughter écartée (« PowerPoint d'il y a 20 ans »), esquisses d'ellipses retirées, flèche
+  droite. Les boutons pressés sont à l'encre : le rouge reste au jeu.
+- À suivre : icônes encore sombres, fluidité sur téléphone → TODO.md
+
 ## 2026-12-08 — Nouveaux objectifs, 12 niveaux (gacarrere + Claude)
 
 - Fait, côté joueur : 6 niveaux de plus, intercalés (12 au total), avec trois nouveaux objectifs. « Au plus

@@ -7,6 +7,7 @@
 import { planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
+import { kms } from "./unites.js";
 
 // Hors du disque de la galaxie (dans la brume), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
@@ -31,9 +32,9 @@ export function texteObjectif(e) {
   if (o.type === 'anneaux') {
     const portes = e.anneaux.filter((a) => a.vmin).map((a) => a.vmin);
     return `Traverse les anneaux : ${e.anneaux.filter((a) => a.passe).length} sur ${e.anneaux.length}.`
-      + (portes.length ? ` Les portes vertes demandent ${Math.min(...portes)} px/s.` : '');
+      + (portes.length ? ` Les portes rouges demandent au moins ${kms(Math.min(...portes))}.` : '');
   }
-  return o.distance ? 'Accroche-toi à la planète jaune depuis son cercle pointillé.' : 'Accroche-toi à la planète entourée de jaune.';
+  return o.distance ? 'Accroche-toi à la cible depuis son cercle pointillé rouge.' : 'Accroche-toi à la planète entourée de rouge.';
 }
 
 function accroche(e, p) {
@@ -62,7 +63,7 @@ export function suivreNiveau(e, dt) {
   for (const a of e.anneaux) {
     if (a.passe || Math.hypot(m.joueur.x - a.x, m.joueur.y - a.y) > a.r) continue;
     if (v >= a.vmin) a.passe = true;
-    else if (!a.lent) { a.lent = true; e.message = `Trop lent pour cette porte : il faut ${a.vmin} px/s, tu passes à ${Math.round(v)}.`; }
+    else if (!a.lent) { a.lent = true; e.message = `Trop lent pour cette porte : il faut ${kms(a.vmin)}, tu passes à ${kms(v)}.`; }
   }
   if (e.anneaux.length && e.anneaux.every((a) => a.passe)) reussi = true;
   if (reussi) e.fin = { reussi: true, sauts: e.sauts, etoiles: etoiles(e.n, e.sauts) };

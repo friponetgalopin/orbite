@@ -89,9 +89,9 @@ gacarrere, puis le code et la mesure.
 - [ ] Dopamine : chaque effet répond à un événement physique, sa force suit sa valeur (éclair et « +120 px/s » au
   lâcher, anneau à l'accroche, étincelles au frôlement, ralenti et particules à l'objectif) ; commencer par le
   lâcher, l'accroche et l'objectif atteint
-- [ ] Direction graphique, sortir du fond noir + vert acide : affiche d'exploration (aplats chauds sur ciel violet,
-  recommandée), carnet de mécanique céleste (fond clair, trajectoires à l'encre) ou instruments de bord (sombre,
-  accent ambre)
+- [x] Direction graphique, sortir du fond noir + vert acide : carnet de mécanique céleste retenu (2026-12-08)
+- [ ] Icônes et `ICON_BG` de `tasks.py` encore sur le fond sombre : les refaire au papier du carnet (XS)
+- [ ] Mesurer la fluidité du carnet sur un vrai téléphone (beaucoup de tracés à la plume par image) (S)
 - [ ] Premiers niveaux qui apprennent sans texte
 - [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan
 - [ ] Caméra face à des niveaux plus grands que l'écran
