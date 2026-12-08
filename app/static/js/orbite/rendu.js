@@ -1,122 +1,222 @@
-// Dessin sur canvas 2D : ciel en parallaxe, planètes, bord de galaxie, trace, trajectoire prédite, orbite tenue, flèche vers la cible.
-// Repris du bac à sable d'orbite-hopper (commit 95cfb27) ; `v` porte l'état d'affichage partagé avec main.js.
-import { rngGraine } from "./gravite.js";
+// Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
+// gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
+// trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
+import { anneau, corps, dessinerCiel, famille, texteCiel, vaisseau } from "./atlas.js";
 import { pointOrbite } from "./orbite.js";
-import { distance, prediction } from "./physique.js";
+import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
+import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
+import { diametre, kms, ua } from "./unites.js";
 
-const ciel = (() => { const r = rngGraine(7), s = []; for (let i = 0; i < 260; i++) s.push({ x: r() * 4000 - 2000, y: r() * 4000 - 2000, z: 0.15 + r() * 0.5, a: 0.25 + r() * 0.5 }); return s; })();
+// La trace reste à l'encre FRAIS s, puis pâlit jusqu'à disparaître à OUBLI s : le niveau ne se surcharge pas.
+const FRAIS = 1.2, OUBLI = 4.5;
+const pale = (age) => Math.max(0, Math.min(1, 1 - (age - FRAIS) / (OUBLI - FRAIS)));
+const deg = (a) => Math.round(Math.abs((((a * 180) / Math.PI + 540) % 360) - 180));
+const nom = (m, p) => (p === m.p0 ? 'départ' : `${'ABCDEFGHKLMNPRSTVW'[p.teinte % 18]}-${((Math.round(p.x * 7 + p.y * 13) % 89) + 89) % 89 + 10}`);
+
+// À appeler à chaque image (main.js) : trace datée, un repère toutes les 0,25 s, oubli des plus vieux.
+export function noterTrace(v, dt) {
+  const m = v.monde, j = m.joueur;
+  if (m.decollage) return;
+  v.horloge = (v.horloge || 0) + dt; v.tRep = (v.tRep || 0) + dt;
+  v.trace.push(j.x, j.y, v.horloge);
+  if (v.tRep >= 0.25) { v.tRep -= 0.25; v.reperes.push(j.x, j.y, v.horloge); }
+  for (const L of [v.trace, v.reperes]) while (L.length && v.horloge - L[2] > OUBLI) L.splice(0, 3);
+  v.notes = v.notes.filter((n) => v.horloge - n.t < OUBLI);
+}
+
+// Accroche et lâcher, vus d'une image à l'autre : l'orbite se trace au compas, le lâcher laisse une note.
+function suivrePrise(v, now) {
+  const m = v.monde, avant = v.priseVue;
+  if (m.prise === avant) return;
+  if (m.prise) v.compas = m.prise.mode === 'orbite' ? { E0: m.prise.E, t0: now } : null;
+  else if (avant && !m.decollage) {
+    const j = m.joueur, av = Math.atan2(j.vy, j.vx), ar = Math.atan2(j.y - avant.p.y, j.x - avant.p.x);
+    v.notes.push({ x: j.x, y: j.y, av, ar, t: v.horloge || 0, txt: `saut ${(v.niveau ? v.niveau.sauts : m.sauts) || 1} : ${kms(vitesse(m))}` });
+    v.gicle = { x: j.x, y: j.y, a: av + Math.PI, t0: now };
+  }
+  v.priseVue = m.prise;
+}
 
 export function dessiner(v) {
-  const { ctx, monde, W, H, dpr } = v, j = monde.joueur, s = v.echelle, e = v.niveau, cible = e ? e.cible : monde.cible;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#07090f'; ctx.fillRect(0, 0, W, H);
-  const span = Math.max(W, H) * 1.5, mod = (x) => ((x % span) + span) % span;
-  for (const e of ciel) {
-    const x = mod((e.x - j.x * e.z) * s), y = mod((e.y - j.y * e.z) * s);
-    if (x > W || y > H) continue;
-    ctx.fillStyle = `rgba(200,210,255,${e.a})`; ctx.fillRect(x, y, 1.4, 1.4);
-  }
+  const { ctx, monde: m, W, H, dpr } = v, j = m.joueur, s = v.echelle, e = v.niveau, cible = e ? e.cible : m.cible;
+  const now = performance.now(), vue = Math.max(W, H) / s / 1.6 + 60;
+  P.ctx = ctx; P.s = s; suivrePrise(v, now);
+  const ecran = (x, y) => [W / 2 + (x - j.x) * s, H / 2 + (y - j.y) * s];
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (W / 2 - j.x * s), dpr * (H / 2 - j.y * s));
-  const vue = Math.max(W, H) / s;
-  for (const p of monde.planetes) {
-    if (Math.abs(p.x - j.x) > vue + 9 * p.R || Math.abs(p.y - j.y) > vue + 9 * p.R) continue;
-    const tenue = monde.prise && monde.prise.p === p;
-    const halo = ctx.createRadialGradient(p.x, p.y, p.R, p.x, p.y, p.R * 5);
-    halo.addColorStop(0, `hsla(${p.teinte},70%,60%,${tenue && monde.prise.mode === 'gravite' ? 0.32 : 0.1})`);
-    halo.addColorStop(1, `hsla(${p.teinte},70%,60%,0)`);
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, p.R * 5, 0, 7); ctx.fill();
-    const g = ctx.createRadialGradient(p.x - p.R / 3, p.y - p.R / 3, p.R / 6, p.x, p.y, p.R);
-    g.addColorStop(0, `hsl(${p.teinte},70%,68%)`); g.addColorStop(1, `hsl(${p.teinte},60%,28%)`);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.fill();
-    if (e && e.visitees.has(p)) { // explorer : planète déjà accrochée
-      ctx.strokeStyle = 'rgba(203,243,90,.7)'; ctx.lineWidth = 2 / s; ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 6, 0, 7); ctx.stroke();
-    }
-    if (e && e.interdites.has(p)) { // contrainte : planète interdite, barrée
-      ctx.strokeStyle = 'rgba(255,107,107,.9)'; ctx.lineWidth = 3 / s; const d = p.R * 0.7;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 8, 0, 7); ctx.moveTo(p.x - d, p.y - d); ctx.lineTo(p.x + d, p.y + d); ctx.stroke();
-    }
-    if (p === cible) {
-      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 260);
-      ctx.strokeStyle = `rgba(255,214,90,${0.55 + 0.4 * pulse})`; ctx.lineWidth = 3 / s;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 10 + 6 * pulse, 0, 7); ctx.stroke();
-    }
-  }
-  if (Number.isFinite(monde.rayon)) { // bord de galaxie : un trait, puis une brume qui s'épaissit au-delà
-    const R = monde.rayon, b = ctx.createRadialGradient(0, 0, R, 0, 0, R + 600);
-    b.addColorStop(0, 'rgba(154,163,192,0)'); b.addColorStop(1, 'rgba(154,163,192,.5)');
-    ctx.fillStyle = b; ctx.beginPath(); ctx.rect(j.x - vue, j.y - vue, 2 * vue, 2 * vue); ctx.arc(0, 0, R, 0, 7, true); ctx.fill();
-    ctx.strokeStyle = 'rgba(154,163,192,.45)'; ctx.lineWidth = 1.5 / s; ctx.setLineDash([8 / s, 8 / s]);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement).
+  ctx.lineWidth = 1 / s;
+  for (let x = Math.floor((j.x - vue) / 100) * 100; x < j.x + vue; x += 100) { ctx.strokeStyle = x % 500 ? T.g1 : T.g2; ctx.beginPath(); ctx.moveTo(x, j.y - vue); ctx.lineTo(x, j.y + vue); ctx.stroke(); }
+  for (let y = Math.floor((j.y - vue) / 100) * 100; y < j.y + vue; y += 100) { ctx.strokeStyle = y % 500 ? T.g1 : T.g2; ctx.beginPath(); ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); ctx.stroke(); }
+  dessinerCiel(m, vue);
+  if (Number.isFinite(m.rayon) && Math.hypot(j.x, j.y) > m.rayon - vue * 1.5) { // bord de galaxie : papier voilé et hachuré
+    const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.arc(0, 0, R, 0, 7, true); ctx.clip();
+    ctx.fillStyle = T.voile; ctx.fillRect(j.x - vue, j.y - vue, 2 * vue, 2 * vue);
+    ctx.strokeStyle = T.cr; ctx.lineWidth = 1.1 / s; const pas = 14 / s, d0 = Math.floor((j.x - j.y - 2 * vue) / pas) * pas;
+    for (let d = d0; d < j.x - j.y + 2 * vue; d += pas) { ctx.beginPath(); ctx.moveTo(d + j.y - vue, j.y - vue); ctx.lineTo(d + j.y + vue, j.y + vue); ctx.stroke(); }
+    ctx.restore(); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5 / s; ctx.setLineDash([10 / s, 6 / s]);
     ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   }
-  if (e) dessinerObjectif(ctx, e, s);
-  const trace = v.trace;
-  if (trace.length > 2) {
-    ctx.lineWidth = 2 / s; ctx.strokeStyle = 'rgba(90,200,255,.45)'; ctx.beginPath(); ctx.moveTo(trace[0], trace[1]);
-    for (let i = 2; i < trace.length; i += 2) ctx.lineTo(trace[i], trace[i + 1]);
-    ctx.stroke();
+  const proche = !m.prise && !m.decollage ? planeteProche(m) : null;
+  const vis = m.planetes.filter((p) => Math.abs(p.x - j.x) < vue + 9 * p.R && Math.abs(p.y - j.y) < vue + 9 * p.R);
+  // Portées de la gravité : toutes au crayon léger, plus appuyées pour celles où l'on se trouve.
+  ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
+  for (const p of vis) { ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
+  ctx.setLineDash([]);
+  for (const p of vis) {
+    const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1;
+    if (bague) anneau(p, Math.PI, 2 * Math.PI);
+    corps(p);
+    plume(ptsCercle(p.x, p.y, p.R, p.teinte), tenue ? 3.6 : 1.9, T.ink, p.teinte, 0.4);
+    if (bague) anneau(p, 0, Math.PI);
+    if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
+    if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
+    ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
+    if (p !== cible) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }
   }
-  if (monde.decollage) { // élastique : tendu à l'opposé du départ, sa longueur suit la force
-    ctx.strokeStyle = '#cbf35a'; ctx.lineWidth = 2 / s; ctx.beginPath();
-    ctx.moveTo(j.x, j.y); ctx.lineTo(j.x - j.vx * 0.22, j.y - j.vy * 0.22); ctx.stroke();
+  if (e) objectif(e, s);
+  // Cote jusqu'à la planète qui accrocherait si l'on appuyait maintenant.
+  let cote = null;
+  if (proche) {
+    const a = Math.atan2(proche.y - j.y, proche.x - j.x), d = distance(m, proche) - proche.R, x1 = j.x + (14 / s) * Math.cos(a), y1 = j.y + (14 / s) * Math.sin(a);
+    const x2 = j.x + d * Math.cos(a), y2 = j.y + d * Math.sin(a), nx = (-Math.sin(a) * 5) / s, ny = (Math.cos(a) * 5) / s;
+    ctx.strokeStyle = T.cr; ctx.lineWidth = 1 / s; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.moveTo(x1 - nx, y1 - ny); ctx.lineTo(x1 + nx, y1 + ny); ctx.moveTo(x2 - nx, y2 - ny); ctx.lineTo(x2 + nx, y2 + ny); ctx.stroke();
+    cote = { x: (x1 + x2) / 2 + nx * 2.4, y: (y1 + y2) / 2 + ny * 2.4, d, a };
   }
-  if (v.voirPred || monde.decollage) {
-    const pts = prediction(monde);
-    ctx.fillStyle = 'rgba(255,255,255,.55)';
-    for (let i = 0; i < pts.length; i += 48) { ctx.beginPath(); ctx.arc(pts[i], pts[i + 1], 1.6 / s, 0, 7); ctx.fill(); }
-  }
-  if (monde.prise && monde.prise.mode === 'orbite') {
-    const o = monde.prise; ctx.strokeStyle = `hsla(${o.p.teinte},80%,70%,.55)`; ctx.lineWidth = 1.5 / s; ctx.beginPath();
-    for (let i = 0; i <= 96; i++) { const q = pointOrbite(o, (i / 96) * 2 * Math.PI); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
-    ctx.stroke();
-  }
-  if (monde.prise && monde.prise.mode === 'corde') {
-    const p = monde.prise.p, tendue = distance(monde, p) >= monde.prise.L - 0.5;
-    ctx.strokeStyle = tendue ? '#cbf35a' : 'rgba(203,243,90,.4)'; ctx.lineWidth = 2 / s;
-    ctx.setLineDash(tendue ? [] : [4 / s, 4 / s]);
-    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(j.x, j.y); ctx.stroke(); ctx.setLineDash([]);
-  }
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(j.x, j.y, 4.5 / s, 0, 7); ctx.fill();
-  flecheCible(v);
-}
-
-// Zone autour de la cible (« à moins de X ») et anneaux ; les portes de vitesse en vert, avec leur vitesse.
-function dessinerObjectif(ctx, e, s) {
-  if (e.cible && e.o.distance) {
-    ctx.strokeStyle = 'rgba(255,214,90,.6)'; ctx.lineWidth = 1.5 / s; ctx.setLineDash([6 / s, 6 / s]);
-    ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-  }
-  for (const a of e.anneaux) {
-    const c = a.vmin ? '203,243,90' : '233,236,245';
-    ctx.strokeStyle = `rgba(${c},${a.passe ? 0.2 : 0.85})`; ctx.lineWidth = (a.passe ? 2 : 4) / s;
-    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.stroke();
-    if (a.vmin && !a.passe) {
-      ctx.fillStyle = `rgb(${c})`; ctx.font = `600 ${13 / s}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center';
-      ctx.fillText(`${a.vmin} px/s`, a.x, a.y - a.r - 8 / s);
+  // Orbite tenue, tracée au compas à l'accroche, avec son schéma : grand axe, péri, apo, excentricité.
+  let schema = null;
+  if (m.prise && m.prise.mode === 'orbite') {
+    const o = m.prise, k = v.compas ? Math.min(1, (now - v.compas.t0) / 380) : 1, E0 = v.compas ? v.compas.E0 : o.E, n = Math.max(2, Math.round(96 * k)), pts = [];
+    for (let i = 0; i <= n; i++) { const q = pointOrbite(o, E0 + (i / 96) * 2 * Math.PI); pts.push(q.x, q.y); }
+    ctx.strokeStyle = T.ink; ctx.lineWidth = 1.3 / s; ctx.setLineDash([6 / s, 4 / s]); ctx.beginPath(); ctx.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+    ctx.stroke(); ctx.setLineDash([]);
+    if (k === 1) {
+      let pe = 0, ap = 0, dpe = Infinity, dap = 0;
+      for (let i = 0; i < pts.length; i += 2) { const d = Math.hypot(pts[i] - o.p.x, pts[i + 1] - o.p.y); if (d < dpe) { dpe = d; pe = i; } if (d > dap) { dap = d; ap = i; } }
+      schema = { pe: [pts[pe], pts[pe + 1]], ap: [pts[ap], pts[ap + 1]], e: (dap - dpe) / (dap + dpe), p: o.p };
+      if (schema.e > 0.04) { ctx.strokeStyle = T.cr; ctx.lineWidth = 1 / s; ctx.setLineDash([8 / s, 3 / s]); ctx.beginPath(); ctx.moveTo(...schema.pe); ctx.lineTo(...schema.ap); ctx.stroke(); ctx.setLineDash([]); }
     }
   }
+  if (m.prise && m.prise.mode === 'corde') { // réglage « corde » : le filin à l'encre, en pointillé quand il est lâche
+    const p = m.prise.p, tendue = distance(m, p) >= m.prise.L - 0.5;
+    if (tendue) plume(ptsLigne(p.x, p.y, j.x, j.y, 4, 0), 1.8, T.ink, 4, 0.1, plein); else tiretsPlume([p.x, p.y, j.x, j.y], T.ink, 1.4);
+  }
+  // Trace à la plume, tronçon par tronçon selon son âge ; repères de temps (un point toutes les 0,25 s : espacés = rapide).
+  const age = (t) => (v.horloge || 0) - t;
+  for (let i = 0; i + 3 < v.trace.length; i += 30) {
+    const al = pale(age(v.trace[i + 2])); if (!al) continue;
+    const pts = []; for (let k = i; k < Math.min(i + 34, v.trace.length); k += 3) pts.push(v.trace[k], v.trace[k + 1]);
+    ctx.globalAlpha = al; plume(pts, 2.3, T.ink, i / 30, 0.5, plein);
+  }
+  ctx.fillStyle = T.ink;
+  for (let i = 0; i < v.reperes.length; i += 3) { const al = pale(age(v.reperes[i + 2])); if (!al) continue; ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(v.reperes[i], v.reperes[i + 1], 2.6 / s, 0, 7); ctx.fill(); }
+  for (const n of v.notes) { // rapporteur entre le rayon de la planète quittée et la direction de départ
+    const al = pale(age(n.t)); if (!al) continue; ctx.globalAlpha = al;
+    plume(ptsLigne(n.x, n.y, n.x + (40 / s) * Math.cos(n.ar), n.y + (40 / s) * Math.sin(n.ar), 3, 0), 1, T.crayon, 3, 0.2);
+    const d = Math.atan2(Math.sin(n.av - n.ar), Math.cos(n.av - n.ar)), arc = [];
+    for (let i = 0; i <= 12; i++) { const a = n.ar + (d * i) / 12; arc.push(n.x + (26 / s) * Math.cos(a), n.y + (26 / s) * Math.sin(a)); }
+    plume(arc, 1.2, T.ink, 9, 0.2);
+  }
+  ctx.globalAlpha = 1;
+  if (v.gicle && now - v.gicle.t0 < 900) { // coup de plume au lâcher : quelques traits qui giclent à l'arrière
+    const g = v.gicle, t = (now - g.t0) / 1000, k = Math.min(1, t / 0.12); ctx.globalAlpha = 1 - t / 0.9;
+    for (let i = -2; i <= 2; i++) { const b = g.a + i * 0.32, l = ((22 + 9 * ((((i * 7 + 3) % 4) + 4) % 4)) / s) * k, r0 = 12 / s; if (l > 0.5 / s) plume(ptsLigne(g.x + r0 * Math.cos(b), g.y + r0 * Math.sin(b), g.x + (r0 + l) * Math.cos(b), g.y + (r0 + l) * Math.sin(b), i + 4, 0.05), 2, T.ink, i + 4, 0.2); }
+    ctx.globalAlpha = 1;
+  }
+  // Ce qu'on choisit (décollage, orbite tenue) au stylo rouge : trajectoire prévue et direction du lâcher ; en vol, à l'encre.
+  const vise = m.decollage || (m.prise && v.voirPred);
+  if (vise) tiretsPlume(prediction(m), T.rouge, 2.3);
+  const vit = m.decollage ? m.force : vitesse(m), ang = Math.atan2(j.vy, j.vx), choisi = m.decollage || m.prise, L = (choisi ? 0.3 : 0.22) * vit;
+  const x2 = j.x + L * Math.cos(ang), y2 = j.y + L * Math.sin(ang);
+  if (vit > 1) flechePlume(j.x + (16 / s) * Math.cos(ang), j.y + (16 / s) * Math.sin(ang), x2 + (7 / s) * Math.cos(ang), y2 + (7 / s) * Math.sin(ang), choisi ? T.rouge : T.ink, choisi ? 3.6 : 2.2, 11);
+  vaisseau(j.x, j.y, vit > 1 ? ang : -Math.PI / 2);
+
+  // ---- Annotations, en pixels d'écran ----
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  texteCiel(m, vue, ecran, W, H);
+  for (const p of vis) {
+    if (p === cible) continue;
+    const [x, y] = ecran(p.x, p.y), r = p.R * s, a = -0.75 - (famille(p) === 1 ? 0.5 : 0), lx = x + (r + 4) * Math.cos(a) + 34, ly = y + (r + 4) * Math.sin(a) - 16;
+    ecrire(nom(m, p), lx, ly - 1, p === proche || (m.prise && m.prise.p === p) ? T.ink : T.crayon, 11);
+    ecrire(`Ø ${diametre(p.R)}`, lx, ly + 12, T.crayon, 9);
+  }
+  if (cible) { const [x, y] = ecran(cible.x, cible.y), r = cible.R * s; ecrire('cible', x + r * 1.5 + 10, y - r, T.rouge, 14, { rot: -0.1 }); }
+  if (e) texteObjectifs(e, ecran);
+  if (cote) { const [x, y] = ecran(cote.x, cote.y); ecrire(ua(cote.d), x, y, T.crayon, 11, { align: 'center', rot: Math.abs(cote.a) > Math.PI / 2 ? cote.a + Math.PI : cote.a }); }
+  if (schema) {
+    const [xp, yp] = ecran(...schema.pe), [xa, ya] = ecran(...schema.ap), [xc, yc] = ecran(schema.p.x, schema.p.y);
+    if (schema.e > 0.04) { ecrire('péri', xp + (xp - xc) * 0.25, yp + (yp - yc) * 0.25, T.crayon, 10, { align: 'center' }); ecrire('apo', xa + (xa - xc) * 0.12, ya + (ya - yc) * 0.12, T.crayon, 10, { align: 'center' }); }
+    ecrire(`e = ${schema.e.toFixed(2).replace('.', ',')}`, xc, yc + schema.p.R * s + 18, T.ink, 11, { align: 'center' });
+  }
+  for (const n of v.notes) {
+    const al = pale(age(n.t)); if (!al) continue; ctx.globalAlpha = al;
+    const [x, y] = ecran(n.x, n.y), b = n.ar + Math.atan2(Math.sin(n.av - n.ar), Math.cos(n.av - n.ar)) / 2;
+    ecrire(`${deg(n.av - n.ar)}°`, x + 40 * Math.cos(b), y + 40 * Math.sin(b), T.ink, 11, { align: 'center' });
+    ecrire(n.txt, x - 16, y + 26, T.ink, 12, { align: 'right' });
+  }
+  ctx.globalAlpha = 1;
+  if (vit > 1) {
+    const [px, py] = ecran(x2, y2), dr = Math.cos(ang) >= 0, ax = px + (dr ? 14 : -14), o = { align: dr ? 'left' : 'right' };
+    if (m.decollage) ecrire(kms(vit), ax, py - 12, T.rouge, 14, o);
+    else if (m.prise) { const so = vitesseSortie(m, m.prise.p); ecrire(Number.isFinite(so) ? `sortie ${kms(so)}` : 'encore captif !', ax, py - 12, T.rouge, 14, o); }
+    else ecrire(`v = ${kms(vit)}`, ax, py - 10, T.ink, 11, o);
+  }
+  graduations(m, ecran, W, H, s);
+  flecheCible(v, e, cible, ecran);
 }
 
-// Flèche au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ.
-function flecheCible(v) {
-  const { ctx, monde, W, H, dpr, echelle } = v, j = monde.joueur, e = v.niveau;
+// Zone autour de la cible (« à moins de X ») au stylo rouge, et anneaux à l'encre ; une porte de vitesse est rouge.
+function objectif(e, s) {
+  const { ctx } = P;
+  if (e.cible && e.o.distance) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  for (const [n, a] of e.anneaux.entries()) {
+    ctx.globalAlpha = a.passe ? 0.3 : 1;
+    plume(ptsCercle(a.x, a.y, a.r, n * 5 + 1, 1.06), a.passe ? 1.6 : 3, a.vmin ? T.rouge : T.ink, n * 5 + 1, 0.6);
+    if (a.vmin && !a.passe) plume(ptsCercle(a.x, a.y, a.r * 1.12, n * 5 + 3, 0.95), 1.6, T.rouge, n * 5 + 3, 0.6);
+    ctx.globalAlpha = 1;
+  }
+}
+function texteObjectifs(e, ecran) {
+  const s = P.s;
+  if (e.cible && e.o.distance) { const [x, y] = ecran(e.cible.x, e.cible.y - e.o.distance); ecrire(`à moins de ${ua(e.o.distance)}`, x, y - 12, T.rouge, 12, { align: 'center' }); }
+  for (const a of e.anneaux) {
+    const [x, y] = ecran(a.x, a.y - a.r);
+    if (a.passe) ecrire('passé', x, y - 10, T.crayon, 11, { align: 'center' });
+    else if (a.vmin) ecrire(`porte : ${kms(a.vmin)} au moins`, x, y - 12 - 0.12 * a.r * s, T.rouge, 13, { align: 'center' });
+  }
+}
+
+// Graduations du monde (en UA) le long des bords gauche et bas, comme le cadre d'un relevé.
+function graduations(m, ecran, W, H, s) {
+  const { ctx } = P, j = m.joueur, n = (u) => ua(u).replace(' UA', '');
+  ctx.strokeStyle = T.crayon; ctx.lineWidth = 1;
+  for (let y = Math.ceil((j.y - H / 2 / s) / 100) * 100; y < j.y + H / 2 / s; y += 100) {
+    const [, sy] = ecran(0, y); if (sy < 90 || sy > H - 70) continue;
+    const g = y % 500 === 0; ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(g ? 10 : 5, sy); ctx.stroke();
+    if (g) ecrire(n(y), 13, sy, T.crayon, 9);
+  }
+  for (let x = Math.ceil((j.x - W / 2 / s) / 100) * 100; x < j.x + W / 2 / s; x += 100) {
+    const [sx] = ecran(x, 0); if (sx < 30) continue;
+    const g = x % 500 === 0; ctx.beginPath(); ctx.moveTo(sx, H); ctx.lineTo(sx, H - (g ? 10 : 5)); ctx.stroke();
+    if (g) ecrire(n(x), sx, H - 64, T.crayon, 9, { align: 'center' });
+  }
+}
+
+// Flèche au stylo rouge au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ.
+function flecheCible(v, e, cible, ecran) {
+  const { W, H, echelle: s } = v, j = v.monde.joueur;
   const reste = e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : [];
-  const c = e ? e.cible || reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0] : monde.cible;
+  const c = cible || reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0];
   if (!c) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const sx = W / 2 + (c.x - j.x) * echelle, sy = H / 2 + (c.y - j.y) * echelle, rr = c.R * echelle;
+  const [sx, sy] = ecran(c.x, c.y), rr = c.R * s;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
-  // Cadre où peut se poser la flèche : sous le haut de l'écran (vitesse, boutons), au-dessus du message.
-  const g = 36, d = 36, h = 90, bas = H - 130, cx = W / 2, cy = (h + bas) / 2;
-  const dx = sx - cx, dy = sy - cy;
-  const k = Math.min((dx > 0 ? W - d - cx : cx - g) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
+  // Cadre où peut se poser la flèche : sous le haut de l'écran (état du niveau, boutons), au-dessus du message.
+  const h = 130, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
+  const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
   const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
-  ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-  ctx.fillStyle = '#ffd65a'; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-8, -10); ctx.lineTo(-3, 0); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fill();
-  ctx.restore();
-  const dist = Math.hypot(c.x - j.x, c.y - j.y) - c.R;
-  const txt = `${Math.round(dist)} px`, tx = x - Math.cos(a) * 34, ty = y - Math.sin(a) * 24;
-  ctx.font = '600 12px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const lw = ctx.measureText(txt).width + 10;
-  ctx.fillStyle = 'rgba(7,9,15,.75)'; ctx.fillRect(tx - lw / 2, ty - 9, lw, 18);
-  ctx.fillStyle = '#ffd65a'; ctx.fillText(txt, tx, ty);
+  P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
+  ecrire(`${cible ? 'cible' : 'anneau'} : ${ua(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
 }
