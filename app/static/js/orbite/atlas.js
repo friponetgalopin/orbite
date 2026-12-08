@@ -103,7 +103,9 @@ export function corps(p) {
   if (type === 3) { const r = rngGraine(p.teinte + 11); for (let n = 0; n < 3; n++) {
     const a = r() * 6.3, d = r() * 0.55 * p.R, cr = (0.13 + r() * 0.12) * p.R; plume(ptsCercle(p.x + d * Math.cos(a), p.y + d * Math.sin(a), cr, n + p.teinte), 1, T.ink, n, 0.1); } }
   ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.arc(p.x - p.R * 0.45, p.y - p.R * 0.45, p.R * 1.05, 0, 7, true); ctx.clip();
+  // Ombre : la planète moins un disque décalé vers la lumière (deux découpes, sinon le disque déborde hachuré).
+  ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.clip();
+  ctx.beginPath(); ctx.rect(p.x - 2 * p.R, p.y - 2 * p.R, 4 * p.R, 4 * p.R); ctx.arc(p.x - p.R * 0.45, p.y - p.R * 0.45, p.R * 1.05, 0, 7); ctx.clip('evenodd');
   ctx.strokeStyle = T.ink; ctx.lineWidth = 1 / s; ctx.beginPath();
   for (let k = -p.R * 3; k < p.R * 3; k += 4.5 / s) { ctx.moveTo(p.x + k - p.R, p.y - p.R); ctx.lineTo(p.x + k + p.R, p.y + p.R); }
   ctx.stroke(); ctx.restore();
