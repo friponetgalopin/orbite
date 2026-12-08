@@ -41,7 +41,8 @@ Demandés par gacarrere le 8 déc. :
   naine au bord…) ; on les photographie en passant à moins de X, ce qui peut servir d'objectif de niveau
   (« photographie la géante »). Plus les planètes de départ à débloquer
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
-- [ ] [M] Identité visuelle de chaque galaxie : un document court à trancher avant le code — proposition dans COLLABORATION.md
+- [x] [M] Identité visuelle de chaque galaxie : thème « Le Gouffre » en jeu pour la galaxie 2 (objet `theme` de niveaux.js)
+- [ ] [S] Mesurer la fluidité de la grille pliée (Le Gouffre) sur un vrai téléphone ; sinon, élargir le pas des polylignes
   (8 déc. : trois carnets, grille pliée par les trous noirs, page de garde), à trancher par gacarrere
 
 - [x] [M] Porter les parties « Ressenti » et « Cible » du banc : `uv run banc`, ~40 s (origine : raccourci du

@@ -6,6 +6,7 @@ import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from ".
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
+import { T, habiller } from "./plume.js";
 import { dessiner, noterTrace } from "./rendu.js";
 import { kms, ua } from "./unites.js";
 
@@ -24,6 +25,7 @@ function demarrer() {
   const AIDE_DECOLLAGE = "Tire, relâche (clavier : flèches, Espace).";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
+    habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
     $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
     $('objectif').textContent = texteObjectif(e);

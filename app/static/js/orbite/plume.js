@@ -4,7 +4,13 @@
 export const P = { ctx: null, s: 1 };
 // Papier, encre, crayon gris, stylo rouge (ce qui va arriver : cible, lâcher, trajectoire). Mêmes valeurs que app.css.
 export const T = { bg: '#eef0ea', g1: '#dde1d8', g2: '#c6ccc1', ink: '#1c2742', cr: 'rgba(28,39,66,.55)', cr2: 'rgba(28,39,66,.22)',
-  crayon: '#7d8597', rouge: '#c0392b', lavis: 'rgba(192,57,43,.1)', fill: '#f8f9f5', voile: 'rgba(238,240,234,.55)' };
+  crayon: '#7d8597', rouge: '#c0392b', lavis: 'rgba(192,57,43,.1)', fill: '#f8f9f5', voile: 'rgba(238,240,234,.55)', ombre: '#1c2742' };
+const BASE = { ...T };
+// Thème d'une galaxie (niveaux.js) : papier, quadrillage et accent des ombres ; le reste du carnet ne change pas.
+export function habiller(th = {}) {
+  const bg = th.papier || BASE.bg, rgb = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16)).join(',');
+  Object.assign(T, BASE, { bg, g1: th.g1 || BASE.g1, g2: th.g2 || BASE.g2, fill: th.fill || BASE.fill, voile: `rgba(${rgb},.55)`, ombre: th.accent || BASE.ombre });
+}
 const ITALIQUE = '"EB Garamond", Georgia, serif', CHIFFRES = '"IBM Plex Mono", ui-monospace, monospace';
 
 // Annotation en pixels d'écran, avec un liseré couleur papier pour rester lisible sur les traits.

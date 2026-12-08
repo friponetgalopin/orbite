@@ -17,6 +17,19 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Thème « Le Gouffre » en jeu, galaxie 2 (gacarrere + Claude)
+
+- Fait : la galaxie 2 s'appelle « Le Gouffre » (la 1 « Le Berceau ») et prend son thème : papier gris-bleu
+  #e7eaee, ombres et bandes des planètes au violet #5b3f8e, quadrillage plié vers les trous noirs, lunes en
+  orbite pointillée, double anneau, planètes étirées près d'un trou, navette au lieu de la fusée, formules et
+  constellations propres au thème.
+- Données : rien de nouveau en base ni dans localStorage. Le thème est un objet `theme` dans `GALAXIES`
+  (niveaux.js) → `m.theme` (niveau.js) → `habiller()` (plume.js) change les couleurs de `T` et les variables CSS
+  `--color-paper`/`--color-surface` (main.js) → rendu.js et atlas.js lisent `m.theme`.
+- Décision : tout est décor ; la physique ne change pas (une planète étirée reste un cercle pour l'accroche,
+  les lunes n'attirent rien). Une galaxie sans thème garde exactement le carnet d'avant.
+- À suivre : thèmes III à VIII, fluidité de la grille pliée sur téléphone → TODO.md
+
 ## 2026-12-08 — Trois étoiles atteignables, vérifié par simulation (Claude)
 
 - Mesure : pour chaque niveau, une réussite simulée (lancers directs, joueur au hasard) atteint le seuil des
