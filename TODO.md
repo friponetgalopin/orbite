@@ -41,7 +41,8 @@ Demandés par gacarrere le 8 déc. :
   naine au bord…) ; on les photographie en passant à moins de X, ce qui peut servir d'objectif de niveau
   (« photographie la géante »). Plus les planètes de départ à débloquer
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
-- [ ] [M] Identité visuelle de chaque galaxie : un document court à trancher avant le code
+- [ ] [M] Identité visuelle de chaque galaxie : un document court à trancher avant le code — proposition dans COLLABORATION.md
+  (8 déc. : trois carnets, grille pliée par les trous noirs, page de garde), à trancher par gacarrere
 
 - [x] [M] Porter les parties « Ressenti » et « Cible » du banc : `uv run banc`, ~40 s (origine : raccourci du
   portage)
@@ -58,7 +59,7 @@ Demandés par gacarrere le 8 déc. :
 - [ ] [S] Régler les seuils d'étoiles en jouant (calés le 8 déc. sur des lancers simulés, raccourci dans niveaux.js)
 - [x] [S] Niveaux trop faciles (retour de gacarrere, 8 déc.) : objectif « s'accrocher à moins de X de la cible »,
   avec un cercle pointillé autour (niveaux « Au plus près », « Au bord »)
-- [ ] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) ; à revoir avec le plan de design
+- [x] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) : cadre papier derrière l'état du niveau (8 déc.)
 - [x] [M] Objectifs explorer N planètes, anneaux, porte de vitesse (anneau à vitesse minimale), cible « à moins
   de X » ; décollage limitable par niveau ; 12 niveaux (8 déc.)
 - [ ] [M] Objectif poursuite, puis les autres du catalogue (tournée, aller-retour, vitesse à atteindre ou à
@@ -89,7 +90,7 @@ Demandés par gacarrere le 8 déc. :
   de vitesse, missions courtes (origine : revue du 1er déc.)
 - [ ] [M] Sensations : document puis prototype — particules et « +10 », sons Web Audio, vibration, écran de fin
   avec le trajet (origine : revue du 1er déc.)
-- [ ] [S] Plan de design : couleurs (sortir du fond noir + vert acide), polices, interface du jeu et du menu
+- [x] [S] Plan de design : couleurs (sortir du fond noir + vert acide), polices, interface du jeu et du menu — charte carnet
   (origine : 7 déc.)
 - [ ] [XS] Mettre à jour « Version minimale » dans PITCH.md une fois la boucle de jeu décidée (origine : 7 déc.)
 - [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (origine : init)
