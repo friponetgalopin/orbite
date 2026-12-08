@@ -240,7 +240,7 @@ def test_depart_stable(page):
 
 def test_decollage(page):
     """Posé au départ, on vise sans bouger ; la force (vitesse hors attraction) est plafonnée à 800 px/s ;
-    trop faible, on reste posé."""
+    trop faible, on reste posé. On part du côté où l'on vise, même vers le bas, sans heurter sa planète."""
     r = run(
         page,
         """
@@ -250,10 +250,12 @@ def test_decollage(page):
         const immobile = Math.hypot(m.joueur.x - x0, m.joueur.y - y0);
         const pred = P.prediction(m).length, toujoursPose = m.decollage;
         P.viser(m, 0, -10); const faible = P.decoller(m);
+        const d = P.creerMonde(1); P.poser(d); P.viser(d, 0, 500); const dessous = d.joueur.y - d.p0.y;
+        P.decoller(d); run(d, 0.5); const cogneDessous = d.chocs, descend = d.joueur.y - d.p0.y;
         P.viser(m, 300, -400); const parti = P.decoller(m); run(m, 0.2);
         const bouge = Math.hypot(m.joueur.x - x0, m.joueur.y - y0), sortie = P.vitesseSortie(m, m.p0);
         P.poser(m);
-        return { accroche, vise, immobile, pred, toujoursPose, faible, parti, bouge,
+        return { dessous, cogneDessous, descend, accroche, vise, immobile, pred, toujoursPose, faible, parti, bouge,
                  sortie, retour: m.decollage && m.joueur.x === x0 && m.joueur.y === y0 && P.vitesse(m) === 0,
                  surface: P.distance(m, m.p0) - m.p0.R };
         """,
@@ -263,3 +265,4 @@ def test_decollage(page):
     assert not r["faible"] and r["parti"] and r["bouge"] > 50
     assert abs(r["sortie"] - 500) < 1  # la force choisie est la vitesse une fois sorti de l'attraction
     assert r["retour"] and r["surface"] == 3
+    assert r["dessous"] == 33 and r["cogneDessous"] == 0 and r["descend"] > 100

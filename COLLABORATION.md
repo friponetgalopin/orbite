@@ -17,6 +17,22 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Galaxie 1 d'apprentissage, galaxie 2 aux trous noirs (gacarrere + Claude)
+
+- Fait : galaxie 1 réduite à 2 100 px de rayon (23 planètes) et à 8 niveaux, un par mécanique : décoller et
+  s'accrocher, lâcher, anneaux, porte de vitesse, cercle de la cible, dérive au bord, slalom, grand tour.
+  Galaxie 2 (graine 2, 3 000 px, trois trous noirs) : 6 niveaux, du premier passage près d'un trou noir à
+  l'exploration. Chaque niveau a une consigne (`aide` dans niveaux.js), affichée en bas au départ. L'en-tête
+  dit la galaxie et le rang dans la galaxie ; le menu des niveaux est groupé par galaxie ; la fiche de fin du
+  dernier niveau d'une galaxie propose la galaxie suivante. Au décollage, le joueur se place du côté où il
+  vise : partir vers le bas ne heurte plus sa planète. Les textes disent « dérive » au lieu de « brume ».
+- Décision : la galaxie d'essai et le niveau « Essai : le trou noir » disparaissent ; sa porte devient
+  « Coup de fouet ». Les niveaux retirés (g1-2 à g1-7) gardent leurs étoiles dans le navigateur, sans effet.
+- Mesure : chaque niveau à un seul objectif a des lancers directs qui le réussissent (recherche par angle et
+  force) ; le joueur au hasard du banc réussit tous les niveaux sauf « Slalom » et « Derrière les trous ».
+- Demandes notées dans TODO.md : menus (entrée, début de niveau, fin ratée expliquée), planète de départ
+  distincte, planètes visitées visibles et gardées, collection, mode sans objectif, identité de chaque galaxie.
+
 ## 2026-12-08 — Trou noir non accrochable retenu ; idée du trou de ver (gacarrere + Claude)
 
 - Fait : retrait de la version accrochable (aspiration après 2,5 s tenu, arc rouge, niveau 14 et sa galaxie).

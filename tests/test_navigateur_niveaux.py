@@ -13,9 +13,9 @@ def test_galaxie_finie(page):
         const tout = (m) => { const L = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) L.push(...P.planetesZone(m, i, j)); return L; };
         const g = P.GALAXIES[0], a = tout(P.creerMonde(g.graine, {}, null, g.rayon)), b = tout(P.creerMonde(g.graine, {}, null, g.rayon));
         const niveaux = P.NIVEAUX.map((n, i) => {
-            const e = P.lancerNiveau(i), c = e.cible, o = n.objectif;
-            const cible = o.type !== 'cible' || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= g.rayon && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
-            const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= g.rayon && a.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > p.R + an.r));
+            const e = P.lancerNiveau(i), c = e.cible, o = n.objectif, R = e.g.rayon, L = tout(e.m).concat(e.m.trous);
+            const cible = o.type !== 'cible' || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
+            const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= R && L.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > (p.horizon || p.R) + an.r));
             return { id: n.id, ok: cible && anneaux && e.m.decollage && e.m.cible === null };
         });
         return { n: a.length, deborde: Math.max(...a.map((p) => Math.hypot(p.x, p.y) + p.R)) - g.rayon,
@@ -23,7 +23,7 @@ def test_galaxie_finie(page):
                  ids: new Set(P.NIVEAUX.map((n) => n.id)).size === P.NIVEAUX.length };
         """,
     )
-    assert r["n"] >= 30 and r["deborde"] <= 0 and r["memes"] and r["ids"]
+    assert r["n"] >= 20 and r["deborde"] <= 0 and r["memes"] and r["ids"]
     assert [n["id"] for n in r["niveaux"] if not n["ok"]] == []
 
 
@@ -122,15 +122,15 @@ def test_porte_de_la_fronde_passable(page):
     assert r is not None
 
 
-def test_trou_noir_essai_faisable(page):
-    """Porte à 1 100 px/s près du trou noir, décollage à 800 au plus : passable en plongeant près du trou noir.
-    On cherche un lancer qui marche."""
+def test_trou_noir_coup_de_fouet_faisable(page):
+    """« Coup de fouet » : porte à 1 100 px/s près du trou noir, décollage à 800 au plus ; passable en plongeant
+    près du trou noir. On cherche un lancer qui marche."""
     r = run(
         page,
         NIV
         + """
         for (let k = 0; k < 120; k++) for (const f of [800, 650, 500]) {
-            const e = par('essai-trou'), m = e.m, a = (k * 3 * Math.PI) / 180;
+            const e = par('g2-2'), m = e.m, a = (k * 3 * Math.PI) / 180;
             P.viser(m, f * Math.cos(a), f * Math.sin(a)); P.decoller(m);
             for (let t = 0; t < 10 && !e.fin; t += DT) { P.pas(m); P.suivreNiveau(e, DT); }
             if (e.fin && e.fin.reussi) return { k, f };
@@ -147,11 +147,11 @@ def test_trou_noir_regles(page):
         page,
         NIV
         + """
-        const a = par('essai-trou'); partir(a); const ta = a.m.trous[0];
+        const a = par('g2-2'); partir(a); const ta = a.m.trous[0];
         Object.assign(a.m.joueur, { x: ta.x, y: ta.y - 100, vx: 900, vy: 0 });
         const proche = P.planeteProche(a.m); P.appuyer(a.m);
         const ignore = proche !== ta && (!a.m.prise || a.m.prise.p !== ta);
-        const c = par('essai-trou'); partir(c); const tc = c.m.trous[0];
+        const c = par('g2-2'); partir(c); const tc = c.m.trous[0];
         // Sous le trou noir : la chute évite la porte.
         Object.assign(c.m.joueur, { x: tc.x, y: tc.y + 200, vx: 0, vy: 0 }); P.prediction(c.m); const apresPred = !!c.m.aspire;
         suivre(c, 3);
