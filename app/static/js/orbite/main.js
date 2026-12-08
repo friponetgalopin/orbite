@@ -24,6 +24,7 @@ function demarrer() {
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     $('fiche').hidden = true;
+    $('s-niveau').value = i;
     $('niveau').textContent = `Niveau ${i + 1} sur ${NIVEAUX.length} : ${e.n.nom}`;
     $('objectif').textContent = texteObjectif(e);
     $('info').textContent = (e.m.forceMax ? `Décollage limité à ${kms(e.m.forceMax)}. ` : '') + message;
@@ -59,7 +60,7 @@ function demarrer() {
   const retour = () => jouer(e.i);
   function finir() {
     const f = e.fin, n = e.n, temps = e.temps;
-    if (!f.reussi) { jouer(e.i, 'Perdu dans la brume : retour au décollage.'); return; }
+    if (!f.reussi) { jouer(e.i, f.raison === 'trou' ? 'Aspiré par le trou noir : retour au décollage.' : 'Perdu dans la brume : retour au décollage.'); return; }
     prog[n.id] = Math.max(prog[n.id] || 0, f.etoiles);
     try { localStorage.setItem('orbite-progression', JSON.stringify(prog)); } catch {}
     $('f-etoiles').textContent = '★'.repeat(f.etoiles) + '☆'.repeat(3 - f.etoiles);
@@ -155,6 +156,10 @@ function demarrer() {
   $('s-k').addEventListener('input', (e) => { cfg.k = +e.target.value; syncReglages(); });
   $('s-tr').addEventListener('input', (e) => { cfg.treuil = +e.target.value; syncReglages(); });
   $('s-pred').addEventListener('change', (e) => { v.voirPred = e.target.checked; });
+  // Aller directement à un niveau (essais, revue) : la liste vient de niveaux.js.
+  for (const [i, n] of NIVEAUX.entries()) $('s-niveau').add(new Option(`${i + 1}. ${n.nom}`, i));
+  $('s-niveau').value = e.i;
+  $('s-niveau').addEventListener('change', (ev) => { document.activeElement.blur(); fermerReglages(); jouer(+ev.target.value); }); // sans blur, flèches et Espace iraient au menu
   syncReglages();
 
   let avant = performance.now(), reste = 0, compte = 0;

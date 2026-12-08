@@ -17,6 +17,56 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Essai des trous noirs ; progression par galaxie (gacarrere + Claude)
+
+- Fait : trous noirs dans le moteur, pour essai. Même loi de gravité, très lourds pour leur taille (3 × la masse
+  d'une planète de rayon 60, gravité pleine jusqu'à 300 px, éteinte à 540 px), horizon de 30 px : le traverser
+  ramène au décollage. Aucune planète à moins de 400 px. Deux versions : non accrochable (l'accroche l'ignore,
+  il ne sert que de fronde) ; accrochable (on s'y accroche comme à une planète, aspiré au bout de 2,5 s, un arc
+  rouge se vide). Deux niveaux d'essai (13 et 14), chacun dans sa galaxie (graine 1 + un trou noir au même
+  endroit), avec une porte à 110 km/s que le décollage (80 km/s) ne permet pas seul. Choix du niveau ajouté dans
+  Réglages (« Aller au niveau »).
+- Fait, données : `gravite.js` (`TROU`, `trouNoir`), `monde.js` (trous de la galaxie ajoutés aux planètes
+  actives, planètes écartées), `physique.js` (horizon dans les contacts, accroche, aspiration, prédiction qui ne
+  tue pas), `niveau.js` (fin « trou »), `niveaux.js` (`trous: [x, y, accrochable]` par galaxie), `rendu.js`
+  (trou à l'encre, arc rouge). Tests : les deux essais faisables (un lancer trouvé chacun), règles de l'horizon,
+  de l'aspiration et de la prédiction.
+- Corrigé : après un choix dans Réglages, le focus restait sur le menu (flèches et Espace n'agissaient plus sur
+  le jeu).
+- Décision (gacarrere) : pas de trou noir dès le début. Galaxie 1 simple et petite, pour apprendre ; galaxie 2
+  introduit le trou noir ; galaxie 3 un autre mécanisme, par exemple des amas d'astéroïdes sur lesquels on
+  rebondit sans pouvoir s'accrocher ; chaque galaxie ajoute de la difficulté, pour ne pas lasser.
+- À suivre : → TODO.md
+
+## 2026-12-08 — Les quatre arguments de difficulté (gacarrere + Claude)
+
+- Décision (gacarrere), sur les propositions de Claude :
+  1. pas de ligne directe vers l'objectif (derrière une planète, un trou noir) : oui. Correction de Claude :
+     « trop loin pour le décollage » ne joue pas, sans ralentissement en vol la distance ne coûte que du
+     temps ; et les planètes du bas de la carte ne sont déjà pas en ligne directe (« c'est très bien ») ;
+  2. ressource comptée (sauts, temps, décollage, planètes à usage unique) : oui, mais pas à chaque niveau, et
+     le but comme la contrainte doivent être expliqués avant chaque niveau ;
+  3. danger permanent à frôler (trous noirs) : oui, leur fonctionnement est à définir ensemble ;
+  4. enchaînement imposé (ordre, parcours sous chrono, poursuite) : oui.
+- Constat partagé : l'accroche à 30 rayons est « gratuite », passer dans le coin suffit.
+- Départ variable selon le niveau : pas tranché ; gacarrere aime « découvrir la galaxie depuis la planète où
+  on habite », reste ouvert.
+- À suivre : → TODO.md (écran avant niveau, trous noirs)
+
+## 2026-12-08 — Difficulté : principes (gacarrere + Claude)
+
+- Constat (gacarrere) : tous les niveaux réussis du premier coup, 3 étoiles en quelques essais ; la moitié se fait
+  en gérant à peu près bien le premier lancer. Le joueur au hasard du banc ne reflète pas ce ressenti (il ne vise
+  pas) : il sert à vérifier qu'un niveau est faisable, pas à juger s'il est facile.
+- Décision (gacarrere) : au moins une partie des niveaux doit avoir un argument de difficulté, qui peut faire
+  échouer. Une galaxie ne change pas d'un niveau à l'autre : un trou noir est là pour tous les niveaux (la
+  difficulté vient de placer l'objectif près de lui) ; un chrono va avec un parcours.
+- Écarté (gacarrere) : les planètes interdites par niveau, puisqu'une planète interdite devrait l'être dans tous
+  les niveaux. À la place : des planètes à usage unique, réinitialisées à chaque niveau. Le code des interdites
+  (commit 06094df) a été retiré à la fusion de la charte.
+- À revoir (gacarrere) : le nombre d'étoiles et leur attribution.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Charte « carnet de mécanique céleste » (gacarrere + Claude)
 
 - Fait, côté joueur : le jeu passe sur un carnet de papier quadrillé (#eef0ea), tracé à la plume à l'encre

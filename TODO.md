@@ -34,6 +34,20 @@ gacarrere, puis le code et la mesure.
   de X » ; décollage limitable par niveau ; 12 niveaux (8 déc.)
 - [ ] [M] Objectif poursuite, puis les autres du catalogue (tournée, aller-retour, vitesse à atteindre ou à
   tenir, 3 tours, frôler, contraintes)
+- [ ] [M] Game design de la difficulté : détailler ce qui rend un niveau « un peu complexe ». Constat (gacarrere,
+  8 déc.) : chaque niveau réussi du premier coup, 3 étoiles en quelques essais, la moitié se fait en gérant le
+  premier lancer. Règle : la galaxie ne change pas d'un niveau à l'autre ; la difficulté vient de l'endroit où
+  l'on place l'objectif et de règles propres au niveau. Pistes : objectif près d'un trou noir, chrono sur un
+  parcours, planètes à usage unique (réinitialisées à chaque niveau)
+- [ ] [S] Revoir le nombre d'étoiles et leur attribution (gacarrere : « pas fan »)
+- [ ] [S] Écran avant chaque niveau : le but et la contrainte s'il y en a une, expliqués (gacarrere, 8 déc.)
+- [ ] [M] Trous noirs : choisir entre accrochable et non accrochable après essai (niveaux 13 et 14, choisis dans
+  Réglages), puis les placer dans la galaxie 2
+- [ ] [L] Progression par galaxie (gacarrere, 8 déc.) : galaxie 1 simple et petite, pour apprendre ; galaxie 2
+  introduit le trou noir ; galaxie 3 un autre mécanisme (amas d'astéroïdes : on rebondit dessus, on ne s'y
+  accroche pas) ; et ainsi de suite, pour monter la difficulté et ne pas lasser
+- [ ] [XS] Galaxie 1 plus petite (aujourd'hui 3 500 px de rayon, 50 planètes)
+- [ ] [XS] Étiquette de la porte qui chevauche celle de la vitesse quand on passe dessous
 - [ ] [M] Niveaux encore trop faciles (gacarrere, 8 déc. : « le concept est bien ») : rendre la difficulté
   progressive (zones plus petites, portes plus exigeantes, décollage limité plus souvent, contraintes)
 - [ ] [S] Faire jouer les 12 niveaux : seul « La fronde » est vérifié faisable par un test ; anneaux et explorer

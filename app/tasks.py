@@ -147,7 +147,7 @@ def icons() -> None:
 
 
 def banc() -> None:
-    """uv run banc → mesures de ressenti du jeu (tests/banc.js), dans Chromium, en moins d'une minute."""
+    """uv run banc → mesures de ressenti du jeu et des niveaux (tests/banc.js), dans Chromium, en 1 à 2 minutes."""
     from playwright.sync_api import sync_playwright
 
     source = (ROOT / "tests/banc.js").read_text()
@@ -155,7 +155,8 @@ def banc() -> None:
         browser = _browser(p)
         page = browser.new_page()
         page.goto(url + "/", wait_until="networkidle")
-        mods = '["gravite", "monde", "orbite", "physique"].map((m) => import("/static/js/orbite/" + m + ".js"))'
+        noms = '["gravite", "monde", "orbite", "physique", "niveau", "niveaux"]'
+        mods = noms + '.map((m) => import("/static/js/orbite/" + m + ".js"))'
         lignes = page.evaluate(f"async () => ({source}\n)(Object.assign({{}}, ...(await Promise.all({mods}))))")
         browser.close()
     print("\n".join(lignes))

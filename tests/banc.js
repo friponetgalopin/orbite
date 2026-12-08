@@ -8,6 +8,7 @@ async (P) => {
   const run = (m, s) => { for (let t = 0; t < s; t += DT) P.pas(m); };
   const seule = (cfg) => P.creerMonde(1, cfg, [P.planete(0, 0, 30, 0)]);
   const q = (t, f) => t[Math.min(t.length - 1, Math.floor(f * t.length))];
+  const ESSAIS = 150;
   const fmt = (x) => (Number.isFinite(x) ? Math.round(x) : 'captif');
 
   // ---------- Ressenti ----------
@@ -169,5 +170,38 @@ async (P) => {
   res.sort((a, b) => a - b); fen.sort((a, b) => a - b);
   lignes.push(`${echecs ? 'ÉCHEC' : 'OK '}  Cibles (${P.CIBLE.min}–${P.CIBLE.max} px) atteintes en 10 sauts max : ${res.length}/12 · sauts par cible : médiane ${q(res, 0.5)}, max ${res.at(-1)} (${res.join(', ')})`);
   lignes.push(`Fenêtre de lâcher du meilleur saut : quart des sauts sous ${q(fen, 0.25)} ms, médiane ${q(fen, 0.5)} ms, trois quarts sous ${q(fen, 0.75)} ms (min ${fen[0]}, max ${fen.at(-1)})`);
+
+  // ---------- Niveaux ----------
+  // Joueur au hasard : décollage dans une direction et avec une force au hasard ; ensuite il s'accroche dès
+  // qu'une autre planète que la dernière est la plus proche et qu'il en est près (< 6 R) ou s'en éloigne, et
+  // lâche à un instant au hasard du tour ; au plus 8 sauts ou 25 s. Son taux de réussite mesure la facilité :
+  // un niveau du début peut dépasser 30 %, un niveau de fin rester à quelques %. À 0 %, la faisabilité n'est
+  // plus mesurée par ce joueur : la vérifier autrement.
+  lignes.push('', `— Niveaux (joueur au hasard, ${ESSAIS} essais par niveau : réussite, sauts médians des réussites) —`);
+  for (let i = 0; i < P.NIVEAUX.length; i++) {
+    const n = P.NIVEAUX[i], sauts = [];
+    for (let k = 0; k < ESSAIS; k++) {
+      const e = P.lancerNiveau(i), m = e.m, max = m.forceMax ?? P.DECOLLAGE.vmax;
+      const a = hasard() * 2 * Math.PI, f = 100 + hasard() * (max - 100);
+      P.viser(m, f * Math.cos(a), f * Math.sin(a)); P.decoller(m);
+      let derniere = m.p0, lache = null;
+      for (let t = 0; t < 25 && !e.fin && e.sauts <= 8; t += DT) {
+        P.pas(m); P.suivreNiveau(e, DT);
+        if (m.prise) {
+          if (lache === null) lache = t + hasard() * m.prise.periode;
+          else if (t >= lache) { derniere = m.prise.p; P.lacher(m); lache = null; }
+          continue;
+        }
+        const q2 = P.planeteProche(m); if (!q2 || q2 === derniere) continue;
+        const r = P.distance(m, q2), vr = ((m.joueur.x - q2.x) * m.joueur.vx + (m.joueur.y - q2.y) * m.joueur.vy) / r;
+        if (r / q2.R < 6 || vr > 0) P.appuyer(m);
+      }
+      if (e.fin && e.fin.reussi) sauts.push(e.fin.sauts);
+    }
+    sauts.sort((x, y) => x - y);
+    const taux = Math.round((100 * sauts.length) / ESSAIS);
+    lignes.push(`${String(i + 1).padStart(2)}. ${n.nom.padEnd(22)} ${n.objectif.type.padEnd(9)} réussite ${String(taux).padStart(3)} %`
+      + (sauts.length ? ` · ${q(sauts, 0.5)} sauts (étoiles : ${n.etoiles[0]} / ${n.etoiles[1]})` : ' · à vérifier : aucune réussite'));
+  }
   return lignes;
 }
