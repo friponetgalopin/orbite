@@ -109,6 +109,8 @@ gacarrere, puis le code et la mesure.
   lâcher, l'accroche et l'objectif atteint
 - [x] Direction graphique, sortir du fond noir + vert acide : carnet de mécanique céleste retenu (2026-12-08)
 - [x] Icônes refaites au papier du carnet : planète à anneau et son ombre, dessinée par le code du jeu (8 déc.)
+- [ ] Ombre portée des planètes sur le papier, comme si elles étaient « posées » (gacarrere, 8 déc. : l'ancien débord
+  hachuré en haut à gauche lui plaisait ; le refaire voulu, côté opposé à la lumière, plus tard si besoin) (S)
 - [ ] Mesurer la fluidité du carnet sur un vrai téléphone (beaucoup de tracés à la plume par image) (S)
 - [ ] Premiers niveaux qui apprennent sans texte
 - [ ] Repère du bon moment pour lâcher : point proche, jauge d'élan
