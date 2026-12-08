@@ -31,6 +31,10 @@ export function dessiner(v) {
     if (e && e.visitees.has(p)) { // explorer : planète déjà accrochée
       ctx.strokeStyle = 'rgba(203,243,90,.7)'; ctx.lineWidth = 2 / s; ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 6, 0, 7); ctx.stroke();
     }
+    if (e && e.interdites.has(p)) { // contrainte : planète interdite, barrée
+      ctx.strokeStyle = 'rgba(255,107,107,.9)'; ctx.lineWidth = 3 / s; const d = p.R * 0.7;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.R + 8, 0, 7); ctx.moveTo(p.x - d, p.y - d); ctx.lineTo(p.x + d, p.y + d); ctx.stroke();
+    }
     if (p === cible) {
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 260);
       ctx.strokeStyle = `rgba(255,214,90,${0.55 + 0.4 * pulse})`; ctx.lineWidth = 3 / s;

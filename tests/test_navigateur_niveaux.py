@@ -61,7 +61,7 @@ def test_niveau_cible_et_mort_au_bord(page):
     assert r["temps"] > 0 and r["vmax"] > 0
     assert r["loin"]["fin"] is None and "Trop loin" in r["loin"]["message"]
     assert r["proche"]["reussi"] and r["proche"]["sauts"] == 2
-    assert r["vivant"] and r["mort"] == {"reussi": False}
+    assert r["vivant"] and r["mort"] == {"reussi": False, "raison": "bord"}
     assert r["etoiles"] == [3, 2, 1, 1]
 
 

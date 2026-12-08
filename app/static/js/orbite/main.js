@@ -2,7 +2,7 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardés dans le navigateur
 // (localStorage) : les réglages (clé orbite-bac-cfg6) et les meilleures étoiles par niveau (orbite-progression).
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { BORD, lancerNiveau, suivreNiveau, texteObjectif } from "./niveau.js";
+import { BORD, lancerNiveau, suivreNiveau, texteNiveau } from "./niveau.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { dessiner } from "./rendu.js";
@@ -24,7 +24,7 @@ function demarrer() {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; tenir = false; tir = null;
     $('fiche').hidden = true;
     $('niveau').textContent = `Niveau ${i + 1} sur ${NIVEAUX.length} : ${e.n.nom}`;
-    $('objectif').textContent = texteObjectif(e);
+    $('objectif').textContent = texteNiveau(e);
     $('info').textContent = (e.m.forceMax ? `Décollage limité à ${e.m.forceMax} px/s. ` : '') + message;
   }
   // Premier niveau sans étoile, ou le premier si tout est fini.
@@ -58,7 +58,7 @@ function demarrer() {
   const retour = () => jouer(e.i);
   function finir() {
     const f = e.fin, n = e.n, temps = e.temps;
-    if (!f.reussi) { jouer(e.i, 'Perdu dans la brume : retour au décollage.'); return; }
+    if (!f.reussi) { jouer(e.i, f.raison === 'interdite' ? 'Planète interdite (en rouge) : retour au décollage.' : 'Perdu dans la brume : retour au décollage.'); return; }
     prog[n.id] = Math.max(prog[n.id] || 0, f.etoiles);
     try { localStorage.setItem('orbite-progression', JSON.stringify(prog)); } catch {}
     $('f-etoiles').textContent = '★'.repeat(f.etoiles) + '☆'.repeat(3 - f.etoiles);
@@ -166,7 +166,7 @@ function demarrer() {
     if (r && r !== compte) $('info').textContent = `Tu sors de la galaxie : fais demi-tour, sinon retour au décollage dans ${r} s.`;
     compte = r;
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
-    const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
+    const obj = texteNiveau(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     v.trace.push(v.monde.joueur.x, v.monde.joueur.y); if (v.trace.length > 240) v.trace.splice(0, 2);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
     dessiner(v);
