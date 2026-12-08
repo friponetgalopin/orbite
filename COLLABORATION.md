@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Réglages réduits à « Réinitialiser ma progression » (gacarrere + Claude)
+
+- Fait : le menu Réglages ne contient plus qu'un bouton qui efface les étoiles (après confirmation) et recharge
+  la page sur le sommaire d'arrivée, pour tester ce que voit un nouveau joueur. La ligne « Tenir : … » du cadre
+  d'état est retirée avec eux.
+- Données : localStorage — `orbite-progression` effacée par le bouton ; `orbite-bac-cfg6` (anciens réglages)
+  n'est plus lue, et le bouton l'efface aussi. La physique tourne toujours avec `CFG_DEF` (gravite.js) :
+  orbite imposée, taille à la distance, rebond, trajectoire prévue affichée.
+- Décision : les modes « gravité » et « corde » restent dans physique.js mais ne sont plus accessibles depuis le jeu.
+
 ## 2026-12-08 — Thème « Le Gouffre » en jeu, galaxie 2 (gacarrere + Claude)
 
 - Fait : la galaxie 2 s'appelle « Le Gouffre » (la 1 « Le Berceau ») et prend son thème : papier gris-bleu
