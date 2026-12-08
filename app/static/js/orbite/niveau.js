@@ -3,17 +3,18 @@
 // vers le serveur. Objectifs (n.objectif.type) :
 //   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
-//   anneaux  : traverser tous les anneaux [x, y, rayon, vitesse minimale ?], dans n'importe quel ordre.
+//   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre.
 import { trouNoir } from "./gravite.js";
 import { planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { kms } from "./unites.js";
 
-// Un anneau est vu en perspective (aplati de INCL, tourné de ROT) : on le passe dans l'ellipse dessinée.
-export const INCL = 0.42, ROT = -0.12;
+// Un anneau est vu en perspective (aplati de INCL, son grand axe tourné de a.rot) : on le passe dans l'ellipse
+// dessinée. On y entre le plus facilement à travers le grand axe ; par la tranche, l'ellipse est étroite.
+export const INCL = 0.42;
 export function dansAnneau(a, x, y) {
-  const dx = x - a.x, dy = y - a.y, u = dx * Math.cos(ROT) + dy * Math.sin(ROT), w = -dx * Math.sin(ROT) + dy * Math.cos(ROT);
+  const c = Math.cos(a.rot), s = Math.sin(a.rot), dx = x - a.x, dy = y - a.y, u = dx * c + dy * s, w = -dx * s + dy * c;
   return (u / a.r) ** 2 + (w / (a.r * INCL)) ** 2 <= 1;
 }
 
@@ -28,7 +29,7 @@ export function lancerNiveau(i, cfg = {}) {
   if (n.decollage) m.forceMax = n.decollage;
   return { i, n, o, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, fin: null, sauts: 1, prise: null,
     message: '', visitees: new Set(), cible: o.type === 'cible' ? planeteVers(m, ...o.cible) : null,
-    anneaux: (o.anneaux || []).map(([x, y, r, vmin = 0]) => ({ x, y, r, vmin, passe: false }))
+    anneaux: (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false }))
   };
 }
 

@@ -20,8 +20,11 @@ Demandés par gacarrere le 8 déc. :
   un écran de fin ratée qui dit pourquoi (dérive hors de la galaxie, trou noir, contrainte non respectée) au lieu
   d'un simple retour au décollage. Renommer la « brume » du bord en « dérive »
 - [ ] [S] Distinguer visuellement la planète de départ
-- [ ] [S] Niveaux à jouer à la main (8 déc.) : « Premiers anneaux » (1 % de réussite pour le joueur au hasard,
-  3e niveau d'apprentissage : peut-être trop dur), « Slalom » et « Derrière les trous » (0 %) ; la consigne
+- [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
+- [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » (gacarrere, 8 déc.) : pistes proposées le
+  8 déc., à trancher (photographier la planète, liée à l'album ; déposer une sonde ; portée de l'atmosphère)
+- [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche
+  automatique, qui ne sait faire qu'une accroche) et « Derrière les trous » ; la consigne
   d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
 - [ ] [S] Rendre les planètes visitées plus visibles, et garder ce marqueur d'un niveau à l'autre dans une même
   galaxie (à trancher : le garder ou non)

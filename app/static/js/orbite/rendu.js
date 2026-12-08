@@ -2,7 +2,7 @@
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
 import { anneau, corps, dessinerCiel, famille, texteCiel, vaisseau } from "./atlas.js";
-import { INCL, ROT } from "./niveau.js";
+import { INCL } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
 import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
@@ -182,7 +182,8 @@ function trou(p) {
   }
 }
 
-// Zone autour de la cible (« à moins de X ») au stylo rouge, et anneaux à l'encre ; une porte de vitesse est rouge.
+// Zone autour de la cible (« à moins de X ») au stylo rouge, et anneaux à l'encre turquoise, pour ne pas se fondre
+// dans le décor à l'encre ; une porte de vitesse est rouge.
 function objectif(e, s) {
   const { ctx } = P;
   if (e.cible && e.o.distance) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
@@ -191,13 +192,15 @@ function objectif(e, s) {
 // Un anneau vu en perspective, comme ceux des planètes : moitié arrière pâle, moitié avant hachurée et appuyée.
 // On le passe dans l'ellipse dessinée (dansAnneau, niveau.js). Passé : trait au crayon et coche.
 function bague(a, g, s) {
-  const { ctx } = P, c = a.vmin ? T.rouge : T.ink, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep;
+  const { ctx } = P, c = a.vmin ? T.rouge : T.anneau, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep, ROT = a.rot;
   const ell = (r, de, fin, sens = false) => ctx.ellipse(a.x, a.y, r, r * INCL, ROT, de, fin, sens);
   if (a.passe) {
     ctx.globalAlpha = 0.45; ctx.strokeStyle = T.crayon; ctx.lineWidth = 1.1 / s; ctx.beginPath(); ell(a.r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
     plume([a.x - a.r * 0.18, a.y, a.x - a.r * 0.04, a.y + a.r * 0.14, a.x + a.r * 0.22, a.y - a.r * 0.18], 2, T.crayon, g, 0.3, plein);
     return;
   }
+  // Lavis dans l'ellipse : la zone où l'on passe.
+  ctx.fillStyle = a.vmin ? 'rgba(192,57,43,.1)' : T.lavis; ctx.beginPath(); ell(ri, 0, 7); ctx.fill();
   for (const [de, fin, al, w] of [[Math.PI, 2 * Math.PI, 0.3, 1], [0, Math.PI, 0.6, 1.7]]) {
     ctx.save(); ctx.beginPath(); ell(a.r, de, fin); ell(ri, fin, de, true); ctx.clip();
     ctx.strokeStyle = c; ctx.globalAlpha = al; ctx.lineWidth = 0.9 / s; ctx.beginPath();
@@ -242,18 +245,19 @@ function graduations(m, ecran, W, H, s) {
   }
 }
 
-// Flèche au stylo rouge au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ.
+// Flèche au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ ; à la
+// couleur de ce qu'elle montre : rouge pour la cible et les portes, turquoise pour un anneau.
 function flecheCible(v, e, cible, ecran) {
   const { W, H, echelle: s } = v, j = v.monde.joueur;
-  const reste = e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : [];
+  const reste = e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r, coul: a.vmin ? T.rouge : T.anneau })) : [];
   const c = cible || reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0];
   if (!c) return;
-  const [sx, sy] = ecran(c.x, c.y), rr = c.R * s;
+  const [sx, sy] = ecran(c.x, c.y), rr = c.R * s, coul = c.coul || T.rouge;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
   // Cadre où peut se poser la flèche : sous le haut de l'écran (état du niveau, boutons), au-dessus du message.
   const h = 130, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
   const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
   const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
-  P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
-  ecrire(`${cible ? 'cible' : 'anneau'} : ${ua(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
+  P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, coul, 2.6, 21); P.s = s;
+  ecrire(`${cible ? 'cible' : 'anneau'} : ${ua(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, coul, 13, { align: 'center' });
 }

@@ -139,12 +139,11 @@ export function poser(m) {
   Object.assign(m.joueur, { x: p.x, y: p.y - p.R - PHYS.rJoueur, vx: 0, vy: 0 });
   m.prise = null; m.decollage = true; m.force = 0; actualiserMonde(m);
 }
-// (fx, fy) : direction et force voulues ; le joueur reste immobile, sa vitesse est celle du lancer. Il se place
-// du côté de la planète où il vise : on peut partir dans toutes les directions sans heurter sa planète.
+// (fx, fy) : direction et force voulues ; le joueur reste immobile, sa vitesse est celle du lancer. Il part
+// toujours du haut de sa planète : viser vers le bas, c'est rebondir dessus (voulu, gacarrere 8 déc.).
 export function viser(m, fx, fy) {
-  const f = Math.min(Math.hypot(fx, fy), m.forceMax ?? DECOLLAGE.vmax), p = m.p0, d = p.R + PHYS.rJoueur;
-  const v = f && Math.sqrt(f * f - 2 * potentiel(p, d)), ux = f && fx / Math.hypot(fx, fy), uy = f ? fy / Math.hypot(fx, fy) : -1;
-  m.force = f; Object.assign(m.joueur, { x: p.x + ux * d, y: p.y + uy * d, vx: ux * v, vy: uy * v });
+  const f = Math.min(Math.hypot(fx, fy), m.forceMax ?? DECOLLAGE.vmax), v = f && Math.sqrt(f * f - 2 * potentiel(m.p0, distance(m, m.p0)));
+  m.force = f; m.joueur.vx = f && (fx / Math.hypot(fx, fy)) * v; m.joueur.vy = f && (fy / Math.hypot(fx, fy)) * v;
 }
 // Trop faible, le lancer est annulé : on reste posé.
 export function decoller(m) {

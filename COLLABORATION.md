@@ -17,6 +17,18 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Anneaux orientés et turquoise ; décollage par le haut rétabli (gacarrere + Claude)
+
+- Fait : chaque anneau a son angle (`[x, y, rayon, angle, vitesse ?]` dans niveaux.js) : on le traverse
+  facilement de face, difficilement par la tranche, donc l'angle choisit d'où l'on arrive. Les anneaux sont à
+  l'encre turquoise avec un lavis dans l'ellipse (ils se confondaient avec le décor à l'encre) ; la flèche hors
+  champ prend la couleur de ce qu'elle montre. Galaxie 1 : « Premier anneau » (un seul, face au départ), « Le bon
+  angle » (couché : arriver par-dessus ou par-dessous), retour de « Demi-tour » ; 10 niveaux.
+- Décision (gacarrere) : le décollage part toujours du haut de la planète ; viser vers le bas fait rebondir
+  dessus. C'est voulu (« c'était trop bien ») : le changement du matin est annulé.
+- Mesure : « Demi-tour » se réussit pourtant d'un lancer tout droit vers la gauche (environ 200°, 163 lancers
+  sur 1 440 dans la recherche) ; à revoir si on veut qu'il oblige à tourner.
+
 ## 2026-12-08 — Galaxie 1 d'apprentissage, galaxie 2 aux trous noirs (gacarrere + Claude)
 
 - Fait : galaxie 1 réduite à 2 100 px de rayon (23 planètes) et à 8 niveaux, un par mécanique : décoller et
