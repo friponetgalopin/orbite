@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Trois étoiles atteignables, vérifié par simulation (Claude)
+
+- Mesure : pour chaque niveau, une réussite simulée (lancers directs, joueur au hasard) atteint le seuil des
+  3 étoiles. Meilleures mesures : Premier envol 0,87 s (seuil 1,2), Lâcher prise 1,55 s (3), Demi-tour 1 saut,
+  anneaux à 1 % du centre (15), Au plus près 42 px (50), La dérive 2,26 s (3), Grand tour 6 sauts, Le trou noir
+  11 px (30), Coup de fouet 192 km/s (160), De l'autre côté 0,94 s (1,5), Derrière les trous 46 px (50),
+  Tournée sombre 6 sauts. Slalom : 2 réussites sur 2 500 parties au hasard, la meilleure en 26,7 s ; seuils
+  passés de 25/40 s à 30/50 s pour que les 3 étoiles soient prouvées atteignables.
+
 ## 2026-12-08 — Fiche de départ en deux lignes (gacarrere + Claude)
 
 - Retour (gacarrere) : six lignes pour dire « galaxie 1, niveau 3, atteins la planète entourée », c'est trop ;

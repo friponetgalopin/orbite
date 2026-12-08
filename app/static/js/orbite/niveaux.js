@@ -33,7 +33,7 @@ export const NIVEAUX = [
     aide: "Dérive : ne plus sortir de la galaxie. 3 s, montre en main." },
   { id: 'g1-12', galaxie: 0, nom: 'Slalom',
     objectif: { type: 'anneaux', anneaux: [[-500, -150, 90, 60], [-1100, -650, 90, -30], [-1300, 500, 90, 0], [-600, 700, 90, 100]] },
-    etoiles: ['temps', 25, 40] },
+    etoiles: ['temps', 30, 50] },
   { id: 'g1-11', galaxie: 0, nom: 'Grand tour', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 8] },
 
   { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[563, -487, 60, 45]] }, etoiles: ['frole', 30, 100],
