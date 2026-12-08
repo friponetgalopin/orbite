@@ -27,6 +27,8 @@ gacarrere, puis le code et la mesure.
   la cible », décollage → objectif → fiche de fin → niveau suivant, mort dans la brume du bord (3 s),
   progression dans le navigateur (7 déc.)
 - [ ] [S] Régler les seuils d'étoiles des 6 niveaux en jouant (posés à l'estime, raccourci dans niveaux.js)
+- [ ] [S] Niveaux trop faciles (retour de gacarrere, 8 déc.) : avec l'accroche à 30 rayons, on attrape la cible
+  jusqu'à ~1 300 px pour une grosse planète. Piste : ne valider que dans une zone dessinée autour de la cible
 - [ ] [XS] HUD peu lisible sur la brume du bord (texte gris sur gris) ; à revoir avec le plan de design
 - [ ] [M] Objectifs suivants, un par un avec test et 2-3 niveaux : explorer N planètes, anneaux, porte de vitesse,
   poursuite

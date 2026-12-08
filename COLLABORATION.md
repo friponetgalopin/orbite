@@ -17,6 +17,13 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Premier retour sur les niveaux (gacarrere)
+
+- Retour : « c'est top les niveaux. C'est très (trop ?) facile mais c'est top ».
+- Cause probable (Claude) : l'accroche à 30 rayons ; s'accrocher à la cible suffit, et on l'attrape dès qu'elle
+  est la planète la plus proche dans ce rayon (jusqu'à ~1 300 px pour R = 44).
+- À suivre : → TODO.md
+
 ## 2026-12-07 — Squelette des niveaux (gacarrere + Claude)
 
 - Fait, côté joueur : le jeu est une suite de 6 niveaux dans une première galaxie. Chaque niveau : décollage,
