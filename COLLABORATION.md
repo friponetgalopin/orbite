@@ -66,6 +66,14 @@ Format d'une entrée :
   outil de dessin par galaxie (plume tremblée, stylo technique net, pointillé) ; l'inventaire des blocs étiquetés
   (n° 431, 6 km). Non maquettées : les repères de temps de la trace qui s'écartent près du trou (le temps
   ralentit), le sommaire en table des matières, la page qui se tourne entre deux galaxies.
+- Décision (gacarrere, même jour) : pas de direction artistique différente par galaxie. Même carnet partout, un
+  thème qui varie : planètes un peu différentes, singularités, éléments qui s'ajoutent, une couleur d'accent, une
+  fusée par galaxie ; le papier peut changer de teinte, pas plus. Écartés : tache d'encre, bord de page, autre
+  réglure, autre outil de dessin. Gardée : la grille qui se plie près des trous noirs.
+- Proposition qui en découle (planche de maquettes) : galaxie 2, ombre des planètes violette (#5b3f8e), planètes
+  avec lune, à double anneau, étirées par un trou noir, papier un peu plus froid (#e7eaee), fusée navette ;
+  galaxie 3, ombre sépia (#8a5a2e), ceintures de cailloux, planètes cabossées, amas, papier un peu plus chaud
+  (#eeefe7), fusée sonde. Le rouge reste réservé à ce qui va arriver. À valider par gacarrere.
 - Question ouverte (gacarrere) : les trois carnets ; la grille pliée ; la page de garde. Depuis l'entrée
   suivante, chaque galaxie a déjà son propre ciel (graine) : les annotations par galaxie s'y ajouteraient.
 
