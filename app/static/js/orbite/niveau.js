@@ -25,15 +25,13 @@ export function ecartPassage(a, j) {
 // Hors du disque de la galaxie (la dérive), on a BORD.delai s pour revenir ; sinon retour au décollage.
 export const BORD = { delai: 3 };
 
-// Fiche de départ : le but et les contraintes, en notes courtes.
+// Fiche de départ : l'objectif en une phrase, et la contrainte s'il y en a une.
 export function consigne(n) {
-  const o = n.objectif, portes = (o.anneaux || []).filter((a) => a[4]).map((a) => a[4]), k = (o.anneaux || []).length;
-  const but = o.type === 'explorer' ? `${o.n} planètes différentes` : o.type === 'anneaux' ? (k > 1 ? `les ${k} anneaux` : "l'anneau") : 'la planète cerclée';
-  const contraintes = [];
-  if (o.distance) contraintes.push(`à moins de ${ua(o.distance)} de son centre`);
-  if (n.decollage) contraintes.push(`décollage ≤ ${kms(n.decollage)}`);
-  if (portes.length) contraintes.push(`porte : ${kms(Math.min(...portes))} au moins`);
-  return { but, contraintes };
+  const o = n.objectif, porte = (o.anneaux || []).map((a) => a[4]).find(Boolean), k = (o.anneaux || []).length;
+  const but = o.type === 'explorer' ? `Accroche-toi à ${o.n} planètes.`
+    : o.type === 'anneaux' ? `Traverse ${k > 1 ? `les ${k} anneaux` : "l'anneau"}${porte ? ` à ${kms(porte)} au moins` : ''}.`
+    : `Atteins la planète entourée${o.distance ? `, à moins de ${ua(o.distance)} de son centre` : ''}.`;
+  return { but, contrainte: n.decollage ? `Décollage limité à ${kms(n.decollage)}.` : '' };
 }
 
 // Pourquoi un niveau est raté (e.fin.raison), en note au crayon.
@@ -81,7 +79,7 @@ export function texteObjectif(e) {
   const o = e.o;
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
-  return o.distance ? `la planète cerclée, à moins de ${ua(o.distance)}` : 'la planète cerclée';
+  return o.distance ? `planète entourée, à moins de ${ua(o.distance)}` : 'planète entourée';
 }
 
 

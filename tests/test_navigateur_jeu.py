@@ -35,8 +35,8 @@ def test_menus(page):
     )
     page.locator("#m-galaxies .ligne").nth(1).click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
-    assert page.locator("#d-titre").inner_text() == "Lâcher prise"
-    assert "planètes différentes" in page.locator("#d-but").inner_text()
+    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 2"
+    assert page.locator("#d-but").inner_text() == "Accroche-toi à 2 planètes."
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
     page.locator("#d-partir").click()
     assert not page.locator("#depart").is_visible()

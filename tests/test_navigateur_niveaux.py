@@ -153,7 +153,8 @@ def test_trou_noir_regles(page):
 
 
 def test_consigne_et_echecs(page):
-    """Fiche de départ : but, contraintes (cercle, décollage limité, porte) ; chaque cause d'échec a son texte."""
+    """Fiche de départ : l'objectif en une phrase (cercle, porte compris), le décollage limité à part ; chaque
+    cause d'échec a son texte."""
     r = run(
         page,
         NIV
@@ -163,10 +164,8 @@ def test_consigne_et_echecs(page):
         return { cercle: c('g1-9'), limite, porte: c('g2-2'), explorer: c('g1-13'), raisons: Object.keys(P.ECHECS) };
         """,
     )
-    assert r["cercle"]["but"] == "la planète cerclée" and r["cercle"]["contraintes"] == [
-        "à moins de 0,13 UA de son centre"
-    ]
-    assert r["limite"]["contraintes"] == ["décollage ≤ 30 km/s"]
-    assert r["porte"]["contraintes"] == ["porte : 100 km/s au moins"]
-    assert r["explorer"]["but"] == "2 planètes différentes" and r["explorer"]["contraintes"] == []
+    assert r["cercle"] == {"but": "Atteins la planète entourée, à moins de 0,13 UA de son centre.", "contrainte": ""}
+    assert r["limite"]["contrainte"] == "Décollage limité à 30 km/s."
+    assert r["porte"]["but"] == "Traverse l'anneau à 100 km/s au moins."
+    assert r["explorer"]["but"] == "Accroche-toi à 2 planètes."
     assert sorted(r["raisons"]) == ["bord", "trou"]

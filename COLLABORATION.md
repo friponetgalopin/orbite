@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-08 — Fiche de départ en deux lignes (gacarrere + Claude)
+
+- Retour (gacarrere) : six lignes pour dire « galaxie 1, niveau 3, atteins la planète entourée », c'est trop ;
+  les notes du genre « elle est dessous, tu pars du haut » sont pour nous, pas pour le joueur. La fiche dit
+  « Galaxie 1 : niveau 3 », l'objectif en une phrase (le cercle et la porte compris), le décollage limité s'il
+  y en a un. Les paliers d'étoiles ne sont plus que sur la fiche de fin. Une note au crayon reste seulement
+  sur les niveaux qui introduisent une mécanique (1, 2, 4, 7 de la galaxie 1 ; 1 de la galaxie 2). Le
+  tableau de bord dit aussi « Galaxie 1 : niveau 3 ».
+
 ## 2026-12-08 — Notes au crayon dans les menus (gacarrere + Claude)
 
 - Demande (gacarrere) : un vocabulaire de notes prises au crayon dans le carnet, avec un peu d'humour

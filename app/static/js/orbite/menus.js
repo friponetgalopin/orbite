@@ -42,15 +42,13 @@ export function paliers(box, n) {
   box.replaceChildren(el('span', '', `★★★ ${texteCritere(cle, a)}`), el('span', '', `★★ ${texteCritere(cle, b)}`));
 }
 
-// Fiche de départ, en notes : où l'on est, le but, la contrainte, la mécanique, les étoiles.
+// Fiche de départ : où l'on est, l'objectif, la contrainte et la note au crayon s'il y en a.
 export function remplirDepart(n) {
-  const [k, nb] = rang(n), c = consigne(n);
-  $('d-rang').textContent = `${GALAXIES[n.galaxie].nom}, ${k}/${nb}`;
-  $('d-titre').textContent = n.nom;
+  const c = consigne(n);
+  $('d-titre').textContent = `Galaxie ${n.galaxie + 1} : niveau ${rang(n)[0]}`;
   $('d-but').textContent = c.but;
-  $('d-contraintes').textContent = c.contraintes.join(' ; ');
+  $('d-contraintes').textContent = c.contrainte;
   $('d-aide').textContent = n.aide || '';
-  paliers($('d-etoiles'), n);
 }
 
 // Niveau raté : la cause, en une note.

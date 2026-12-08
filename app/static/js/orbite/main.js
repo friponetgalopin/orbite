@@ -25,8 +25,7 @@ function demarrer() {
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     $('fiche').hidden = true;
-    const [k, nb] = rang(e.n);
-    $('niveau').textContent = `${e.g.nom}, niveau ${k} sur ${nb} : ${e.n.nom}`;
+    $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
     $('objectif').textContent = texteObjectif(e);
     $('info').textContent = message;
   }
