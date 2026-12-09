@@ -1,7 +1,7 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, caillou, corps, dessinerCiel, eboulis, famille, fissures, lune, texteCiel, vaisseau } from "./atlas.js";
+import { anneau, caillou, corps, dessinerCiel, famille, fissures, lune, texteCiel, vaisseau } from "./atlas.js";
 import { INCL } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
@@ -64,10 +64,13 @@ export function dessiner(v) {
   ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
   for (const p of vis) { if (!p.mu) continue; ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
   ctx.setLineDash([]);
+  for (const p of e ? e.eclats : []) { // l'éclat d'une friable : quelques traits rouges, un quart de seconde
+    if (p.eclatee === undefined || e.temps - p.eclatee > 0.25) continue;
+    for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + p.teinte, c = Math.cos(a), si = Math.sin(a); plume([p.x + p.R * c, p.y + p.R * si, p.x + 2.6 * p.R * c, p.y + 2.6 * p.R * si], 2.2, T.rouge, p.teinte + k, 0.2); }
+  }
   for (const p of vis) {
     if (p.trou) { trou(p); continue; }
     if (p.caillou) { caillou(p); continue; }
-    if (!p.mu) { eboulis(p); continue; } // planète friable effondrée
     const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1, lunes = th.lunes && Math.floor(p.teinte * 10) % 4 === 0;
     const double = th.doubles && bague && { ...p, teinte: p.teinte + 3, R: p.R * 1.18 }, tire = th.etirees && etirer(p, trous);
     if (lunes) lune(p, now, false);

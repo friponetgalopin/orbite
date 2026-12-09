@@ -73,6 +73,17 @@ barreau qui marche entièrement :
   passé et comment corriger, sans s'excuser. Un écran vide invite à agir.
 - Vérifier avec `uv run shot`, regarder, et retirer un accessoire avant de conclure.
 
+## Conception des galaxies et des niveaux (décidé avec gacarrere, 9 déc.)
+
+- La galaxie 1, le berceau, est la seule qui apprend. Ensuite on joue, on n'apprend plus.
+- Une seule nouveauté par galaxie : G2 les trous noirs, G3 les astéroïdes (les planètes friables explosent en
+  astéroïdes après l'escale, c'est le même phénomène), puis une par galaxie (poursuite, trou de ver…).
+- Les niveaux combinent ce qui est déjà connu ; aucun niveau n'apporte sa propre mécanique.
+- Plusieurs routes possibles, pas une solution unique à trouver ; le danger de la galaxie est sur le chemin.
+- Au plus 2 étapes par niveau, moins d'une minute quand on le réussit.
+- Chaque niveau est vérifié en simulation : faisable, pas d'un seul lancer, 3 étoiles atteignables.
+- Proposer les niveaux et les textes à gacarrere avant de les coder.
+
 ## Rappels
 
 - `uv run dev` (local, http://localhost:8000), `uv run check` (lint + tests, refusé au push s'il échoue),

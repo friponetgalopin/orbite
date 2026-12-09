@@ -34,6 +34,27 @@ Format d'une entrée :
 - Question ouverte (gacarrere) : valider en jouant, surtout sur téléphone ; la fenêtre de lâcher plus courte.
 - À suivre : → TODO.md (seuils de « Coup de fouet »)
 
+## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
+
+- Fait : une planète friable lâchée perd sa gravité, puis éclate en 5 à 8 cailloux d'amas sur 2 fois son rayon dès
+  que le joueur s'en est assez éloigné (jamais sur lui). Un éclat de traits rouges dure un quart de seconde.
+  L'éboulis sur place est retiré. Données : `niveau.js` (`e.eclats`, `eclater`) ajoute les cailloux à
+  `m.cailloux` ; `monde.js` retire la planète éclatée des planètes actives ; rien n'est enregistré.
+- Décision : cailloux posés directement à leur place, sans animation de vol (plus simple, rebonds sur obstacles
+  fixes inchangés) ; l'éclat seul marque le moment.
+
+## 2026-12-09 — Règles de conception des galaxies (gacarrere + Claude)
+
+- Décision : les galaxies 2 et 3 ressemblaient trop à de la formation, et la 3 à un enchaînement de tâches
+  répétitif. Règles retenues, notées dans CLAUDE.md pour que les deux agents les aient sous les yeux : le berceau
+  seul apprend ; une nouveauté par galaxie ; des niveaux qui combinent le connu, avec plusieurs routes et le
+  danger sur le chemin ; 2 étapes au plus ; moins d'une minute ; vérifiés en simulation.
+- Décision : en G3, pas de planètes « fissurées » à part : une planète friable explose en astéroïdes après
+  l'escale. Astéroïdes et explosion forment une seule nouveauté, plus spectaculaire.
+- Écarté : des niveaux-tutoriels en G2 et G3 ; de nouveaux modes (collecte, course, golf…) à chaque niveau.
+- Question ouverte : refonte de la G2 (6 niveaux proposés le 9 déc.) à valider ; qui reprend la G3.
+- À suivre : → TODO.md
+
 ## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
 
 - Décision (gacarrere, sur propositions) : titre « Galaxie 1 : niveau 3 » ; une consigne de journal de bord par
