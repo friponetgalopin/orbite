@@ -26,8 +26,9 @@ export const GALAXIES = [
   // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
   { nom: 'La Carrière', graine: 3, rayon: 3200,
     amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
-      [1500, 2100, 220, 30], [2200, -1300, 220, 30]],
-    friables: [[-1133, 83], [-1594, -310], [-1586, -843], [2375, 438], [2457, 738], [2542, 1189], [2933, 444], [3154, -46], [2595, -528]],
+      [1500, 2100, 220, 30], [2200, -1300, 220, 30], [-144, 1192, 150, 18]],
+    trous: [[1400, 1100]],
+    friables: [[990, 1627], [1824, 1434], [-1133, 83], [-1594, -310], [-1586, -843], [2375, 438], [2457, 738], [2542, 1189], [2933, 444], [3154, -46], [2595, -528]],
     theme: { papier: '#f1f2ec', g1: '#d9e4d5', g2: '#adc5a8', fill: '#fafaf6', accent: '#8a5a2e', fusee: 'sonde', millimetre: true,
       formules: ['rebond : i = r', 'amas B-7', 'n° 433, 12 km', "ne s'accroche pas", 'choc élastique', "angle d'arrivée",
         'friable : une fois', 'trier les blocs', 'F = μ / r²', 'à revoir !'],
@@ -77,30 +78,18 @@ export const NIVEAUX = [
 
   // Carrière : un niveau pour chaque mécanique, puis trois expéditions (objectif « etapes », enchaînées en vol ;
   // chaque étape a sa consigne, annoncée en bas quand la précédente est réussie).
+  // Galaxie 3 (refaite le 9 déc., règles de CLAUDE.md) : des niveaux courts qui mêlent astéroïdes, planètes friables
+  // (elles éclatent en astéroïdes derrière soi) et le trou noir de l'est. Plusieurs routes à chaque fois.
   { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
-    but: "Astéroïdes droit devant : on y rebondit, on ne s'y pose pas. Cap sur la planète entourée." },
-  { id: 'g3-2', galaxie: 2, nom: 'Le Pont', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 8, 14],
-    but: "Planètes fissurées : une escale chacune, elles s'effondrent derrière nous. Cap sur la planète entourée." },
-  { id: 'g3-3', galaxie: 2, nom: 'La Traversée', etoiles: ['temps', 60, 90], but: "Traversée de la Carrière : cinq étapes, d'ouest en est.",
-    objectif: { type: 'etapes', etapes: [
-      { type: 'cible', cible: [-2270, 197], but: "Cap sur la planète entourée, à l'ouest." },
-      { type: 'anneaux', anneaux: [[-1100, 790, 90, 20]], but: "Franchissons l'anneau, au ras des astéroïdes." },
-      { type: 'cible', cible: [-144, 1472], but: "Cap sur la planète entourée." },
-      { type: 'anneaux', anneaux: [[1450, 1750, 90, 0]], but: "Franchissons l'anneau, au-dessus des astéroïdes." },
-      { type: 'cible', cible: [2933, 444], but: "Dernière escale : la planète entourée, à l'est." }] } },
-  { id: 'g3-4', galaxie: 2, nom: "L'Éboulis", etoiles: ['temps', 70, 110], but: "L'Éboulis : quatre étapes ; chaque planète fissurée s'effondre après l'escale.",
-    objectif: { type: 'etapes', etapes: [
-      { type: 'cible', cible: [1877, 344], but: "Passons le mur d'astéroïdes : cap sur la planète entourée." },
-      { type: 'explorer', n: 4, but: "Faisons escale sur quatre planètes." },
-      { type: 'cible', cible: [2228, 2247], but: "Cap sur la planète entourée, au sud." },
-      { type: 'cible', cible: [0, 0], but: "Retour à la base." }] } },
-  { id: 'g3-5', galaxie: 2, nom: 'Le Concasseur', etoiles: ['temps', 110, 170], but: "Le Concasseur : sept étapes, le tour complet de la Carrière.",
-    objectif: { type: 'etapes', etapes: [
-      { type: 'anneaux', anneaux: [[-350, -950, 90, 0]], but: "Franchissons l'anneau, sous les astéroïdes." },
-      { type: 'cible', cible: [-252, -1777], but: "Cap sur la planète entourée, derrière les astéroïdes." },
-      { type: 'anneaux', anneaux: [[2150, -950, 90, 30]], but: "Franchissons l'anneau, à l'est." },
-      { type: 'cible', cible: [1960, -1802], but: "Cap sur la planète entourée, derrière les astéroïdes." },
-      { type: 'explorer', n: 3, but: "Faisons escale sur trois planètes." },
-      { type: 'cible', cible: [-2114, 2258], but: "Cap sur la planète entourée, à l'autre bout de la galaxie." },
-      { type: 'cible', cible: [0, 0], but: "Retour à la base." }] } },
+    but: "Cap sur la planète entourée." }, // derrière le mur d'amas : le contourner ou rebondir dessus
+  { id: 'g3-2', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
+    but: "Cap sur la planète entourée." }, // route courte par trois friables, qui éclatent derrière soi
+  { id: 'g3-3', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
+    but: "Tournée d'inspection : cinq planètes." },
+  { id: 'g3-4', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
+    etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
+  { id: 'g3-5', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
+    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // un amas devant elle
+  { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 8, 14],
+    but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
 ];

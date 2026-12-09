@@ -188,7 +188,10 @@ def test_carriere_amas_friables_etapes(page):
         Object.assign(f.m.joueur, { x: q.x + 4 * q.R, y: q.y, vx: 0, vy: 0 }); suivre(f, DT);
         const autour = f.m.cailloux.slice(nc).filter((c) => Math.hypot(c.x - q.x, c.y - q.y) <= 2 * q.R).length;
         const eclat = { avant, apres: f.m.planetes.includes(q), assez: autour >= 5 };
-        const e = par('g3-3'), etapes = []; let message = ''; partir(e);
+        const n1 = P.NIVEAUX.find((n) => n.id === 'g3-1'), sauve = n1.objectif; // aucun niveau n'a d'étapes aujourd'hui
+        n1.objectif = { type: 'etapes', etapes: [{ type: 'cible', cible: [1877, 344], but: 'A' },
+            { type: 'anneaux', anneaux: [[-350, -950, 90, 0]], but: 'B' }] };
+        const e = par('g3-1'), etapes = []; let message = ''; partir(e);
         for (const o of e.n.objectif.etapes) {
             if (o.type === 'cible') aller(e, e.cible);
             else { lacher(e); const an = e.anneaux[0]; Object.assign(e.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(e, DT); }
@@ -196,15 +199,11 @@ def test_carriere_amas_friables_etapes(page):
             if (!e.fin) lacher(e);
         }
         return { rebond, caillou: !!prise && prise.caillou, tenue, apres, eclat, etapes, reussi: e.fin && e.fin.reussi,
-                 texte: (() => { const x = par('g3-3'); return P.texteObjectif(x); })(), but: P.consigne(e.n).but, message };
+                 texte: (() => { const x = par('g3-1'); n1.objectif = sauve; return P.texteObjectif(x); })(), message };
         """,
     )
     assert r["rebond"] == [-300, 0] and not r["caillou"]
     assert r["tenue"] and r["apres"] == {"mu": 0, "accroche": False}
     assert r["eclat"] == {"avant": True, "apres": False, "assez": True}
-    assert r["etapes"] == [[1, False], [2, False], [3, False], [4, False], [4, True]] and r["reussi"]
-    assert r["texte"] == "étape 1 sur 5 : planète entourée"
-    assert (
-        r["but"].startswith("Traversée de la Carrière")
-        and r["message"] == "Étape 1 réussie. Franchissons l'anneau, au ras des astéroïdes."
-    )
+    assert r["etapes"] == [[1, False], [1, True]] and r["reussi"]
+    assert r["texte"] == "étape 1 sur 2 : planète entourée" and r["message"] == "Étape 1 réussie. B"

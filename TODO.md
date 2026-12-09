@@ -105,8 +105,9 @@ Demandés par gacarrere le 8 déc. :
 
 - [ ] [L] Refaire la galaxie 2 selon les règles de CLAUDE.md (jouer, pas apprendre) : proposition du 9 déc. à
   valider (Le Gouffre, La ronde, Au bord du gouffre, Moteur bridé, Tournée sombre, La traversée)
-- [ ] [L] Refaire la galaxie 3 selon les mêmes règles ; la planète friable explose en astéroïdes après l'escale
-  (un seul moment visuel marquant), au lieu de s'effondrer en éboulis sur place
+- [x] [L] Refaire la galaxie 3 selon les mêmes règles ; la planète friable explose en astéroïdes après l'escale
+  (un seul moment visuel marquant), au lieu de s'effondrer en éboulis sur place (9 déc.)
+- [ ] [S] Jouer la galaxie 3 à la main : seuils d'étoiles calés sur un joueur simulé au hasard (9 déc.)
 
 - [ ] Galaxies : chaque galaxie est une carte fixe, finie et limitée, partagée par plusieurs niveaux, pour que le
   joueur apprenne à la connaître ; on change de galaxie tous les X niveaux. Une galaxie a son caractère

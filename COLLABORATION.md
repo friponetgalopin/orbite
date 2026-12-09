@@ -17,6 +17,17 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Galaxie 3 refaite : six niveaux courts (gacarrere + Claude)
+
+- Fait : les cinq expéditions (jusqu'à 7 étapes) sont remplacées par six niveaux d'une étape : Le Mur (cible
+  derrière le mur d'amas), La passerelle (route courte par trois friables), Tournée de la Carrière (5 escales),
+  Le Gravier (deux anneaux autour d'un amas), Au ras du Tas (photo à moins de 0,10 UA, un amas ajouté devant la
+  planète), La Carrière (finale : trou noir ajouté en (1400, 1100), deux friables de plus, un amas). Consignes
+  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
+  sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
+- Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
+  (0 à 4 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties.
+
 ## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
 
 - Fait : une planète friable lâchée perd sa gravité, puis éclate en 5 à 8 cailloux d'amas sur 2 fois son rayon dès
