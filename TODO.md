@@ -23,6 +23,8 @@ Demandés par gacarrere le 8 déc. :
   à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
 - [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
 - [ ] [S] Distinguer visuellement la planète de départ
+- [ ] [XS] « Coup de fouet » : seuils d'étoiles de vitesse (1 600 / 1 350 px/s) hors d'atteinte depuis `loin` = 0,25
+  (chercheur de vitesse au banc : max 1 089 px/s) ; à recaler en jouant (origine : 9 déc.)
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (« Coup de fouet », galaxie 2)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
@@ -50,8 +52,9 @@ Demandés par gacarrere le 8 déc. :
   portage)
 - [ ] [M] Gravité : traiter les questions ouvertes de la passation, une seule à la fois, comparée à l'état précédent
   (origine : passation d'orbit-hopper, §9, 7 déc.) :
-  1. vitesse ressentie comme aléatoire : ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain,
-     rien n'indique le bon moment (piste non validée : repère visuel du point proche) ;
+  1. vitesse ressentie comme trop variable (trop lent : chiant ; trop rapide : injouable, surtout sur téléphone) :
+     ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain. 9 déc. : `loin` 0,5 → 0,25 (environ
+     ×1,21 et ×0,80), à jouer. Si ça ne suffit pas : compresser la vitesse de sortie vers une cible au lâcher ;
   2. orbites longues : accroche à 20 rayons, tour de 17 à 20 s (plafonner la durée du tour : refusé) ;
   3. 96 % d'orbites ovales ; fréquence des orbites cassées jamais mesurée ;
   4. ~~banc de ~4 min~~ : 38 s une fois porté dans Chromium, réglé.
