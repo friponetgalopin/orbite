@@ -1,5 +1,5 @@
 // Album d'une galaxie (dialog #album, ouvert depuis le sommaire) : ses entrées (carnet.js), dessinées au trait
-// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, sans dire où les trouver.
+// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nom en gris, sans rien d'autre.
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, corps, viseur } from "./atlas.js";
 import { dansAlbum, nbAlbum, tailleAlbum } from "./carnet.js";
@@ -38,17 +38,17 @@ export function remplirAlbum(gi, theme) {
   habiller(g.theme);
   FAMILLES.forEach((nom, f) => {
     const eu = dansAlbum(gi, `famille-${f}`);
-    items.push([vignette(f * 90 + 45, eu, false), nom, eu ? 'relevée' : "à trouver : s'y accrocher", eu]);
+    items.push([vignette(f * 90 + 45, eu, false), nom, eu]);
   });
   const m = creerMonde(g.graine, {}, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
   for (const { nom, ou } of g.remarquables || []) {
     const p = planeteVers(m, ...ou), eu = dansAlbum(gi, nom);
-    items.push([vignette(p.teinte, eu, !eu), nom, eu ? 'photographiée' : 'à photographier', eu]);
+    items.push([vignette(p.teinte, eu, !eu), nom, eu]);
   }
   habiller(theme);
   $('a-titre').textContent = `Album : ${g.nom}`;
   $('a-compte').textContent = `${nbAlbum(gi)} sur ${tailleAlbum(gi)}.`;
-  $('a-grille').replaceChildren(...items.map(([c, nom, etat, eu]) => {
-    const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom), el('span', '', etat)); return li;
+  $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => {
+    const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom)); return li;
   }));
 }

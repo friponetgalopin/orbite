@@ -35,8 +35,8 @@ Format d'une entrée :
   `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
   `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
 - Page album (`album.js`, dialog #album), ouverte par « Album : 2 sur 6 » sous chaque galaxie du sommaire : six
-  vignettes dessinées au trait du jeu, aux couleurs de la galaxie ; ce qui manque en pointillé, sans aucune indication de lieu
-  (gacarrere) : « à trouver : s'y accrocher », « à photographier ». Lit le carnet, n'écrit rien.
+  vignettes dessinées au trait du jeu, aux couleurs de la galaxie ; ce qui manque en pointillé, nom en gris ; ni
+  sous-titre ni indication de lieu (gacarrere). Lit le carnet, n'écrit rien.
   La règle CSS plein écran ne vise plus que le canvas du jeu (#cv).
 - Pas fait : un dessin propre aux remarquables, les planètes de départ à débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
 
