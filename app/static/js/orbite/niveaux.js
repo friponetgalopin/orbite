@@ -19,8 +19,7 @@ export const GALAXIES = [
   { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
     remarquables: [{ nom: 'la Géante', ou: [1127, 937] }, { nom: 'la Naine du bord', ou: [-603, 1926] }] },
   // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
-  { nom: 'Le Gouffre', graine: 2,
-    accroche: "Des trous noirs plient l'espace. Frôlons-les pour prendre de la vitesse, sans jamais passer leur horizon.", rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
+  { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
     remarquables: [{ nom: 'la Géante', ou: [-2398, -656] }, { nom: 'la Sentinelle', ou: [27, 2928] }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
       plis: true, lunes: true, doubles: true, etirees: true,
@@ -30,8 +29,7 @@ export const GALAXIES = [
         'la Meule', 'la Bonde'] } },
   // Carrière (graine 3) : des amas d'astéroïdes [x, y, rayon, nombre de cailloux] et des planètes friables [x, y]
   // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
-  { nom: 'La Carrière', graine: 3,
-    accroche: "Des ceintures d'astéroïdes barrent la route, et certaines planètes se fissurent dès qu'on les quitte. Ici, chaque saut compte.", rayon: 3200,
+  { nom: 'La Carrière', graine: 3, rayon: 3200,
     remarquables: [{ nom: 'la Vigie', ou: [738, -2844] }, { nom: 'la Solitaire', ou: [441, 2751] }],
     amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
       [1500, 2100, 220, 30], [2200, -1300, 220, 30]],

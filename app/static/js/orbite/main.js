@@ -36,7 +36,11 @@ function demarrer() {
     $('info').textContent = message;
   }
   // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
-  function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
+  // Le niveau 1 d'une galaxie passe d'abord par l'écran d'entrée dans la galaxie (passage.js), devant elle déjà chargée.
+  function presenter(i) {
+    const depart = () => { remplirDepart(e.n); ouvrir('depart'); };
+    jouer(i); if (rang(e.n)[0] === 1) passage(i, prog, depart); else depart();
+  }
   function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
   const voir = (remplir) => { remplir(); ouvrir('album'); };
   function garde() {
@@ -92,12 +96,7 @@ function demarrer() {
     $('f-suivant').focus();
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
-  // Niveau suivant ; à la fin d'une galaxie, l'écran de passage d'abord, devant la nouvelle galaxie déjà chargée.
-  $('f-suivant').addEventListener('click', () => {
-    const k = (e.i + 1) % NIVEAUX.length;
-    if (k && NIVEAUX[k].galaxie !== e.n.galaxie) { jouer(k); passage(k, prog, () => { remplirDepart(e.n); ouvrir('depart'); }); }
-    else presenter(k);
-  });
+  $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
   for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'n-retour', 'g-retour']) $(id).addEventListener('click', menu);
   $('m-niveaux').addEventListener('click', () => { remplirNiveaux(prog, presenter); ouvrir('niveaux'); });
   for (const id of ['m-album', 'a-retour']) $(id).addEventListener('click', garde);

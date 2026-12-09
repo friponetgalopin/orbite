@@ -49,6 +49,11 @@ def test_menus(page):
     page.locator("#g-retour").click()
     page.locator("#m-niveaux").click()
     lignes.nth(0).click()
+    assert (
+        page.locator("#p-rang").inner_text() == "Nouvelle galaxie"
+        and page.locator("#p-nom").inner_text() == "Le Berceau"
+    )
+    page.locator("#p-entrer").click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
     assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 1"
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
@@ -57,6 +62,7 @@ def test_menus(page):
     page.locator("#b-menu").click()
     assert page.locator("#sommaire").is_visible()
     page.locator("#m-continuer").click()
+    page.locator("#p-entrer").click()
     page.locator("#d-partir").click()
     assert page.errors == []
 
@@ -72,20 +78,31 @@ def test_tout_deverrouiller(page):
     page.goto(page.url.split("?")[0])
 
 
-def test_passage_de_galaxie(page):
-    """Passage vers le Gouffre : étoiles de la galaxie quittée, nom de la nouvelle, et le bouton fait ce qu'on lui
-    a donné."""
+def test_entree_de_galaxie(page):
+    """Avant le niveau 1 d'une galaxie : « Nouvelle galaxie » la première fois, « Galaxie 2 » une fois ce niveau
+    réussi ; le bouton fait ce qu'on lui a donné."""
     r = page.evaluate("""async () => {
       const { passage } = await import('/static/js/orbite/passage.js');
       const { NIVEAUX } = await import('/static/js/orbite/niveaux.js');
-      const i = NIVEAUX.findIndex((n) => n.galaxie === 1); let entre = false;
-      passage(i, { 'g1-1': 3, 'g1-13': 2 }, () => { entre = true; });
-      const t = (id) => document.getElementById(id).textContent;
-      const lu = [t('p-fait'), t('p-nom'), t('p-entrer'), document.getElementById('passage').open];
-      document.getElementById('p-entrer').click(); document.getElementById('passage').close();
-      return [...lu, entre];
+      const i = NIVEAUX.findIndex((n) => n.galaxie === 1), t = (id) => document.getElementById(id).textContent;
+      let entre = false, lu = [];
+      for (const prog of [{}, { [NIVEAUX[i].id]: 1 }]) {
+        passage(i, prog, () => { entre = true; });
+        lu.push(t('p-rang'), t('p-nom'));
+        document.getElementById('p-entrer').click(); document.getElementById('passage').close();
+      }
+      passage(0, {}, () => {}); lu.push(t('p-nom')); document.getElementById('passage').close();
+      return [...lu, t('p-entrer'), entre];
     }""")
-    assert r == ["Galaxie 1 terminée : 5/27 ★", "Le Gouffre", "Entrer dans le Gouffre", True, True]
+    assert r == [
+        "Nouvelle galaxie",
+        "Le Gouffre",
+        "Galaxie 2",
+        "Le Gouffre",
+        "Le Berceau",
+        "Entrer dans le Berceau",
+        True,
+    ]
     assert page.errors == []
 
 
