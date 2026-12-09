@@ -2,7 +2,8 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { accrocher, nbAlbum, photographiee, photographier, relever, tailleAlbum } from "./carnet.js";
+import { remplirAlbum } from "./album.js";
+import { accrocher, dansAlbum, nbAlbum, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
@@ -26,7 +27,7 @@ function demarrer() {
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
     relever(e.n.galaxie, e.m.p0); // carnet : la planète de départ est relevée d'office
-    for (const p of e.remarquables) p.vue = photographiee(e.n.galaxie, p.remarquable);
+    for (const p of e.remarquables) p.vue = dansAlbum(e.n.galaxie, p.remarquable);
     habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
     $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
@@ -35,7 +36,7 @@ function demarrer() {
   }
   // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
   function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
-  function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
+  function menu() { remplirSommaire(prog, presenter, (gi) => { remplirAlbum(gi, e.m.theme); ouvrir('album'); }); ouvrir('sommaire'); }
   // À l'entrée : le sommaire, devant le premier niveau sans étoile (ou le premier si tout est fini).
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
@@ -86,7 +87,7 @@ function demarrer() {
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
   $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
-  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu']) $(id).addEventListener('click', menu);
+  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'a-retour']) $(id).addEventListener('click', menu);
   $('d-partir').addEventListener('click', () => $('depart').close());
   $('r-reessayer').addEventListener('click', () => $('rate').close());
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).

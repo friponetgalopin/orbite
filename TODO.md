@@ -39,7 +39,7 @@ Demandés par gacarrere le 8 déc. :
   remarquables par galaxie, avec un dessin à elles (géante à anneaux, jumelles, planète au ras d'un trou noir,
   naine au bord…) ; on les photographie en passant à moins de X, ce qui peut servir d'objectif de niveau
   (« photographie la géante »). Plus les planètes de départ à débloquer. Fait le 9 déc. (branche collection) :
-  une planète de chaque famille + 2 remarquables loin des objectifs par galaxie, photo à moins de 4 R, compte au sommaire. Reste : leurs dessins, une page album,
+  une planète de chaque famille + 2 remarquables loin des objectifs par galaxie, photo à moins de 4 R, compte au sommaire. Page album faite. Reste : leurs dessins,
   les départs à débloquer, un niveau « photographie la… »
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
 - [x] [M] Identité visuelle de chaque galaxie : thème « Le Gouffre » en jeu pour la galaxie 2 (objet `theme` de niveaux.js)

@@ -16,7 +16,7 @@ export function ouvrir(id) { for (const d of document.querySelectorAll('dialog[o
 export const ouvert = () => !!document.querySelector('dialog[open]');
 
 // Sommaire : reprendre au premier niveau sans étoile, ou choisir un niveau, galaxie par galaxie.
-export function remplirSommaire(prog, choisir) {
+export function remplirSommaire(prog, choisir, voirAlbum) {
   const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i);
   $('m-continuer').textContent = NIVEAUX.some((n) => prog[n.id]) ? `Reprendre la route : ${NIVEAUX[suite].nom}` : 'Paré au décollage';
   $('m-continuer').onclick = () => choisir(suite);
@@ -31,7 +31,8 @@ export function remplirSommaire(prog, choisir) {
       b.append(el('span', '', n.nom), el('span', 'points'), el('span', e ? 'etoiles' : 'etoiles vide', e ? '★'.repeat(e) + '☆'.repeat(3 - e) : '—'));
       li.append(b); ol.append(li);
     }
-    const carnet = el('p', 'note', `Carte : ${nbReleves(gi)} planètes relevées sur ${nbPlanetes(gi)}. Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}.`);
+    const carnet = el('p', 'note carnet', `Carte : ${nbReleves(gi)} planètes relevées sur ${nbPlanetes(gi)}.`), album = el('button', 'lien', `Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}`);
+    album.type = 'button'; album.onclick = () => voirAlbum(gi); carnet.append(' ', album);
     const s = el('section', 'toc'); s.append(h, carnet, ol); return s;
   });
   $('m-galaxies').replaceChildren(...sections);

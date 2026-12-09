@@ -34,8 +34,11 @@ Format d'une entrée :
   les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
   `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
   `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
-- Pas fait : un dessin propre aux remarquables, une page « album » qui montre les entrées, les planètes de départ
-  à débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
+- Page album (`album.js`, dialog #album), ouverte par « Album : 2 sur 6 » sous chaque galaxie du sommaire : six
+  vignettes dessinées au trait du jeu, aux couleurs de la galaxie ; ce qui manque en pointillé, avec un indice
+  (« à trouver : s'y accrocher », « à photographier : au sud, à 2,02 UA du départ »). Lit le carnet, n'écrit rien.
+  La règle CSS plein écran ne vise plus que le canvas du jeu (#cv).
+- Pas fait : un dessin propre aux remarquables, les planètes de départ à débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
 
 ## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
 

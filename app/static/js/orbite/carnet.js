@@ -33,7 +33,7 @@ export function accrocher(gi, p) {
 // Taille de l'album d'une galaxie : les familles, plus ses remarquables.
 export const tailleAlbum = (gi) => FAMILLES.length + (GALAXIES[gi].remarquables || []).length;
 export const releve = (gi, p) => (C.releves[gi] || []).includes(ici(p));
-export const photographiee = (gi, nom) => (C.album[gi] || []).includes(nom);
+export const dansAlbum = (gi, x) => (C.album[gi] || []).includes(x);
 export const nbReleves = (gi) => (C.releves[gi] || []).length;
 export const nbAlbum = (gi) => (C.album[gi] || []).length;
 
