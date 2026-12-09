@@ -3,7 +3,7 @@
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { remplirAlbum } from "./album.js";
-import { accrocher, dansAlbum, nbAlbum, photographier, relever, tailleAlbum } from "./carnet.js";
+import { accrocher, dansAlbum, nbAlbum, noterObjet, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
@@ -148,6 +148,7 @@ function demarrer() {
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
     const gi = e.n.galaxie, album = (quoi) => { $('info').textContent = `Album : ${quoi} (${nbAlbum(gi)} sur ${tailleAlbum(gi)}).`; };
     for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
+    for (const k of e.objets.splice(0)) { const o = noterObjet(gi, k); if (o) album(o); }
     for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);

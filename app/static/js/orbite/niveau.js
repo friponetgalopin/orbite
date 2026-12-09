@@ -8,7 +8,7 @@
 //              s'allume, sans menu. Rater, c'est recommencer le niveau au début.
 // Planètes remarquables (galaxie) : photographiées en passant à moins de PHOTO rayons ; main.js les garde dans
 // l'album (carnet.js), comme toutes les planètes où l'on s'accroche (e.nouvelles), sur la carte.
-export const PHOTO = 4;
+export const PHOTO = 4, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
 // Planètes friables (galaxie) : une accroche, puis elles s'effondrent au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
 import { amas, trouNoir } from "./gravite.js";
@@ -75,7 +75,7 @@ export function lancerNiveau(i, cfg = {}) {
   if (n.decollage) m.forceMax = n.decollage;
   const e = { i, n, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,
     message: '', etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0,
-    remarquables, accrochees: [], photos: [] }; // accrochees, photos : à lire et vider par main.js
+    remarquables, accrochees: [], photos: [], objets: [], chocs: 0 }; // accrochees, photos, objets : à lire et vider par main.js
   return charger(e, e.etapes[0]);
 }
 // Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
@@ -101,7 +101,7 @@ function texteEtape(e, o) {
 function accroche(e, p) {
   const m = e.m, o = e.o;
   if (p !== m.p0 && !p.trou) e.visitees.add(p);
-  e.accrochees.push(p);
+  e.accrochees.push(p); if (p.friable) e.objets.push('friable');
   if (o.type === 'cible' && p === e.cible) {
     const d = Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y);
     if (!o.distance || d <= o.distance) { e.precision = d; return true; }
@@ -119,6 +119,8 @@ export function suivreNiveau(e, dt) {
   e.dehors = Math.hypot(m.joueur.x, m.joueur.y) > e.g.rayon ? e.dehors + dt : 0;
   for (const p of e.remarquables) if (!p.vue && Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) < PHOTO * p.R) { p.vue = true; e.photos.push(p); }
   for (const t of m.trous) e.frole = Math.min(e.frole, Math.hypot(m.joueur.x - t.x, m.joueur.y - t.y) - t.horizon);
+  if (e.frole < ALBUM_TROU && !e.objets.includes('trou')) e.objets.push('trou'); // album (carnet.js)
+  if (m.chocs !== e.chocs) { e.chocs = m.chocs; if (m.heurte && m.heurte.caillou) e.objets.push('caillou'); }
   let reussi = false;
   if (m.prise !== e.prise) { // une accroche, un lâcher (ou une orbite cassée, qui compte comme un lâcher)
     if (e.prise && !m.prise) { e.sauts++; if (e.prise.p.friable) e.prise.p.mu = 0; } // friable : s'effondre au lâcher
@@ -127,7 +129,7 @@ export function suivreNiveau(e, dt) {
   }
   for (const a of e.anneaux) {
     if (a.passe || !dansAnneau(a, m.joueur.x, m.joueur.y)) continue;
-    if (v >= a.vmin) { a.passe = true; a.ecart = ecartPassage(a, m.joueur); }
+    if (v >= a.vmin) { a.passe = true; a.ecart = ecartPassage(a, m.joueur); e.objets.push('anneau'); }
     else if (!a.lent) { a.lent = true; e.message = `Trop lent : ${kms(v)} pour ${kms(a.vmin)}.`; }
   }
   if (e.anneaux.length && e.anneaux.every((a) => a.passe)) reussi = true;

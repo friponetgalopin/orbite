@@ -45,7 +45,7 @@ export function collisions(m) {
     j.x = p.x + ux * rmin; j.y = p.y + uy * rmin;
     const vr = j.vx * ux + j.vy * uy;
     if (vr >= 0) continue;
-    m.chocs++;
+    m.chocs++; m.heurte = p;
     if (m.cfg.choc === 'rebond') { j.vx -= 2 * vr * ux; j.vy -= 2 * vr * uy; }
     else {
       const v = Math.hypot(j.vx, j.vy);

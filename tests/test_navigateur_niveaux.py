@@ -229,5 +229,24 @@ def test_carnet_carte_et_album(page):
     )
     assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
     assert r["une"] == ["la Géante"] and r["deux"] == 1
-    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
+    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 7
     assert r["familles"] == [r["fam"], None, 1]
+
+
+def test_album_objets(page):
+    """Album : chaque objet de la galaxie entre par son geste (anneau franchi, trou noir frôlé, caillou heurté,
+    fissurée accrochée) ; une galaxie n'a dans l'album que les objets qu'elle contient."""
+    r = run(
+        page,
+        NIV
+        + """
+        const K = await import('/static/js/orbite/carnet.js');
+        const a = par('g1-8'); partir(a); const an = a.anneaux[0]; Object.assign(a.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(a, DT);
+        const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
+        const c = par('g3-1'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
+        const f = par('g3-2'); partir(f); aller(f, f.m.planetes.find((p) => p.friable));
+        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, objets: [0, 1, 2].map(K.objets) };
+        """,
+    )
+    assert "anneau" in r["anneau"] and "trou" in r["trou"] and "caillou" in r["caillou"] and "friable" in r["friable"]
+    assert r["objets"] == [["anneau"], ["anneau", "trou"], ["anneau", "caillou", "friable"]]

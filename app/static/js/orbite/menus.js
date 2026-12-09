@@ -31,7 +31,7 @@ export function remplirSommaire(prog, choisir, voirAlbum) {
       b.append(el('span', '', n.nom), el('span', 'points'), el('span', e ? 'etoiles' : 'etoiles vide', e ? '★'.repeat(e) + '☆'.repeat(3 - e) : '—'));
       li.append(b); ol.append(li);
     }
-    const carnet = el('p', 'note carnet', `Carte : ${nbReleves(gi)} planètes relevées sur ${nbPlanetes(gi)}.`), album = el('button', 'lien', `Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}`);
+    const carnet = el('p', 'note carnet', `Planètes visitées : ${nbReleves(gi)} sur ${nbPlanetes(gi)}.`), album = el('button', 'lien', `Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}`);
     album.type = 'button'; album.onclick = () => voirAlbum(gi); carnet.append(' ', album);
     const s = el('section', 'toc'); s.append(h, carnet, ol); return s;
   });

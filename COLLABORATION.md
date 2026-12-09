@@ -34,6 +34,12 @@ Format d'une entrée :
   les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
   `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
   `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
+- Objets dans l'album (gacarrere) : ce que la galaxie contient, chacun gagné par un geste — anneau (en franchir
+  un, toutes les galaxies), trou noir (passer à moins de 100 px de l'horizon, Gouffre), astéroïde (rebondir sur
+  un caillou, Carrière), planète fissurée (s'y accrocher, Carrière). Album : 7 entrées au Berceau, 8 au Gouffre,
+  9 à la Carrière. Entrées « objet-trou »… dans `orbite-carnet` ; `niveau.js` les signale dans `e.objets`
+  (`physique.js` retient le dernier corps heurté, `m.heurte`).
+- Compteur de planètes visitées aussi dans la page album (gacarrere) ; au sommaire, « Planètes visitées : 3 sur 23 ».
 - Page album (`album.js`, dialog #album), ouverte par « Album : 2 sur 6 » sous chaque galaxie du sommaire : six
   vignettes dessinées au trait du jeu, aux couleurs de la galaxie ; ce qui manque en pointillé, nom en gris ; ni
   sous-titre ni indication de lieu (gacarrere). Lit le carnet, n'écrit rien.

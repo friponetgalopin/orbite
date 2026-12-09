@@ -181,7 +181,7 @@ export function dessiner(v) {
 }
 
 // Trou noir : horizon plein d'encre, disque d'accrétion en spirales fines.
-function trou(p) {
+export function trou(p) {
   const { ctx } = P, h = p.horizon, now = performance.now() / 1000;
   ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(p.x, p.y, h, 0, 7); ctx.fill();
   for (let k = 0; k < 4; k++) {
@@ -201,7 +201,7 @@ function objectif(e, s) {
 }
 // Un anneau vu en perspective, comme ceux des planètes : moitié arrière pâle, moitié avant hachurée et appuyée.
 // On le passe dans l'ellipse dessinée (dansAnneau, niveau.js). Passé : trait au crayon et coche.
-function bague(a, g, s) {
+export function bague(a, g, s) {
   const { ctx } = P, c = T.rouge, ep = Math.min(14 / s, a.r * 0.22), ri = a.r - ep, ROT = a.rot;
   const ell = (r, de, fin, sens = false) => ctx.ellipse(a.x, a.y, r, r * INCL, ROT, de, fin, sens);
   if (a.passe) {
