@@ -1,11 +1,12 @@
-// Album d'une galaxie (dialog #album, ouvert depuis le sommaire) : ses entrées (carnet.js), dessinées au trait
+// Album : page de garde (dialog #garde), puis la page d'une galaxie (dialog #album) : ses entrées (carnet.js), dessinées au trait
 // du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nom en gris, sans rien d'autre.
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, caillou, corps, fissures, viseur } from "./atlas.js";
-import { OBJETS, PROPRES, dansAlbum, nbPlanetes, nbReleves, objetVu, propres } from "./carnet.js";
+import { OBJETS, PROPRES, dansAlbum, nbAlbum, nbPlanetes, nbReleves, objetVu, propres, tailleAlbum } from "./carnet.js";
+import { debloque } from "./menus.js";
 import { trouNoir } from "./gravite.js";
 import { creerMonde, planeteVers } from "./monde.js";
-import { GALAXIES } from "./niveaux.js";
+import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { P, T, habiller, plume, ptsCercle } from "./plume.js";
 import { bague, trou } from "./rendu.js";
 
@@ -70,4 +71,25 @@ export function remplirObjets(theme) {
   $('a-titre').textContent = 'Objets du ciel';
   $('a-compte').replaceChildren();
   planche(items);
+}
+
+// Page de garde : une entrée par galaxie atteinte (planète à anneau aux couleurs de la galaxie, entrées de son
+// album, planètes visitées), un « ? » pour les autres, puis les objets du ciel. Ouvre la page choisie.
+export function remplirGarde(theme, prog, voirGalaxie, voirObjets) {
+  const entree = (canvas, nom, lignes, ouvrir) => {
+    const li = el('li', ouvrir ? '' : 'manque'), b = el('button', 'page'); b.type = 'button';
+    b.disabled = !ouvrir; if (ouvrir) b.onclick = ouvrir;
+    b.append(canvas, el('b', '', nom), ...lignes.map((t) => el('span', 'note', t))); li.append(b); return li;
+  };
+  const items = GALAXIES.map((g, gi) => {
+    if (!debloque(prog, NIVEAUX.findIndex((n) => n.galaxie === gi))) return entree(vignette(0, false), '?', [], null);
+    habiller(g.theme);
+    const c = vignette(135, true);
+    return entree(c, g.nom, [`${nbAlbum(gi)} sur ${tailleAlbum(gi)}`, `${nbReleves(gi)} planètes visitées sur ${nbPlanetes(gi)}`], () => voirGalaxie(gi));
+  });
+  habiller();
+  const k = Object.keys(OBJETS), vus = k.filter(objetVu).length;
+  items.push(entree(vignette(0, true, false, 'anneau'), 'Objets du ciel', [`${vus} sur ${k.length}`], voirObjets));
+  habiller(theme);
+  $('g-grille').replaceChildren(...items);
 }

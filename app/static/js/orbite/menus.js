@@ -1,7 +1,6 @@
 // Menus du jeu, dans des <dialog> (index.html) ouverts en modal : le jeu derrière est inerte et en pause
-// (main.js). Sommaire à l'entrée, fiche de départ d'un niveau, niveau raté et pourquoi. Lit la progression
+// (main.js). Sommaire à l'entrée, liste des niveaux, fiche de départ d'un niveau, niveau raté et pourquoi. Lit la progression
 // (étoiles par id de niveau, gardée par main.js) et le carnet (carte et album, carnet.js) ; n'écrit rien.
-import { nbAlbum, nbPlanetes, nbReleves, tailleAlbum } from "./carnet.js";
 import { ECHECS, consigne, texteCritere } from "./niveau.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 
@@ -15,27 +14,40 @@ export const rang = (n) => { const L = NIVEAUX.filter((q) => q.galaxie === n.gal
 export function ouvrir(id) { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $(id).showModal(); }
 export const ouvert = () => !!document.querySelector('dialog[open]');
 
-// Sommaire : reprendre au premier niveau sans étoile, ou choisir un niveau, galaxie par galaxie.
-export function remplirSommaire(prog, choisir, voirAlbum) {
-  const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i);
-  $('m-continuer').textContent = NIVEAUX.some((n) => prog[n.id]) ? `Reprendre la route : ${NIVEAUX[suite].nom}` : 'Paré au décollage';
+// Un niveau s'ouvre quand le précédent est réussi (une étoile au moins). « ?tout » dans l'adresse ouvre tout,
+// pour nos tests : rien n'est écrit dans la progression.
+const TOUT = new URLSearchParams(location.search).has('tout');
+export const debloque = (prog, k) => TOUT || k === 0 || !!prog[NIVEAUX[k - 1].id];
+
+// Sommaire : un seul bouton en avant, reprendre au premier niveau sans étoile ; la liste des niveaux et l'album
+// sont derrière leurs boutons (main.js).
+export function remplirSommaire(prog, choisir) {
+  const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i), n = NIVEAUX[suite];
+  $('m-continuer').textContent = NIVEAUX.some((q) => prog[q.id]) ? `Reprendre : ${GALAXIES[n.galaxie].nom}, niveau ${rang(n)[0]}` : 'Paré au décollage';
   $('m-continuer').onclick = () => choisir(suite);
+}
+
+// Liste des niveaux, galaxie par galaxie. Un niveau verrouillé est grisé et inactif ; une galaxie pas encore
+// atteinte reste pliée, sans son nom.
+export function remplirNiveaux(prog, choisir) {
   const sections = GALAXIES.map((g, gi) => {
-    const L = NIVEAUX.map((n, k) => [n, k]).filter(([n]) => n.galaxie === gi);
-    const total = L.reduce((s, [n]) => s + (prog[n.id] || 0), 0), h = el('h3', '', g.nom), ol = el('ol');
+    const L = NIVEAUX.map((n, k) => [n, k]).filter(([n]) => n.galaxie === gi), s = el('section', 'toc');
+    if (!debloque(prog, L[0][1])) {
+      const h = el('h3', 'ferme', `Galaxie ${gi + 1}`); h.append(' ', el('span', 'note', 'verrouillée')); s.append(h); return s;
+    }
+    const total = L.reduce((t, [n]) => t + (prog[n.id] || 0), 0), h = el('h3', '', g.nom), ol = el('ol');
     h.append(' ', el('span', 'note', `${total}/${3 * L.length} ★`));
     for (const [n, k] of L) {
-      const e = prog[n.id] || 0, b = el('button', 'ligne'), li = el('li');
-      b.type = 'button'; b.onclick = () => choisir(k);
-      b.setAttribute('aria-label', `${n.nom} : ${e ? `${plural(e, 'étoile')} sur 3` : 'pas encore réussi'}`);
-      b.append(el('span', '', n.nom), el('span', 'points'), el('span', e ? 'etoiles' : 'etoiles vide', e ? '★'.repeat(e) + '☆'.repeat(3 - e) : '—'));
+      const e = prog[n.id] || 0, ok = debloque(prog, k), b = el('button', 'ligne'), li = el('li');
+      b.type = 'button'; b.disabled = !ok; b.onclick = () => choisir(k);
+      b.setAttribute('aria-label', `${n.nom} : ${!ok ? 'verrouillé' : e ? `${plural(e, 'étoile')} sur 3` : 'pas encore réussi'}`);
+      const fin = !ok ? el('span', 'vide', 'verrouillé') : el('span', e ? 'etoiles' : 'etoiles vide', e ? '★'.repeat(e) + '☆'.repeat(3 - e) : '—');
+      b.append(el('span', '', n.nom), el('span', 'points'), fin);
       li.append(b); ol.append(li);
     }
-    const carnet = el('p', 'note carnet', `Planètes visitées : ${nbReleves(gi)} sur ${nbPlanetes(gi)}.`), album = el('button', 'lien', `Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}`);
-    album.type = 'button'; album.onclick = () => voirAlbum(gi); carnet.append(' ', album);
-    const s = el('section', 'toc'); s.append(h, carnet, ol); return s;
+    s.append(h, ol); return s;
   });
-  $('m-galaxies').replaceChildren(...sections);
+  $('n-galaxies').replaceChildren(...sections);
 }
 
 // Les deux paliers d'étoiles d'un niveau, une ligne chacun.

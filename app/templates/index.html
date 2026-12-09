@@ -34,8 +34,20 @@
   <dialog class="menu" id="sommaire" aria-labelledby="m-titre">
     <h2 id="m-titre">Orbite</h2>
     <button class="btn btn-primary" id="m-continuer" type="button" autofocus></button>
-    <p><button class="lien" id="m-objets" type="button">Objets du ciel</button></p>
-    <div id="m-galaxies"></div>
+    <div class="btns">
+      <button class="btn" id="m-niveaux" type="button">Niveaux</button>
+      <button class="btn" id="m-album" type="button">Album</button>
+    </div>
+  </dialog>
+  <dialog class="menu" id="niveaux" aria-labelledby="n-titre">
+    <h2 id="n-titre">Niveaux</h2>
+    <div id="n-galaxies"></div>
+    <div class="btns"><button class="btn" id="n-retour" type="button">Retour</button></div>
+  </dialog>
+  <dialog class="menu" id="garde" aria-labelledby="g-titre">
+    <h2 id="g-titre">Album</h2>
+    <ul class="album garde" id="g-grille"></ul>
+    <div class="btns"><button class="btn" id="g-retour" type="button">Retour</button></div>
   </dialog>
   <dialog class="menu" id="depart" aria-labelledby="d-titre">
     <h2 id="d-titre"></h2>
@@ -47,7 +59,7 @@
     <h2 id="a-titre"></h2>
     <p class="visites" id="a-compte"></p>
     <ul class="album" id="a-grille"></ul>
-    <div class="btns"><button class="btn btn-primary" id="a-retour" type="button" autofocus>Sommaire</button></div>
+    <div class="btns"><button class="btn btn-primary" id="a-retour" type="button" autofocus>Retour</button></div>
   </dialog>
   <dialog class="menu rate" id="rate" aria-labelledby="r-titre">
     <h2 id="r-titre"></h2>

@@ -21,7 +21,7 @@ Demandés par gacarrere le 8 déc. :
   de « brume » (8 déc.)
 - [ ] [S] Échec « contrainte non respectée » : à ajouter avec la première contrainte qui fait perdre (planètes
   à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
-- [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
+- [x] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi (9 déc. : oui, `?tout` ouvre tout pour nos tests)
 - [ ] [S] Distinguer visuellement la planète de départ
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (« Coup de fouet », galaxie 2)

@@ -27,16 +27,30 @@ def test_page_sans_erreur(page):
 
 
 def test_menus(page):
-    """Entrée : le sommaire, avec tous les niveaux ; un niveau choisi ouvre sa fiche de départ ; « Commencer » la
-    ferme ; « Sommaire » rouvre le sommaire. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
+    """Entrée : le sommaire, trois boutons. « Niveaux » : seul le premier niveau est ouvert, les galaxies suivantes
+    sont pliées ; un niveau choisi ouvre sa fiche de départ. « Album » : la page de garde, une galaxie s'ouvre, une
+    autre pas encore. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
     assert page.locator("#sommaire").is_visible()
-    assert page.locator("#m-galaxies .ligne").count() == page.evaluate(
-        "async () => (await import('/static/js/orbite/niveaux.js')).NIVEAUX.length"
-    )
-    page.locator("#m-galaxies .ligne").nth(1).click()
+    assert page.locator("#m-continuer").inner_text() == "Paré au décollage"
+    page.locator("#m-niveaux").click()
+    lignes = page.locator("#n-galaxies .ligne")
+    assert lignes.count() == 9 and lignes.nth(0).is_enabled() and lignes.nth(1).is_disabled()
+    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["Galaxie 2 verrouillée", "Galaxie 3 verrouillée"]
+    page.locator("#n-retour").click()
+    page.locator("#m-album").click()
+    pages = page.locator("#g-grille .page")
+    assert pages.count() == 4 and pages.nth(0).is_enabled() and pages.nth(1).is_disabled()
+    pages.nth(0).click()
+    assert page.locator("#a-titre").inner_text() == "Le Berceau"
+    page.locator("#a-retour").click()
+    pages.nth(3).click()
+    assert page.locator("#a-titre").inner_text() == "Objets du ciel"
+    page.locator("#a-retour").click()
+    page.locator("#g-retour").click()
+    page.locator("#m-niveaux").click()
+    lignes.nth(0).click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
-    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 2"
-    assert page.locator("#d-but").inner_text() == "Faisons escale sur deux planètes."
+    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 1"
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
     page.locator("#d-partir").click()
     assert not page.locator("#depart").is_visible()
@@ -45,6 +59,17 @@ def test_menus(page):
     page.locator("#m-continuer").click()
     page.locator("#d-partir").click()
     assert page.errors == []
+
+
+def test_tout_deverrouiller(page):
+    """« ?tout » dans l'adresse : tous les niveaux et toutes les galaxies s'ouvrent, sans rien écrire."""
+    page.goto(page.url.split("?")[0] + "?tout")
+    page.locator("#m-niveaux").click()
+    lignes = page.locator("#n-galaxies .ligne")
+    n = page.evaluate("async () => (await import('/static/js/orbite/niveaux.js')).NIVEAUX.length")
+    assert lignes.count() == n and all(lignes.nth(k).is_enabled() for k in range(n))
+    assert page.evaluate("localStorage.getItem('orbite-progression')") is None
+    page.goto(page.url.split("?")[0])
 
 
 def test_tenir_puis_lacher_sur_l_orbite_de_depart(page):

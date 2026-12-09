@@ -2,10 +2,10 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { remplirAlbum, remplirObjets } from "./album.js";
+import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
 import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
-import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
+import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { T, habiller } from "./plume.js";
@@ -36,7 +36,12 @@ function demarrer() {
   }
   // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
   function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
-  function menu() { remplirSommaire(prog, presenter, (gi) => { remplirAlbum(gi, e.m.theme); ouvrir('album'); }); ouvrir('sommaire'); }
+  function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
+  const voir = (remplir) => { remplir(); ouvrir('album'); };
+  function garde() {
+    remplirGarde(e.m.theme, prog, (gi) => voir(() => remplirAlbum(gi, e.m.theme)), () => voir(() => remplirObjets(e.m.theme)));
+    ouvrir('garde');
+  }
   // À l'entrée : le sommaire, devant le premier niveau sans étoile (ou le premier si tout est fini).
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
@@ -87,8 +92,9 @@ function demarrer() {
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
   $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
-  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'a-retour']) $(id).addEventListener('click', menu);
-  $('m-objets').addEventListener('click', () => { remplirObjets(e.m.theme); ouvrir('album'); });
+  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'n-retour', 'g-retour']) $(id).addEventListener('click', menu);
+  $('m-niveaux').addEventListener('click', () => { remplirNiveaux(prog, presenter); ouvrir('niveaux'); });
+  for (const id of ['m-album', 'a-retour']) $(id).addEventListener('click', garde);
   $('d-partir').addEventListener('click', () => $('depart').close());
   $('r-reessayer').addEventListener('click', () => $('rate').close());
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).
