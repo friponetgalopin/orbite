@@ -2,7 +2,7 @@
 // du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nom en gris, sans rien d'autre.
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, caillou, corps, fissures, viseur } from "./atlas.js";
-import { OBJETS, dansAlbum, nbPlanetes, nbReleves, objets } from "./carnet.js";
+import { OBJETS, PROPRES, dansAlbum, nbPlanetes, nbReleves, objetVu, propres } from "./carnet.js";
 import { trouNoir } from "./gravite.js";
 import { creerMonde, planeteVers } from "./monde.js";
 import { GALAXIES } from "./niveaux.js";
@@ -12,6 +12,11 @@ import { bague, trou } from "./rendu.js";
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, texte = '') => { const x = document.createElement(tag); if (cls) x.className = cls; x.textContent = texte; return x; };
 const COTE = 112, R = 24; // vignette carrée, en px CSS ; rayon de la planète dessinée
+
+// La planche : une vignette et un nom par entrée, en gris ce qui manque.
+function planche(items) {
+  $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => { const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom)); return li; }));
+}
 
 // Une vignette : la planète ou l'objet s'il est dans l'album ; sinon un emplacement en pointillé, et le cadre de
 // visée pour une remarquable. objet : clé d'OBJETS (carnet.js), ou rien pour une planète.
@@ -45,7 +50,7 @@ export function remplirAlbum(gi, theme) {
     const eu = dansAlbum(gi, `famille-${f}`);
     items.push([vignette(f * 90 + 45, eu, false), nom, eu]);
   });
-  for (const k of objets(gi)) items.push([vignette(k === 'friable' ? 45 : 0, dansAlbum(gi, `objet-${k}`), false, k), OBJETS[k], dansAlbum(gi, `objet-${k}`)]);
+  for (const k of propres(gi)) items.push([vignette(45, dansAlbum(gi, `objet-${k}`), false, k), PROPRES[k], dansAlbum(gi, `objet-${k}`)]);
   const m = creerMonde(g.graine, {}, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
   for (const { nom, ou } of g.remarquables || []) {
     const p = planeteVers(m, ...ou), eu = dansAlbum(gi, nom);
@@ -54,7 +59,15 @@ export function remplirAlbum(gi, theme) {
   habiller(theme);
   $('a-titre').textContent = g.nom;
   $('a-compte').replaceChildren(el('b', '', nbReleves(gi)), ` planètes visitées sur ${nbPlanetes(gi)}`);
-  $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => {
-    const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom)); return li;
-  }));
+  planche(items);
+}
+
+// Objets du ciel (même dialog) : une page pour tout le jeu, aux couleurs du carnet de base, sans compteur.
+export function remplirObjets(theme) {
+  habiller();
+  const items = Object.entries(OBJETS).map(([k, nom]) => [vignette(0, objetVu(k), false, k), nom, objetVu(k)]);
+  habiller(theme);
+  $('a-titre').textContent = 'Objets du ciel';
+  $('a-compte').replaceChildren();
+  planche(items);
 }

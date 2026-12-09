@@ -2,8 +2,8 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { remplirAlbum } from "./album.js";
-import { accrocher, dansAlbum, nbAlbum, noterObjet, photographier, relever, tailleAlbum } from "./carnet.js";
+import { remplirAlbum, remplirObjets } from "./album.js";
+import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
@@ -88,6 +88,7 @@ function demarrer() {
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
   $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
   for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'a-retour']) $(id).addEventListener('click', menu);
+  $('m-objets').addEventListener('click', () => { remplirObjets(e.m.theme); ouvrir('album'); });
   $('d-partir').addEventListener('click', () => $('depart').close());
   $('r-reessayer').addEventListener('click', () => $('rate').close());
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).
@@ -148,7 +149,9 @@ function demarrer() {
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
     const gi = e.n.galaxie, album = (quoi) => { $('info').textContent = `Album : ${quoi} (${nbAlbum(gi)} sur ${tailleAlbum(gi)}).`; };
     for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
-    for (const k of e.objets.splice(0)) { const o = noterObjet(gi, k); if (o) album(o); }
+    for (const k of e.objets.splice(0)) { // objet du ciel (tout le jeu) ou trait propre à la galaxie (son album)
+      if (k in OBJETS) { const o = noterObjet(k); if (o) $('info').textContent = `Objets du ciel : ${o}.`; } else { const o = noterPropre(gi, k); if (o) album(o); }
+    }
     for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);

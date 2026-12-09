@@ -34,11 +34,13 @@ Format d'une entrée :
   les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
   `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
   `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
-- Objets dans l'album (gacarrere) : ce que la galaxie contient, chacun gagné par un geste — anneau (en franchir
-  un, toutes les galaxies), trou noir (passer à moins de 100 px de l'horizon, Gouffre), astéroïde (rebondir sur
-  un caillou, Carrière), planète fissurée (s'y accrocher, Carrière). Album : 7 entrées au Berceau, 8 au Gouffre,
-  9 à la Carrière. Entrées « objet-trou »… dans `orbite-carnet` ; `niveau.js` les signale dans `e.objets`
-  (`physique.js` retient le dernier corps heurté, `m.heurte`).
+- Objets du ciel (gacarrere) : une page à part, pour tout le jeu, ouverte par « Objets du ciel » sous le bouton
+  du sommaire (un trou noir reviendra dans d'autres galaxies : pas un par album). Anneau (en franchir un), trou
+  noir (passer à moins de 100 px de l'horizon), astéroïde (rebondir sur un caillou), gagnés une fois, où que ce
+  soit ; message « Objets du ciel : trou noir. ». La planète fissurée reste dans l'album de la Carrière, trait
+  propre à cette galaxie (gacarrere). Albums : 6 entrées au Berceau et au Gouffre, 7 à la Carrière. Données :
+  `orbite-carnet` gagne `objets: { tous: ["trou", …] }` ; « objet-friable » dans l'album de la Carrière ;
+  `niveau.js` signale les gestes dans `e.objets` (`physique.js` retient le dernier corps heurté, `m.heurte`).
 - Page album (gacarrere) : titre = nom de la galaxie seul (une page de garde viendra), pas de compte d'entrées ;
   le nombre de planètes visitées en grand (« 12 planètes visitées sur 46 ») ; au sommaire, « Planètes visitées : 3 sur 23 ».
 - Page album (`album.js`, dialog #album), ouverte par « Album : 2 sur 6 » sous chaque galaxie du sommaire : six

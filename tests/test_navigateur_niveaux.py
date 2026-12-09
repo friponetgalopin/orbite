@@ -229,13 +229,14 @@ def test_carnet_carte_et_album(page):
     )
     assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
     assert r["une"] == ["la Géante"] and r["deux"] == 1
-    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 7
+    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
     assert r["familles"] == [r["fam"], None, 1]
 
 
 def test_album_objets(page):
-    """Album : chaque objet de la galaxie entre par son geste (anneau franchi, trou noir frôlé, caillou heurté,
-    fissurée accrochée) ; une galaxie n'a dans l'album que les objets qu'elle contient."""
+    """Objets du ciel : chaque objet entre par son geste (anneau franchi, trou noir frôlé, caillou heurté,
+    fissurée accrochée) ; anneau, trou noir et astéroïde une fois pour tout le jeu, la fissurée dans l'album de la
+    Carrière."""
     r = run(
         page,
         NIV
@@ -245,8 +246,12 @@ def test_album_objets(page):
         const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
         const c = par('g3-1'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
         const f = par('g3-2'); partir(f); aller(f, f.m.planetes.find((p) => p.friable));
-        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, objets: [0, 1, 2].map(K.objets) };
+        localStorage.removeItem('orbite-carnet'); const premier = K.noterObjet('trou'), second = K.noterObjet('trou');
+        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, notes: [premier, second, K.objetVu('trou')],
+                 propres: [0, 1, 2].map(K.propres), tailles: [0, 1, 2].map(K.tailleAlbum) };
         """,
     )
     assert "anneau" in r["anneau"] and "trou" in r["trou"] and "caillou" in r["caillou"] and "friable" in r["friable"]
-    assert r["objets"] == [["anneau"], ["anneau", "trou"], ["anneau", "caillou", "friable"]]
+    assert (
+        r["notes"] == ["trou noir", None, True] and r["propres"] == [[], [], ["friable"]] and r["tailles"] == [6, 6, 7]
+    )
