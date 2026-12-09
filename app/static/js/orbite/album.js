@@ -73,8 +73,8 @@ export function remplirObjets(theme) {
   planche(items);
 }
 
-// Page de garde : une entrée par galaxie atteinte (planète à anneau aux couleurs de la galaxie, entrées de son
-// album, planètes visitées), un « ? » pour les autres, puis les objets du ciel. Ouvre la page choisie.
+// Page de garde : les objets du ciel en premier, puis une entrée par galaxie atteinte (planète à anneau aux couleurs de la galaxie, entrées de son
+// album, planètes visitées), un « ? » pour les autres. Ouvre la page choisie.
 export function remplirGarde(theme, prog, voirGalaxie, voirObjets) {
   const entree = (canvas, nom, lignes, ouvrir) => {
     const li = el('li', ouvrir ? '' : 'manque'), b = el('button', 'page'); b.type = 'button';
@@ -89,7 +89,7 @@ export function remplirGarde(theme, prog, voirGalaxie, voirObjets) {
   });
   habiller();
   const k = Object.keys(OBJETS), vus = k.filter(objetVu).length;
-  items.push(entree(vignette(0, true, false, 'anneau'), 'Objets du ciel', [`${vus} sur ${k.length}`], voirObjets));
+  items.unshift(entree(vignette(0, true, false, 'anneau'), 'Objets du ciel', [`${vus} sur ${k.length}`], voirObjets));
   habiller(theme);
   $('g-grille').replaceChildren(...items);
 }

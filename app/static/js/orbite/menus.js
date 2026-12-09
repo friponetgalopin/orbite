@@ -23,7 +23,8 @@ export const debloque = (prog, k) => TOUT || k === 0 || !!prog[NIVEAUX[k - 1].id
 // sont derrière leurs boutons (main.js).
 export function remplirSommaire(prog, choisir) {
   const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i), n = NIVEAUX[suite];
-  $('m-continuer').textContent = NIVEAUX.some((q) => prog[q.id]) ? `Reprendre : ${GALAXIES[n.galaxie].nom}, niveau ${rang(n)[0]}` : 'Paré au décollage';
+  const verbe = NIVEAUX.some((q) => prog[q.id]) ? 'Reprendre' : 'Paré au décollage';
+  $('m-continuer').replaceChildren(el('span', '', verbe), el('small', '', `${GALAXIES[n.galaxie].nom}, niveau ${rang(n)[0]}`));
   $('m-continuer').onclick = () => choisir(suite);
 }
 

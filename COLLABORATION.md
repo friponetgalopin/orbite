@@ -37,8 +37,8 @@ Format d'une entrée :
 - Menu de départ (gacarrere, option A) : trois boutons, « Paré au décollage » (ou « Reprendre : galaxie,
   niveau k »), « Niveaux », « Album ». Niveaux : un niveau s'ouvre quand le précédent a au moins une étoile ; un
   niveau verrouillé est un bouton inactif ; une galaxie pas atteinte est pliée, nom caché. `?tout` dans l'adresse
-  ouvre tout pour nos tests, sans rien écrire. Album : page de garde (une entrée par galaxie atteinte, « ? » pour
-  les autres, puis les objets du ciel), « Retour » d'une page y ramène. Rien de nouveau n'est stocké : la règle se
+  ouvre tout pour nos tests, sans rien écrire. Album : page de garde (objets du ciel en premier, puis une entrée par galaxie atteinte, « ? » pour
+  les autres), « Retour » d'une page y ramène. « Reprendre » en grand sur deux lignes (verbe, puis galaxie et niveau), Niveaux et Album à moitié chacun dessous. Rien de nouveau n'est stocké : la règle se
   calcule sur `orbite-progression` (`debloque` dans menus.js).
 - Objets du ciel (gacarrere) : une page à part, pour tout le jeu, ouverte par « Objets du ciel » sous le bouton
   du sommaire (un trou noir reviendra dans d'autres galaxies : pas un par album). Anneau (en franchir un), trou

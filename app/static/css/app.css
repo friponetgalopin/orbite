@@ -180,8 +180,10 @@
     & .btn-primary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
   }
   #sommaire h2 { font-size: var(--step-3); }
-  #m-continuer { justify-self: start; }
-  #sommaire .btns { justify-content: flex-start; }
+  /* Départ : « Reprendre » en grand sur toute la largeur, les deux autres à moitié chacun en dessous. */
+  #m-continuer { display: grid; gap: 0.2em; min-height: 4.5rem; min-width: 0; font-size: var(--step-1); font-weight: 600; & small { font-size: var(--step--1); font-weight: 400; opacity: 0.8; } }
+  #sommaire .btns .btn { min-width: 0; }
+  #sommaire .btns { display: grid; grid-template-columns: 1fr 1fr; }
   /* Table des matières : nom, points de conduite, étoiles. */
   .toc {
     & h3 { font-size: var(--step--1); color: var(--color-ink); border-bottom: 1px solid var(--color-line); padding-bottom: var(--space-1); margin-top: var(--space-2); }
