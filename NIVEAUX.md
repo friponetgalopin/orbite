@@ -13,7 +13,8 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
 - Une nouveauté change ce qu'on fait sur le chemin (dévier, frôler, rebondir, se fermer une route), pas un
   nouveau mode de jeu par niveau (collecte, course, golf… ont été écartés).
 - Une galaxie a sa carte fixe (graine, rayon), partagée par tous ses niveaux, pour que le joueur la connaisse ;
-  et son identité visuelle (thème de `niveaux.js`), choisie avec l'autre agent.
+  et son identité visuelle (thème de `niveaux.js`), choisie avec l'autre agent, à partir des planches validées de
+  [docs/galaxies/](docs/galaxies/README.md).
 
 ## Les règles d'un niveau
 
