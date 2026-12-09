@@ -176,10 +176,11 @@ async (P) => {
   // qu'une autre planète que la dernière est la plus proche et qu'il en est près (< 6 R) ou s'en éloigne, et
   // lâche à un instant au hasard du tour ; au plus 8 sauts ou 25 s. Son taux de réussite mesure la facilité :
   // un niveau du début peut dépasser 30 %, un niveau de fin rester à quelques %. À 0 %, la faisabilité n'est
-  // plus mesurée par ce joueur : la vérifier autrement.
-  lignes.push('', `— Niveaux (joueur au hasard, ${ESSAIS} essais par niveau : réussite, sauts médians des réussites) —`);
+  // plus mesurée par ce joueur : la vérifier autrement. « d'un lancer » : réussites sans aucun lâcher (rares hors
+  // du berceau) ; « 3★ » : réussites à 3 étoiles, et la meilleure mesure du critère (NIVEAUX.md, « Vérifier »).
+  lignes.push('', `— Niveaux (joueur au hasard, ${ESSAIS} essais par niveau : réussite, sauts médians, d'un lancer, 3★, meilleure mesure) —`);
   for (let i = 0; i < P.NIVEAUX.length; i++) {
-    const n = P.NIVEAUX[i], sauts = [];
+    const n = P.NIVEAUX[i], sauts = [], mesures = []; let direct = 0, trois = 0;
     for (let k = 0; k < ESSAIS; k++) {
       const e = P.lancerNiveau(i), m = e.m, max = m.forceMax ?? P.DECOLLAGE.vmax;
       const a = hasard() * 2 * Math.PI, f = 100 + hasard() * (max - 100);
@@ -196,12 +197,16 @@ async (P) => {
         const r = P.distance(m, q2), vr = ((m.joueur.x - q2.x) * m.joueur.vx + (m.joueur.y - q2.y) * m.joueur.vy) / r;
         if (r / q2.R < 6 || vr > 0) P.appuyer(m);
       }
-      if (e.fin && e.fin.reussi) sauts.push(e.fin.sauts);
+      if (e.fin && e.fin.reussi) {
+        sauts.push(e.fin.sauts); mesures.push(e.fin.mesure);
+        if (e.fin.sauts === 1) direct++;
+        if (e.fin.etoiles === 3) trois++;
+      }
     }
     sauts.sort((x, y) => x - y);
     const taux = Math.round((100 * sauts.length) / ESSAIS);
     lignes.push(`${String(i + 1).padStart(2)}. ${n.nom.padEnd(22)} ${n.objectif.type.padEnd(9)} réussite ${String(taux).padStart(3)} %`
-      + (sauts.length ? ` · ${q(sauts, 0.5)} sauts (étoiles : ${n.etoiles.join(' ')})` : ' · à vérifier : aucune réussite'));
+      + (sauts.length ? ` · ${q(sauts, 0.5)} sauts · d'un lancer ${direct} · 3★ ${trois} · meilleure ${P.texteCritere(n.etoiles[0], P.CRITERES[n.etoiles[0]].plus ? Math.max(...mesures) : Math.min(...mesures), false)} (étoiles : ${n.etoiles.join(' ')})` : ' · à vérifier : aucune réussite'));
   }
   return lignes;
 }
