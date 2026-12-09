@@ -90,6 +90,6 @@ export const NIVEAUX = [
     etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
   { id: 'g3-5', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
     etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // un amas devant elle
-  { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 8, 14],
+  { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
 ];

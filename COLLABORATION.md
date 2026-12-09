@@ -26,7 +26,8 @@ Format d'une entrée :
   sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
   sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
 - Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
-  (0 à 4 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties.
+  (0 à 8 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties, refaites après le passage de
+  `loin` à 0,25.
 
 ## 2026-12-09 — Vitesse moins variable sur l'orbite : `loin` 0,5 → 0,25 (gacarrere + Claude)
 
