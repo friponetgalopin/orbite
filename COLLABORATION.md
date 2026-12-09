@@ -17,6 +17,15 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
+
+- Fait : une planète friable lâchée perd sa gravité, puis éclate en 5 à 8 cailloux d'amas sur 2 fois son rayon dès
+  que le joueur s'en est assez éloigné (jamais sur lui). Un éclat de traits rouges dure un quart de seconde.
+  L'éboulis sur place est retiré. Données : `niveau.js` (`e.eclats`, `eclater`) ajoute les cailloux à
+  `m.cailloux` ; `monde.js` retire la planète éclatée des planètes actives ; rien n'est enregistré.
+- Décision : cailloux posés directement à leur place, sans animation de vol (plus simple, rebonds sur obstacles
+  fixes inchangés) ; l'éclat seul marque le moment.
+
 ## 2026-12-09 — Règles de conception des galaxies (gacarrere + Claude)
 
 - Décision : les galaxies 2 et 3 ressemblaient trop à de la formation, et la 3 à un enchaînement de tâches
