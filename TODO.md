@@ -23,8 +23,6 @@ Demandés par gacarrere le 8 déc. :
   à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
 - [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
 - [ ] [S] Distinguer visuellement la planète de départ
-- [ ] [XS] « Coup de fouet » : seuils d'étoiles de vitesse (1 600 / 1 350 px/s) hors d'atteinte depuis `loin` = 0,25
-  (chercheur de vitesse au banc : max 1 089 px/s) ; à recaler en jouant (origine : 9 déc.)
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (« Coup de fouet », galaxie 2)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
