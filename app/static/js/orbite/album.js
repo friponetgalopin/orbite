@@ -2,7 +2,7 @@
 // du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nom en gris, sans rien d'autre.
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, caillou, corps, fissures, viseur } from "./atlas.js";
-import { OBJETS, dansAlbum, nbAlbum, nbPlanetes, nbReleves, objets, tailleAlbum } from "./carnet.js";
+import { OBJETS, dansAlbum, nbPlanetes, nbReleves, objets } from "./carnet.js";
 import { trouNoir } from "./gravite.js";
 import { creerMonde, planeteVers } from "./monde.js";
 import { GALAXIES } from "./niveaux.js";
@@ -52,8 +52,8 @@ export function remplirAlbum(gi, theme) {
     items.push([vignette(p.teinte, eu, !eu), nom, eu]);
   }
   habiller(theme);
-  $('a-titre').textContent = `Album : ${g.nom}`;
-  $('a-compte').textContent = `${nbAlbum(gi)} entrées sur ${tailleAlbum(gi)}. Planètes visitées : ${nbReleves(gi)} sur ${nbPlanetes(gi)}.`;
+  $('a-titre').textContent = g.nom;
+  $('a-compte').replaceChildren(el('b', '', nbReleves(gi)), ` planètes visitées sur ${nbPlanetes(gi)}`);
   $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => {
     const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom)); return li;
   }));
