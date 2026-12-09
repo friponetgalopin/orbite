@@ -12,6 +12,7 @@ l'une construit un prototype, la suivante l'autre personne l'utilise et écrit s
 | [TODO.md](TODO.md) | la liste cochable, du bug à la piste long terme, avec une taille XS à XL | ajouter ce que tu repères, cocher ce qui est fait et en ligne |
 | [COLLABORATION.md](COLLABORATION.md) | le journal : ce qui a été fait et décidé, et pourquoi | le lire en début de session ; ajouter une entrée en fin de session ; ne pas rouvrir une décision qui y figure sans raison nouvelle |
 | [NIVEAUX.md](NIVEAUX.md) | concevoir, vérifier et documenter une galaxie et ses niveaux | le lire avant de proposer ou de coder un niveau |
+| [docs/galaxies/](docs/galaxies/README.md) | les planches validées des 8 thèmes de galaxie (I à III en jeu, IV à VIII à faire) | les regarder avant de créer ou d'habiller une galaxie |
 | [REVIEW.md](REVIEW.md) | les retours d'utilisation de la semaine de revue | transformer chaque retour en ligne de TODO.md, puis le cocher |
 
 ## Conversation

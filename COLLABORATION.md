@@ -33,6 +33,13 @@ Format d'une entrée :
   2 808 en recherche ciblée (une accroche au plus) ; à deux, 11 solutions sur 2 808, par plusieurs routes, la
   meilleure en 4,5 s.
 
+## 2026-12-09 — Planches des thèmes de galaxie dans le dépôt (gacarrere + Claude)
+
+- Fait : les deux planches des 8 thèmes validées le 8 déc. (I à III en jeu, IV à VIII à faire) sont dans
+  `docs/galaxies/`, avec les règles du thème, les couleurs d'accent, les planètes, les vaisseaux et la mécanique
+  envisagée de chaque galaxie. Référencées dans CLAUDE.md et NIVEAUX.md.
+- Pourquoi : qu'un autre agent qui crée ou habille une galaxie parte de ce qui a été validé, pas de zéro.
+
 ## 2026-12-09 — Galaxie 3 refaite : six niveaux courts (gacarrere + Claude)
 
 - Fait : les cinq expéditions (jusqu'à 7 étapes) sont remplacées par six niveaux d'une étape : Le Mur (cible
