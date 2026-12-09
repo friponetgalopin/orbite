@@ -34,6 +34,11 @@ Format d'une entrée :
   les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
   `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
   `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
+- Passage de galaxie (gacarrere) : après le dernier niveau d'une galaxie, « Galaxie suivante » charge le premier
+  niveau de la nouvelle (son papier apparaît derrière) et ouvre un écran : étoiles de la galaxie quittée, le trajet
+  dessiné une fois en 1,8 s (route au stylo rouge qui passe à l'encre derrière le vaisseau de la nouvelle galaxie,
+  immobile si mouvement réduit), « Galaxie 2 » puis son nom en grand, une phrase d'accroche (`accroche` dans
+  GALAXIES, niveaux.js), et « Entrer dans le Gouffre » qui ouvre la fiche de départ. passage.js ; rien de stocké.
 - Menu de départ (gacarrere, option A) : trois boutons, « Paré au décollage » (ou « Reprendre : galaxie,
   niveau k »), « Niveaux », « Album ». Niveaux : un niveau s'ouvre quand le précédent a au moins une étoile ; un
   niveau verrouillé est un bouton inactif ; une galaxie pas atteinte est pliée, nom caché. `?tout` dans l'adresse

@@ -212,6 +212,11 @@
     & .manque b { color: var(--color-mute); }
     @media (max-width: 30rem) { grid-template-columns: repeat(2, 1fr); }
   }
+  /* Passage de galaxie : le trajet dessiné, puis le nom de la nouvelle galaxie en grand. */
+  .passage {
+    & canvas { width: 100%; height: 9rem; }
+    & h2 { font-size: var(--step-3); }
+  }
   /* Page de garde de l'album : chaque entrée est un bouton qui ouvre sa page. */
   .garde {
     grid-template-columns: repeat(2, 1fr);

@@ -3,6 +3,7 @@
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
+import { passage } from "./passage.js";
 import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
@@ -91,7 +92,12 @@ function demarrer() {
     $('f-suivant').focus();
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
-  $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
+  // Niveau suivant ; à la fin d'une galaxie, l'écran de passage d'abord, devant la nouvelle galaxie déjà chargée.
+  $('f-suivant').addEventListener('click', () => {
+    const k = (e.i + 1) % NIVEAUX.length;
+    if (k && NIVEAUX[k].galaxie !== e.n.galaxie) { jouer(k); passage(k, prog, () => { remplirDepart(e.n); ouvrir('depart'); }); }
+    else presenter(k);
+  });
   for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'n-retour', 'g-retour']) $(id).addEventListener('click', menu);
   $('m-niveaux').addEventListener('click', () => { remplirNiveaux(prog, presenter); ouvrir('niveaux'); });
   for (const id of ['m-album', 'a-retour']) $(id).addEventListener('click', garde);

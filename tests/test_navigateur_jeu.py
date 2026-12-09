@@ -72,6 +72,23 @@ def test_tout_deverrouiller(page):
     page.goto(page.url.split("?")[0])
 
 
+def test_passage_de_galaxie(page):
+    """Passage vers le Gouffre : étoiles de la galaxie quittée, nom de la nouvelle, et le bouton fait ce qu'on lui
+    a donné."""
+    r = page.evaluate("""async () => {
+      const { passage } = await import('/static/js/orbite/passage.js');
+      const { NIVEAUX } = await import('/static/js/orbite/niveaux.js');
+      const i = NIVEAUX.findIndex((n) => n.galaxie === 1); let entre = false;
+      passage(i, { 'g1-1': 3, 'g1-13': 2 }, () => { entre = true; });
+      const t = (id) => document.getElementById(id).textContent;
+      const lu = [t('p-fait'), t('p-nom'), t('p-entrer'), document.getElementById('passage').open];
+      document.getElementById('p-entrer').click(); document.getElementById('passage').close();
+      return [...lu, entre];
+    }""")
+    assert r == ["Galaxie 1 terminée : 5/27 ★", "Le Gouffre", "Entrer dans le Gouffre", True, True]
+    assert page.errors == []
+
+
 def test_tenir_puis_lacher_sur_l_orbite_de_depart(page):
     """Chiffres du journal (3 déc.) : depuis l'orbite de départ, 188 px/s, 298 sur le cercle tenu, 221 une fois sorti."""
     depart, info = run(
