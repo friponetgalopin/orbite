@@ -82,6 +82,7 @@ export function texteCiel(m, vue, ecran, W, H) {
 
 // ---- Planètes : quatre familles, toujours la même pour une planète (d'après sa teinte) ----
 export const famille = (p) => Math.floor(p.teinte / 90); // 0 simple, 1 à anneau, 2 géante à bandes, 3 cratérisée
+export const FAMILLES = ['planète lisse', 'planète à anneau', 'géante à bandes', 'planète cratérisée'];
 
 // Demi-anneau incliné : la moitié arrière (de π à 2π) se dessine avant la planète, l'autre après.
 export function anneau(p, de, a, w = 2) {

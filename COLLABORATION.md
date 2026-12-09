@@ -20,19 +20,22 @@ Format d'une entrée :
 ## 2026-12-09 — Carte et album, première version (gacarrere + Claude, branche claude/collection-planetes)
 
 - Fait, côté joueur : chaque planète où l'on s'est accroché reçoit un fanion, gardé d'un niveau à l'autre dans
-  la galaxie (la planète de départ d'office). Trois planètes remarquables par galaxie portent leur nom au lieu
-  d'un numéro de catalogue et un cadre de visée au crayon ; passer à moins de 4 rayons les photographie (« Photographiée
-  pour l'album : la Géante (2 sur 3) »), le cadre disparaît. Le sommaire dit, sous chaque galaxie : « Carte : 3
-  planètes relevées sur 23. Album : 1 photo sur 3. » Réinitialiser efface aussi la carte et l'album.
-- Remarquables : Berceau — la Géante, la Naine du bord, la Lointaine ; Gouffre — la Funambule (au ras d'un trou
-  noir), la Cachée, la Géante ; Carrière — l'Emmurée (derrière le mur), la Géante, la Fêlée (fissurée, au bord).
+  la galaxie (la planète de départ d'office). L'album d'une galaxie a 6 entrées : une planète de chaque famille
+  (lisse, à anneau, géante à bandes, cratérisée), gagnée à la première accroche sur une planète de cette famille,
+  et deux planètes remarquables, nommées et entourées d'un cadre de visée au crayon, photographiées en passant à
+  moins de 4 rayons. Message en bas : « Album : géante à bandes (3 sur 6). » Le sommaire dit, sous chaque
+  galaxie : « Carte : 3 planètes relevées sur 23. Album : 2 sur 6. » Réinitialiser efface aussi carte et album.
+- Décision (gacarrere) : dans l'album, une version de chaque planète de la galaxie, et une ou deux remarquables au
+  plus, loin des objectifs des niveaux. Retenu : plus de 1 000 px de toute cible et de tout anneau. Berceau — la
+  Géante (1127, 937), la Naine du bord (−603, 1926) ; Gouffre — la Géante (−2398, −656), la Sentinelle (27,
+  2928) ; Carrière — la Vigie (738, −2844), la Solitaire (441, 2751).
 - Données : nouvelle clé localStorage `orbite-carnet` { releves: { galaxie: ["x,y", …] }, album: { galaxie:
-  [nom, …] } } ; une planète est repérée par sa position arrondie (la graine donne toujours les mêmes).
-  `niveaux.js` (`remarquables` par galaxie) → `niveau.js` (repère les remarquables, note accroches et photos
-  dans `e.accrochees` / `e.photos`, PHOTO = 4 rayons) → `main.js` (les vide dans `carnet.js`, qui écrit
-  localStorage) → `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
-- Pas fait : un dessin propre à chaque remarquable, une page « album » qui les montre, les planètes de départ à
-  débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
+  ["famille-2", "la Géante", …] } } ; une planète est repérée par sa position arrondie (la graine donne toujours
+  les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
+  `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
+  `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
+- Pas fait : un dessin propre aux remarquables, une page « album » qui montre les entrées, les planètes de départ
+  à débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
 
 ## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
 

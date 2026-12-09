@@ -206,8 +206,9 @@ def test_carriere_amas_friables_etapes(page):
 
 
 def test_carnet_carte_et_album(page):
-    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; on compte toutes les planètes de la
-    galaxie ; passer à moins de PHOTO rayons d'une remarquable la photographie, une seule fois par niveau."""
+    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; sa famille entre une fois dans
+    l'album ; on compte toutes les planètes de la galaxie ; passer à moins de PHOTO rayons d'une remarquable la
+    photographie, une seule fois par niveau."""
     r = run(
         page,
         NIV
@@ -215,14 +216,18 @@ def test_carnet_carte_et_album(page):
         const K = await import('/static/js/orbite/carnet.js');
         const e = P.lancerNiveau(0); partir(e); const q = e.m.planetes.find((p) => !p.trou && p !== e.m.p0);
         aller(e, q); const accroche = e.accrochees.includes(q);
+        localStorage.removeItem('orbite-carnet'); const A = await import('/static/js/orbite/atlas.js');
+        const meme = e.m.planetes.find((p) => !p.trou && p !== q && A.famille(p) === A.famille(q));
+        const familles = [K.accrocher(9, q), K.accrocher(9, meme), K.nbAlbum(9)];
         const nouveau = [K.relever(0, q), K.relever(0, q)], garde = JSON.parse(localStorage.getItem('orbite-carnet')).releves[0];
         const g = P.lancerNiveau(0), rq = g.remarquables[0]; partir(g);
         const passe = () => { Object.assign(g.m.joueur, { x: rq.x, y: rq.y - (P.PHOTO - 0.5) * rq.R, vx: 1, vy: 0 }); suivre(g, DT); };
         passe(); const une = g.photos.map((p) => p.remarquable); passe();
-        return { accroche, nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
+        return { accroche, familles, fam: A.FAMILLES[A.famille(q)], taille: K.tailleAlbum(0), nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
                  une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable) };
         """,
     )
     assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
     assert r["une"] == ["la Géante"] and r["deux"] == 1
-    assert r["noms"] == ["la Géante", "la Naine du bord", "la Lointaine"]
+    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
+    assert r["familles"] == [r["fam"], None, 1]

@@ -2,7 +2,7 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
-import { nbPhotos, photographiee, photographier, relever } from "./carnet.js";
+import { accrocher, nbAlbum, photographiee, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
@@ -145,8 +145,9 @@ function demarrer() {
     if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
-    for (const p of e.accrochees.splice(0)) relever(e.n.galaxie, p);
-    for (const p of e.photos.splice(0)) if (photographier(e.n.galaxie, p.remarquable)) $('info').textContent = `Photographiée pour l'album : ${p.remarquable} (${nbPhotos(e.n.galaxie)} sur ${e.remarquables.length}).`;
+    const gi = e.n.galaxie, album = (quoi) => { $('info').textContent = `Album : ${quoi} (${nbAlbum(gi)} sur ${tailleAlbum(gi)}).`; };
+    for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
+    for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }

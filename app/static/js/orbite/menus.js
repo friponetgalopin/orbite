@@ -1,7 +1,7 @@
 // Menus du jeu, dans des <dialog> (index.html) ouverts en modal : le jeu derrière est inerte et en pause
 // (main.js). Sommaire à l'entrée, fiche de départ d'un niveau, niveau raté et pourquoi. Lit la progression
 // (étoiles par id de niveau, gardée par main.js) et le carnet (carte et album, carnet.js) ; n'écrit rien.
-import { nbPhotos, nbPlanetes, nbReleves } from "./carnet.js";
+import { nbAlbum, nbPlanetes, nbReleves, tailleAlbum } from "./carnet.js";
 import { ECHECS, consigne, texteCritere } from "./niveau.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 
@@ -31,8 +31,7 @@ export function remplirSommaire(prog, choisir) {
       b.append(el('span', '', n.nom), el('span', 'points'), el('span', e ? 'etoiles' : 'etoiles vide', e ? '★'.repeat(e) + '☆'.repeat(3 - e) : '—'));
       li.append(b); ol.append(li);
     }
-    const nr = g.remarquables ? g.remarquables.length : 0;
-    const carnet = el('p', 'note', `Carte : ${nbReleves(gi)} planètes relevées sur ${nbPlanetes(gi)}${nr ? `. Album : ${nbPhotos(gi)} photo${nbPhotos(gi) > 1 ? 's' : ''} sur ${nr}` : ''}.`);
+    const carnet = el('p', 'note', `Carte : ${nbReleves(gi)} planètes relevées sur ${nbPlanetes(gi)}. Album : ${nbAlbum(gi)} sur ${tailleAlbum(gi)}.`);
     const s = el('section', 'toc'); s.append(h, carnet, ol); return s;
   });
   $('m-galaxies').replaceChildren(...sections);
