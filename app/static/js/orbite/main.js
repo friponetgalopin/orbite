@@ -2,6 +2,7 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
+import { nbPhotos, photographiee, photographier, relever } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
@@ -24,6 +25,8 @@ function demarrer() {
   const AIDE_DECOLLAGE = "Paré au décollage : tirer, puis relâcher.";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
+    relever(e.n.galaxie, e.m.p0); // carnet : la planète de départ est relevée d'office
+    for (const p of e.remarquables) p.vue = photographiee(e.n.galaxie, p.remarquable);
     habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
     $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
@@ -127,7 +130,7 @@ function demarrer() {
 
   $('s-raz').addEventListener('click', () => {
     if (!confirm('Effacer les étoiles de tous les niveaux ?')) return;
-    try { localStorage.removeItem('orbite-progression'); localStorage.removeItem('orbite-bac-cfg6'); } catch {}
+    try { localStorage.removeItem('orbite-progression'); localStorage.removeItem('orbite-bac-cfg6'); localStorage.removeItem('orbite-carnet'); } catch {}
     location.reload();
   });
 
@@ -142,6 +145,8 @@ function demarrer() {
     if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
+    for (const p of e.accrochees.splice(0)) relever(e.n.galaxie, p);
+    for (const p of e.photos.splice(0)) if (photographier(e.n.galaxie, p.remarquable)) $('info').textContent = `Photographiée pour l'album : ${p.remarquable} (${nbPhotos(e.n.galaxie)} sur ${e.remarquables.length}).`;
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }

@@ -1,8 +1,9 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, caillou, corps, dessinerCiel, eboulis, famille, fissures, lune, texteCiel, vaisseau } from "./atlas.js";
-import { INCL } from "./niveau.js";
+import { anneau, caillou, corps, dessinerCiel, eboulis, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
+import { releve } from "./carnet.js";
+import { INCL, PHOTO } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
 import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
@@ -12,7 +13,7 @@ import { diametre, kms, ua } from "./unites.js";
 const FRAIS = 1.2, OUBLI = 4.5;
 const pale = (age) => Math.max(0, Math.min(1, 1 - (age - FRAIS) / (OUBLI - FRAIS)));
 const deg = (a) => Math.round(Math.abs((((a * 180) / Math.PI + 540) % 360) - 180));
-const nom = (m, p) => (p === m.p0 ? 'départ' : `${'ABCDEFGHKLMNPRSTVW'[p.teinte % 18]}-${((Math.round(p.x * 7 + p.y * 13) % 89) + 89) % 89 + 10}`);
+const nom = (m, p) => (p.remarquable || (p === m.p0 ? 'départ' : `${'ABCDEFGHKLMNPRSTVW'[p.teinte % 18]}-${((Math.round(p.x * 7 + p.y * 13) % 89) + 89) % 89 + 10}`));
 
 // À appeler à chaque image (main.js) : trace datée, un repère toutes les 0,25 s, oubli des plus vieux.
 export function noterTrace(v, dt) {
@@ -79,6 +80,8 @@ export function dessiner(v) {
     if (p.friable) fissures(p);
     if (lunes) lune(p, now, true);
     if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
+    if (e && releve(e.n.galaxie, p)) fanion(p);
+    if (p.remarquable && !p.vue) viseur(p, PHOTO);
     if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
     ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
     if (p !== cible) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }

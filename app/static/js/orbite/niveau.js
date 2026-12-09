@@ -6,6 +6,9 @@
 //   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
 //   etapes   : une suite d'objectifs des types ci-dessus, enchaînés en vol : l'étape réussie, la suivante
 //              s'allume, sans menu. Rater, c'est recommencer le niveau au début.
+// Planètes remarquables (galaxie) : photographiées en passant à moins de PHOTO rayons ; main.js les garde dans
+// l'album (carnet.js), comme toutes les planètes où l'on s'accroche (e.nouvelles), sur la carte.
+export const PHOTO = 4;
 // Planètes friables (galaxie) : une accroche, puis elles s'effondrent au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
 import { amas, trouNoir } from "./gravite.js";
@@ -65,12 +68,14 @@ export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
   const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)), (g.amas || []).flatMap(amas));
   for (const [x, y] of g.friables || []) planeteVers(m, x, y).friable = true;
+  const remarquables = (g.remarquables || []).map(({ nom, ou }) => { const p = planeteVers(m, ...ou); p.remarquable = nom; return p; });
   poser(m);
   m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
   const e = { i, n, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,
-    message: '', etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0 };
+    message: '', etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0,
+    remarquables, accrochees: [], photos: [] }; // accrochees, photos : à lire et vider par main.js
   return charger(e, e.etapes[0]);
 }
 // Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
@@ -96,6 +101,7 @@ function texteEtape(e, o) {
 function accroche(e, p) {
   const m = e.m, o = e.o;
   if (p !== m.p0 && !p.trou) e.visitees.add(p);
+  e.accrochees.push(p);
   if (o.type === 'cible' && p === e.cible) {
     const d = Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y);
     if (!o.distance || d <= o.distance) { e.precision = d; return true; }
@@ -111,6 +117,7 @@ export function suivreNiveau(e, dt) {
   const v = vitesse(m);
   e.temps += dt; e.vmax = Math.max(e.vmax, v); e.vmin = Math.min(e.vmin, v);
   e.dehors = Math.hypot(m.joueur.x, m.joueur.y) > e.g.rayon ? e.dehors + dt : 0;
+  for (const p of e.remarquables) if (!p.vue && Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) < PHOTO * p.R) { p.vue = true; e.photos.push(p); }
   for (const t of m.trous) e.frole = Math.min(e.frole, Math.hypot(m.joueur.x - t.x, m.joueur.y - t.y) - t.horizon);
   let reussi = false;
   if (m.prise !== e.prise) { // une accroche, un lâcher (ou une orbite cassée, qui compte comme un lâcher)

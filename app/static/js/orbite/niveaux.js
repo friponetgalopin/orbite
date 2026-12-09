@@ -8,14 +8,18 @@
 // l'écran) tourne son grand axe : on y entre le mieux en le traversant, il choisit donc d'où l'on arrive. Avec une
 // vitesse minimale, c'est une porte de vitesse.
 // raccourci : seuils d'étoiles calés sur des lancers simulés (8 déc.), à régler en jouant (TODO.md).
+// Planètes remarquables { nom, ou: [x, y] } : la plus proche du point ; on les photographie en passant tout près
+// (PHOTO dans niveau.js), pour l'album (carnet.js).
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
 // planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
-  { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {} },
+  { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
+    remarquables: [{ nom: 'la Géante', ou: [907, -368] }, { nom: 'la Naine du bord', ou: [346, -1944] }, { nom: 'la Lointaine', ou: [-1836, 54] }] },
   // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
   { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
+    remarquables: [{ nom: 'la Funambule', ou: [-1277, -83] }, { nom: 'la Cachée', ou: [-1188, -1598] }, { nom: 'la Géante', ou: [2464, -502] }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
       plis: true, lunes: true, doubles: true, etirees: true,
       formules: ['r_s = 2GM/c²', 'horizon : ne pas franchir', 'Φ = −μ / r', 'fronde : Δv ≈ 2u', "fronde, pas d'accroche",
@@ -25,6 +29,7 @@ export const GALAXIES = [
   // Carrière (graine 3) : des amas d'astéroïdes [x, y, rayon, nombre de cailloux] et des planètes friables [x, y]
   // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
   { nom: 'La Carrière', graine: 3, rayon: 3200,
+    remarquables: [{ nom: "l'Emmurée", ou: [1877, 344] }, { nom: 'la Géante', ou: [1847, -852] }, { nom: 'la Fêlée', ou: [3154, -46] }],
     amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
       [1500, 2100, 220, 30], [2200, -1300, 220, 30]],
     friables: [[-1133, 83], [-1594, -310], [-1586, -843], [2375, 438], [2457, 738], [2542, 1189], [2933, 444], [3154, -46], [2595, -528]],

@@ -32,14 +32,15 @@ Demandés par gacarrere le 8 déc. :
 - [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche
   automatique, qui ne sait faire qu'une accroche) et « Derrière les trous » ; la consigne
   d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
-- [ ] [S] Rendre les planètes visitées plus visibles, et garder ce marqueur d'un niveau à l'autre dans une même
-  galaxie (à trancher : le garder ou non)
-- [ ] [M] Carte de chaque galaxie au menu (décidé avec gacarrere le 8 déc.) : toutes les planètes où l'on
-  s'est accroché, comptées sans rien demander de plus (« 14 sur 23 »)
+- [x] [S] Planètes visitées plus visibles et gardées d'un niveau à l'autre : un fanion (9 déc., branche collection)
+- [x] [M] Carte de chaque galaxie au menu : planètes relevées comptées (« 3 sur 23 ») (9 déc., branche collection)
+- [ ] [M] Carte dessinée de chaque galaxie au menu, avec ses fanions (aujourd'hui seulement le compte)
 - [ ] [L] Album (décidé avec gacarrere le 8 déc.) : pas toutes les planètes, seulement 3 à 5 planètes
   remarquables par galaxie, avec un dessin à elles (géante à anneaux, jumelles, planète au ras d'un trou noir,
   naine au bord…) ; on les photographie en passant à moins de X, ce qui peut servir d'objectif de niveau
-  (« photographie la géante »). Plus les planètes de départ à débloquer
+  (« photographie la géante »). Plus les planètes de départ à débloquer. Fait le 9 déc. (branche collection) :
+  3 remarquables par galaxie, photo à moins de 4 R, compte au sommaire. Reste : leurs dessins, une page album,
+  les départs à débloquer, un niveau « photographie la… »
 - [ ] [M] Mode « sans objectif » dans chaque galaxie, pour la parcourir librement
 - [x] [M] Identité visuelle de chaque galaxie : thème « Le Gouffre » en jeu pour la galaxie 2 (objet `theme` de niveaux.js)
 - [ ] [S] Jouer la galaxie 3 : faisabilité des expéditions et seuils d'étoiles (à l'estime, 8 déc.)

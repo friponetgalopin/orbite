@@ -203,3 +203,26 @@ def test_carriere_amas_friables_etapes(page):
         r["but"].startswith("Traversée de la Carrière")
         and r["message"] == "Étape 1 réussie. Franchissons l'anneau, au ras des astéroïdes."
     )
+
+
+def test_carnet_carte_et_album(page):
+    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; on compte toutes les planètes de la
+    galaxie ; passer à moins de PHOTO rayons d'une remarquable la photographie, une seule fois par niveau."""
+    r = run(
+        page,
+        NIV
+        + """
+        const K = await import('/static/js/orbite/carnet.js');
+        const e = P.lancerNiveau(0); partir(e); const q = e.m.planetes.find((p) => !p.trou && p !== e.m.p0);
+        aller(e, q); const accroche = e.accrochees.includes(q);
+        const nouveau = [K.relever(0, q), K.relever(0, q)], garde = JSON.parse(localStorage.getItem('orbite-carnet')).releves[0];
+        const g = P.lancerNiveau(0), rq = g.remarquables[0]; partir(g);
+        const passe = () => { Object.assign(g.m.joueur, { x: rq.x, y: rq.y - (P.PHOTO - 0.5) * rq.R, vx: 1, vy: 0 }); suivre(g, DT); };
+        passe(); const une = g.photos.map((p) => p.remarquable); passe();
+        return { accroche, nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
+                 une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable) };
+        """,
+    )
+    assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
+    assert r["une"] == ["la Géante"] and r["deux"] == 1
+    assert r["noms"] == ["la Géante", "la Naine du bord", "la Lointaine"]

@@ -17,6 +17,23 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Carte et album, première version (gacarrere + Claude, branche claude/collection-planetes)
+
+- Fait, côté joueur : chaque planète où l'on s'est accroché reçoit un fanion, gardé d'un niveau à l'autre dans
+  la galaxie (la planète de départ d'office). Trois planètes remarquables par galaxie portent leur nom au lieu
+  d'un numéro de catalogue et un cadre de visée au crayon ; passer à moins de 4 rayons les photographie (« Photographiée
+  pour l'album : la Géante (2 sur 3) »), le cadre disparaît. Le sommaire dit, sous chaque galaxie : « Carte : 3
+  planètes relevées sur 23. Album : 1 photo sur 3. » Réinitialiser efface aussi la carte et l'album.
+- Remarquables : Berceau — la Géante, la Naine du bord, la Lointaine ; Gouffre — la Funambule (au ras d'un trou
+  noir), la Cachée, la Géante ; Carrière — l'Emmurée (derrière le mur), la Géante, la Fêlée (fissurée, au bord).
+- Données : nouvelle clé localStorage `orbite-carnet` { releves: { galaxie: ["x,y", …] }, album: { galaxie:
+  [nom, …] } } ; une planète est repérée par sa position arrondie (la graine donne toujours les mêmes).
+  `niveaux.js` (`remarquables` par galaxie) → `niveau.js` (repère les remarquables, note accroches et photos
+  dans `e.accrochees` / `e.photos`, PHOTO = 4 rayons) → `main.js` (les vide dans `carnet.js`, qui écrit
+  localStorage) → `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
+- Pas fait : un dessin propre à chaque remarquable, une page « album » qui les montre, les planètes de départ à
+  débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
+
 ## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
 
 - Décision (gacarrere, sur propositions) : titre « Galaxie 1 : niveau 3 » ; une consigne de journal de bord par
