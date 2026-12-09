@@ -28,6 +28,23 @@ Format d'une entrée :
 - Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
   (0 à 4 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties.
 
+## 2026-12-09 — Vitesse moins variable sur l'orbite : `loin` 0,5 → 0,25 (gacarrere + Claude)
+
+- Fait : réglage par défaut `loin` (ralentissement au loin, `CFG_DEF` dans gravite.js) passé de 0,5 à 0,25 : sur
+  l'ovale, la vitesse varie moins entre le point proche et le point lointain (environ ×1,21 et ×0,80 au lieu de
+  ×1,47 et ×0,64). Rien d'autre ne change : même ovale, même accroche, tout dans le navigateur.
+- Pourquoi (gacarrere) : la vitesse n'est pas aléatoire mais trop variable ; trop lent, c'est pénible, trop rapide,
+  injouable sur téléphone. Les bornes dures (7 déc.) avaient été abandonnées ; on essaie d'abord le réglage qui
+  existe déjà.
+- Mesures (banc, avant → après) : joueur au hasard, vitesse en vol (5ᵉ / 50ᵉ / 95ᵉ centile, max) 122 / 227 / 402 /
+  867 → 155 / 242 / 446 / 800 ; chercheur de vitesse 220 / 311 / 1 232 / 5 204 → 221 / 294 / 539 / 1 089 (le
+  cliquet est fortement freiné) ; cibles 12/12, médiane 2 sauts ; fenêtre de lâcher médiane 1 840 → 640 ms
+  (viser est plus exigeant) ; réussite des niveaux au hasard proche, dans le bruit de 150 essais.
+- Écarté pour l'instant : lissage continu en vol (casse la trajectoire prédite) ; compression de la vitesse de
+  sortie au lâcher, gardée si 0,25 ne suffit pas.
+- Question ouverte (gacarrere) : valider en jouant, surtout sur téléphone ; la fenêtre de lâcher plus courte.
+- À suivre : → TODO.md (seuils de « Coup de fouet »)
+
 ## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
 
 - Fait : une planète friable lâchée perd sa gravité, puis éclate en 5 à 8 cailloux d'amas sur 2 fois son rayon dès
