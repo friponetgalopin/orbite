@@ -1,20 +1,16 @@
 // Album d'une galaxie (dialog #album, ouvert depuis le sommaire) : ses entrées (carnet.js), dessinées au trait
-// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, avec un indice. Lit le
-// carnet ; n'écrit rien.
+// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, sans dire où les trouver.
+// Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, corps, viseur } from "./atlas.js";
 import { dansAlbum, nbAlbum, tailleAlbum } from "./carnet.js";
 import { trouNoir } from "./gravite.js";
 import { creerMonde, planeteVers } from "./monde.js";
 import { GALAXIES } from "./niveaux.js";
 import { P, T, habiller, plume, ptsCercle } from "./plume.js";
-import { ua } from "./unites.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, texte = '') => { const x = document.createElement(tag); if (cls) x.className = cls; x.textContent = texte; return x; };
 const COTE = 112, R = 24; // vignette carrée, en px CSS ; rayon de la planète dessinée
-// Direction depuis la planète de départ (l'axe y descend : le sud est en bas).
-const CAPS = ["à l'est", 'au sud-est', 'au sud', 'au sud-ouest', "à l'ouest", 'au nord-ouest', 'au nord', 'au nord-est'];
-const cap = (x, y) => CAPS[(Math.round(Math.atan2(y, x) / (Math.PI / 4)) + 8) % 8];
 
 // Une vignette : la planète si elle est dans l'album ; sinon son emplacement en pointillé, et le cadre de visée
 // pour une remarquable.
@@ -47,7 +43,7 @@ export function remplirAlbum(gi, theme) {
   const m = creerMonde(g.graine, {}, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
   for (const { nom, ou } of g.remarquables || []) {
     const p = planeteVers(m, ...ou), eu = dansAlbum(gi, nom);
-    items.push([vignette(p.teinte, eu, !eu), nom, eu ? 'photographiée' : `à photographier : ${cap(p.x, p.y)}, à ${ua(Math.hypot(p.x, p.y))} du départ`, eu]);
+    items.push([vignette(p.teinte, eu, !eu), nom, eu ? 'photographiée' : 'à photographier', eu]);
   }
   habiller(theme);
   $('a-titre').textContent = `Album : ${g.nom}`;
