@@ -17,6 +17,22 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
+
+- Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;
+  `uv run banc` donne en plus, par niveau, les réussites d'un lancer, les 3★ et la meilleure mesure.
+- Fait : galaxie 2 = Le trou noir (g2-1, gardé), puis cinq niveaux aux nouveaux ids : Le Gouffre (g2-7, cible
+  au bout, la ligne droite frôle T3), La ronde (g2-8, deux anneaux : entre T2 et T3, et au-dessus), Au bord du
+  gouffre (g2-9, photo de la planète la plus proche d'un trou), Tournée sombre (g2-10, six escales, au temps),
+  La traversée (g2-11, la ligne droite passe entre T2 et T3). Retirés : Coup de fouet (porte de vitesse, à
+  reprendre avec son visuel), De l'autre côté, Le couloir, Derrière les trous, l'ancienne Tournée sombre.
+  Données : `niveaux.js` ; les anciennes étoiles g2-2 à g2-6 restent stockées sans être affichées.
+- Vérifié (joueur au hasard, 250 parties) : Gouffre 17 réussites dont 5 d'un lancer ; photo 14 dont 7 d'un
+  lancer (le plus facile en lancer direct, 2,8 %) ; Tournée 39 ; Traversée 19 dont 1 ; 3★ obtenues partout.
+- Décision : La ronde passe de trois à deux anneaux. À trois, 1 réussite sur 800 parties au hasard et 1 sur
+  2 808 en recherche ciblée (une accroche au plus) ; à deux, 11 solutions sur 2 808, par plusieurs routes, la
+  meilleure en 4,5 s.
+
 ## 2026-12-09 — Galaxie 3 refaite : six niveaux courts (gacarrere + Claude)
 
 - Fait : les cinq expéditions (jusqu'à 7 étapes) sont remplacées par six niveaux d'une étape : Le Mur (cible

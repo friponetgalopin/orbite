@@ -64,20 +64,19 @@ export const NIVEAUX = [
 
   { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[563, -487, 60, 45]] }, etoiles: ['frole', 30, 100],
     but: "Trou noir en vue. Franchissons l'anneau sans y tomber." },
-  // Porte à 1 000 px/s quand le décollage plafonne à 800 : elle se passe en plongeant près du trou noir, par-dessus.
-  { id: 'g2-2', galaxie: 1, nom: 'Coup de fouet', objectif: { type: 'anneaux', anneaux: [[450, -710, 45, 270, 1000]] }, etoiles: ['vitesse', 1600, 1350],
-    but: "Prenons de l'élan au trou noir : l'anneau exige 100 km/s." },
-  { id: 'g2-3', galaxie: 1, nom: "De l'autre côté", objectif: { type: 'cible', cible: [1033, -1170] }, etoiles: ['temps', 1.5, 3],
-    but: "Cap sur la planète entourée, de l'autre côté du trou noir." },
-  { id: 'g2-4', galaxie: 1, nom: 'Le couloir', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 60, 140]] }, etoiles: ['centre', 0.15, 0.4],
-    but: "Filons entre les deux trous noirs, par l'anneau." },
-  { id: 'g2-5', galaxie: 1, nom: 'Derrière les trous', objectif: { type: 'cible', cible: [-1188, -1598], distance: 120 }, etoiles: ['precision', 50, 90],
-    but: "Orbite basse sur la planète cachée derrière les trous noirs : moins de 0,12 UA." },
-  { id: 'g2-6', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['sauts', 6, 7],
-    but: "Tournée d'inspection : six planètes, aucun trou noir." },
+  // Galaxie 2 refaite le 9 déc. (NIVEAUX.md) : le trou noir présenté, puis des niveaux qui le mettent sur la route.
+  // Trous : T1 (450, -600) près du départ, T2 (-900, -1000) et T3 (-1500, -500) qui se font face.
+  { id: 'g2-7', galaxie: 1, nom: 'Le Gouffre', objectif: { type: 'cible', cible: [-2399, -656] }, etoiles: ['temps', 6, 12],
+    but: "Cap sur la planète entourée." }, // la ligne droite frôle T3 : le contourner ou s'en servir
+  { id: 'g2-8', galaxie: 1, nom: 'La ronde', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 90, 140], [-1150, -300, 90, 0]] },
+    etoiles: ['temps', 6, 16], but: "Franchissons les deux anneaux." }, // entre T2 et T3, et au-dessus de la paire
+  { id: 'g2-9', galaxie: 1, nom: 'Au bord du gouffre', objectif: { type: 'cible', cible: [-1277, -83], distance: 100 },
+    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // la plus proche d'un trou
+  { id: 'g2-10', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['temps', 11.5, 18],
+    but: "Tournée d'inspection : six planètes." },
+  { id: 'g2-11', galaxie: 1, nom: 'La traversée', objectif: { type: 'cible', cible: [-2348, -1457] }, etoiles: ['temps', 8, 14],
+    but: "Cap sur la planète entourée." }, // la ligne droite passe pile entre T2 et T3
 
-  // Carrière : un niveau pour chaque mécanique, puis trois expéditions (objectif « etapes », enchaînées en vol ;
-  // chaque étape a sa consigne, annoncée en bas quand la précédente est réussie).
   // Galaxie 3 (refaite le 9 déc., règles de CLAUDE.md) : des niveaux courts qui mêlent astéroïdes, planètes friables
   // (elles éclatent en astéroïdes derrière soi) et le trou noir de l'est. Plusieurs routes à chaque fois.
   { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
