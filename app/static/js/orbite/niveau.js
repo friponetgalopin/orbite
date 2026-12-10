@@ -2,6 +2,7 @@
 // L'état e (voir lancerNiveau) est lu par main.js (textes, fiche) et rendu.js (cible, anneaux) ; rien ne part
 // vers le serveur. Objectifs (n.objectif.type) :
 //   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
+//   orbite   : faire un tour complet accroché à la planète cible ; lâcher remet le tour à zéro (niveau 1) ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
 //   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
 //   etapes   : une suite d'objectifs des types ci-dessus, enchaînés en vol : l'étape réussie, la suivante
@@ -80,7 +81,7 @@ export function lancerNiveau(i, cfg = {}) {
 }
 // Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
 function charger(e, o) {
-  e.o = o; e.visitees = new Set(); e.cible = o.type === 'cible' ? planeteVers(e.m, ...o.cible) : null;
+  e.o = o; e.visitees = new Set(); e.cible = o.cible ? planeteVers(e.m, ...o.cible) : null; e.tour = 0; e.a0 = null;
   e.anneaux = (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false, ecart: 1 }));
   return e;
 }
@@ -93,6 +94,7 @@ export function texteObjectif(e) {
 }
 function texteEtape(e, o) {
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
+  if (o.type === 'orbite') return `tour complet : ${Math.round((Math.min(1, Math.abs(e.tour) / (2 * Math.PI))) * 100)} %`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
   return o.distance ? `planète entourée, à moins de ${km(o.distance)}` : 'planète entourée';
 }
@@ -137,6 +139,12 @@ export function suivreNiveau(e, dt) {
     e.prise = m.prise;
   }
   eclater(e);
+  if (e.o.type === 'orbite') { // angle parcouru autour de la cible depuis l'accroche
+    const j = m.joueur, a = m.prise && m.prise.p === e.cible ? Math.atan2(j.y - e.cible.y, j.x - e.cible.x) : null;
+    if (a === null) { e.tour = 0; e.a0 = null; }
+    else if (e.a0 === null) { e.a0 = e.ap = a; }
+    else { e.tour += ((a - e.ap + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; e.ap = a; if (Math.abs(e.tour) >= 2 * Math.PI) reussi = true; }
+  }
   for (const a of e.anneaux) {
     if (a.passe || !dansAnneau(a, m.joueur.x, m.joueur.y)) continue;
     if (v >= a.vmin) { a.passe = true; a.ecart = ecartPassage(a, m.joueur); e.objets.push('anneau'); }

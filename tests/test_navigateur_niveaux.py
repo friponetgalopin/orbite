@@ -14,7 +14,7 @@ def test_galaxie_finie(page):
         const g = P.GALAXIES[0], a = tout(P.creerMonde(g.graine, {}, null, g.rayon)), b = tout(P.creerMonde(g.graine, {}, null, g.rayon));
         const niveaux = P.NIVEAUX.map((n, i) => {
             const e = P.lancerNiveau(i), c = e.cible, o = n.objectif, R = e.g.rayon, L = tout(e.m).concat(e.m.trous);
-            const cible = o.type !== 'cible' || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
+            const cible = !o.cible || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
             const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= R && L.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > (p.horizon || p.R) + an.r));
             return { id: n.id, ok: cible && anneaux && e.m.decollage && e.m.cible === null };
         });
@@ -66,6 +66,23 @@ def test_niveau_cible_et_mort_au_bord(page):
     assert r["vivant"] and r["mort"] == {"reussi": False, "raison": "bord"}
     assert r["etoiles"] == [3, 2, 1, 1] and r["vite"] == [3, 2, 1]  # plus petit vaut mieux, sauf la vitesse
     assert r["textes"] == ["vol ≤ 4,0 s", "pointe ≥ 130 km/s", "1 saut"]
+
+
+def test_niveau_orbite_tour_complet(page):
+    """Niveau 1 : il faut un tour complet accroché à la cible ; lâcher en route remet le tour à zéro."""
+    r = run(
+        page,
+        NIV
+        + """
+        const e = par('g1-16'), c = () => e.cible; partir(e); aller(e, c()); suivre(e, 0.3);
+        const enCours = { fin: e.fin, tour: e.tour > 0.1 || e.tour < -0.1, texte: P.texteObjectif(e) };
+        lacher(e); const apres = e.tour;
+        aller(e, c()); for (let t = 0; t < 30 && !e.fin; t += DT) { P.pas(e.m); P.suivreNiveau(e, DT); }
+        return { enCours, apres, fin: e.fin && e.fin.reussi, tour: Math.abs(e.tour) >= 2 * Math.PI };
+        """,
+    )
+    assert r["enCours"]["fin"] is None and r["enCours"]["tour"] and r["enCours"]["texte"].startswith("tour complet : ")
+    assert r["apres"] == 0 and r["fin"] and r["tour"]
 
 
 def test_niveau_explorer(page):
@@ -141,7 +158,7 @@ def test_consigne_et_echecs(page):
         NIV
         + """
         const c = (id) => P.consigne(P.NIVEAUX.find((n) => n.id === id));
-        P.NIVEAUX[0].decollage = 300; const limite = c('g1-1'); delete P.NIVEAUX[0].decollage;
+        P.NIVEAUX[0].decollage = 300; const limite = c('g1-16'); delete P.NIVEAUX[0].decollage;
         // Chaque consigne existe ; celle d'un niveau « à moins de X » ou à porte en donne la valeur.
         const valeurs = P.NIVEAUX.filter((n) => !n.but || (n.objectif.distance && !n.but.includes(P.km(n.objectif.distance)))
             || (n.objectif.anneaux || []).some((a) => a[4] && !n.but.includes(P.kms(a[4])))).map((n) => n.id);

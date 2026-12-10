@@ -347,7 +347,7 @@ def test_decollage(page):
 
 def test_reinitialiser_progression(page):
     """Réglages → « Réinitialiser ma progression » : les étoiles sont effacées et la page revient au sommaire."""
-    page.evaluate("localStorage.setItem('orbite-progression', JSON.stringify({ 'g1-1': 3 }))")
+    page.evaluate("localStorage.setItem('orbite-progression', JSON.stringify({ 'g1-16': 3 }))")
     page.reload()
     page.locator("#m-continuer").click()
     page.locator("#d-partir").click()
