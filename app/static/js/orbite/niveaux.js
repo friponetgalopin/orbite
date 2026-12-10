@@ -134,7 +134,7 @@ export const NIVEAUX = [
     tetes: [null, null, null, null, [2900, -600]], but: "Cap sur la planète entourée." }, // remonter l'est contre la queue de C5
   { id: 'g4-10', galaxie: 3, nom: 'Le Grand Nord', objectif: { type: 'cible', cible: [-773, -3324] }, etoiles: ['temps', 9, 18],
     tetes: [[-200, -900], null, null, [200, -2700]], but: "Cap sur la planète entourée." }, // croiser C1 puis C4, qui souffle vers l'est
-  { id: 'g4-11', galaxie: 3, nom: 'La Banquise', etoiles: ['temps', 30, 60], but: "Traversée du Givre, en deux étapes.",
+  { id: 'g4-11', galaxie: 3, nom: 'La Banquise', etoiles: ['temps', 30, 60], but: "Photographions la planète entourée : moins de 20 000 km.",
     tetes: [null, [800, -600], [-500, 560], null, [2900, 300]],
     objectif: { type: 'etapes', etapes: [
       { type: 'cible', cible: [-1946, 1407], distance: 100, but: "Photographions la planète entourée : moins de 20 000 km." },
