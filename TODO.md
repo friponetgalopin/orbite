@@ -28,7 +28,8 @@ Demandés par gacarrere le 8 déc. :
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
   les distingue des anneaux (aucune porte en jeu depuis le 9 déc.)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
-- [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » : piste retenue le 8 déc., la photo d'une
+- [x] [S] (10 déc. : la photo, c'est s'accrocher en orbite basse, à moins de 2,5 rayons ; seules les planètes
+  photographiées entrent dans l'album) Justifier dans l'univers le « s'accrocher à moins de X » : piste retenue le 8 déc., la photo d'une
   planète remarquable (voir l'album ci-dessous) ; reste à décider ce qu'on fait des niveaux « à moins de X »
   sur des planètes ordinaires
 - [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche

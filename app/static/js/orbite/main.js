@@ -4,7 +4,7 @@
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
 import { passage } from "./passage.js";
-import { OBJETS, accrocher, dansAlbum, noterObjet, noterPropre, photographier, relever } from "./carnet.js";
+import { OBJETS, dansAlbum, noterObjet, noterPropre, photographier, photographierFamille, relever } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, titre, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
@@ -148,11 +148,14 @@ function demarrer() {
     compte = r;
     e.message = ''; // bandeau du bas : seulement le décollage, le bord et l'album (gacarrere, 10 déc.)
     const gi = e.n.galaxie, album = (quoi) => breve(`Album : ${quoi}`);
-    for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
+    for (const p of e.accrochees.splice(0)) relever(gi, p);
     for (const k of e.objets.splice(0)) { // objet du ciel (tout le jeu) ou trait propre à la galaxie (son album)
       if (k in OBJETS) { const o = noterObjet(k); if (o) breve(`Objets du ciel : ${o}`); } else { const o = noterPropre(gi, k); if (o) album(o); }
     }
-    for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
+    for (const p of e.photos.splice(0)) { // photo en orbite basse : la famille, et la remarquable elle-même
+      const f = photographierFamille(gi, p); if (f) album(f);
+      if (p.remarquable && photographier(gi, p.remarquable)) { p.vue = true; album(p.remarquable); }
+    }
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
     v.monde.casse = false;

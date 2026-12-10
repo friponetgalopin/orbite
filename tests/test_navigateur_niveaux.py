@@ -208,9 +208,9 @@ def test_carriere_amas_friables_etapes(page):
 
 
 def test_carnet_carte_et_album(page):
-    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; sa famille entre une fois dans
-    l'album ; on compte toutes les planètes de la galaxie ; passer à moins de PHOTO rayons d'une remarquable la
-    photographie, une seule fois par niveau."""
+    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; une famille photographiée entre une
+    fois dans l'album ; on compte toutes les planètes de la galaxie ; s'accrocher à moins de PHOTO rayons
+    photographie, plus loin non."""
     r = run(
         page,
         NIV
@@ -220,24 +220,24 @@ def test_carnet_carte_et_album(page):
         aller(e, q); const accroche = e.accrochees.includes(q);
         localStorage.removeItem('orbite-carnet'); const A = await import('/static/js/orbite/atlas.js');
         const meme = e.m.planetes.find((p) => !p.trou && p !== q && A.famille(p) === A.famille(q));
-        const familles = [K.accrocher(9, q), K.accrocher(9, meme), K.nbAlbum(9)];
+        const familles = [K.photographierFamille(9, q), K.photographierFamille(9, meme), K.nbAlbum(9)];
         const nouveau = [K.relever(0, q), K.relever(0, q)], garde = JSON.parse(localStorage.getItem('orbite-carnet')).releves[0];
         const g = P.lancerNiveau(0), rq = g.remarquables[0]; partir(g);
-        const passe = () => { Object.assign(g.m.joueur, { x: rq.x, y: rq.y - (P.PHOTO - 0.5) * rq.R, vx: 1, vy: 0 }); suivre(g, DT); };
-        passe(); const une = g.photos.map((p) => p.remarquable); passe();
+        aller(g, rq, P.PHOTO + 0.5); const loin = g.photos.length; lacher(g); suivre(g, 0.5);
+        aller(g, rq, P.PHOTO - 0.5); const une = g.photos.map((p) => p.remarquable);
         return { accroche, familles, fam: A.FAMILLES[A.famille(q)], taille: K.tailleAlbum(0), nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
-                 une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable) };
+                 une, loin, noms: g.remarquables.map((p) => p.remarquable) };
         """,
     )
     assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
-    assert r["une"] == ["la Géante"] and r["deux"] == 1
+    assert r["une"] == ["la Géante"] and r["loin"] == 0
     assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
     assert r["familles"] == [r["fam"], None, 1]
 
 
 def test_album_objets(page):
     """Objets du ciel : chaque objet entre par son geste (anneau franchi, trou noir frôlé, caillou heurté,
-    fissurée accrochée) ; anneau, trou noir et astéroïde une fois pour tout le jeu, la fissurée dans l'album de la
+    fissurée photographiée) ; anneau, trou noir et astéroïde une fois pour tout le jeu, la fissurée dans l'album de la
     Carrière."""
     r = run(
         page,
@@ -247,7 +247,7 @@ def test_album_objets(page):
         const a = par('g1-8'); partir(a); const an = a.anneaux[0]; Object.assign(a.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(a, DT);
         const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
         const c = par('g3-1'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
-        const f = par('g3-7'); partir(f); aller(f, f.m.planetes.find((p) => p.friable));
+        const f = par('g3-7'); partir(f); aller(f, f.m.planetes.find((p) => p.friable), 2);
         localStorage.removeItem('orbite-carnet'); const premier = K.noterObjet('trou'), second = K.noterObjet('trou');
         return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, notes: [premier, second, K.objetVu('trou')],
                  propres: [0, 1, 2].map(K.propres), tailles: [0, 1, 2].map(K.tailleAlbum) };

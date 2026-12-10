@@ -17,6 +17,20 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Tour complet au niveau 1, photo en orbite basse, bandeau du bas allégé (gacarrere + Claude)
+
+- Fait : niveau 1 (nouvel id g1-16) : objectif `orbite`, un tour complet accroché à la cible, dessiné au trait
+  rouge sur l'orbite du joueur ; lâcher remet le tour à zéro. Recherche de lancers : 214 réussites sur 840, de
+  3,6 s à 12,8 s ; étoiles 4 s / 7 s.
+- Fait : la photo, c'est s'accrocher à moins de PHOTO = 2,5 rayons du centre (niveau.js, `e.photos`). Seules les
+  planètes photographiées entrent dans l'album : leur famille (`photographierFamille`, carnet.js), la remarquable
+  elle-même, la planète fissurée. Passer près ne suffit plus. Toute accroche reste relevée sur la carte. Un cadre
+  de visée marque chaque planète dont la photo manque (famille absente de l'album, ou remarquable).
+- Fait : bandeau du bas : seulement l'aide au décollage (et l'envol du niveau 1), le compte à rebours du bord et
+  une ligne brève « Album : … » (2,5 s). Retirés : la mesure après chaque lâcher, « Trop loin », « Trop lent »,
+  « Orbite cassée », les étapes. Téléphone : « (R) » masqué et boutons qui passent à la ligne, vérifié de 280 à
+  430 px de large.
+
 ## 2026-12-10 — Noms à la place des numéros, km à la place des UA, barème replié (gacarrere + Claude)
 
 - Fait : en jeu, sur la fiche de départ et au sommaire, un niveau s'appelle « Le Berceau : Premier envol » (nom de

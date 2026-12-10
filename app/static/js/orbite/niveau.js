@@ -7,9 +7,10 @@
 //   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
 //   etapes   : une suite d'objectifs des types ci-dessus, enchaînés en vol : l'étape réussie, la suivante
 //              s'allume, sans menu. Rater, c'est recommencer le niveau au début.
-// Planètes remarquables (galaxie) : photographiées en passant à moins de PHOTO rayons ; main.js les garde dans
+// Photo (gacarrere, 10 déc.) : s'accrocher à moins de PHOTO rayons du centre d'une planète la photographie ;
+// seules les planètes photographiées entrent dans l'album (sa famille, ou la remarquable elle-même) ; main.js les garde dans
 // l'album (carnet.js), comme toutes les planètes où l'on s'accroche (e.nouvelles), sur la carte.
-export const PHOTO = 4, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
+export const PHOTO = 2.5, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
 // Planètes friables (galaxie) : une accroche, puis elles éclatent en astéroïdes au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
 import { PHYS, amas, trouNoir } from "./gravite.js";
@@ -112,7 +113,8 @@ function eclater(e) {
 function accroche(e, p) {
   const m = e.m, o = e.o;
   if (p !== m.p0 && !p.trou) e.visitees.add(p);
-  e.accrochees.push(p); if (p.friable) e.objets.push('friable');
+  e.accrochees.push(p); // la carte
+  if (Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) <= PHOTO * p.R) { e.photos.push(p); if (p.friable) e.objets.push('friable'); } // l'album
   if (o.type === 'cible' && p === e.cible) {
     const d = Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y);
     if (!o.distance || d <= o.distance) { e.precision = d; return true; }
@@ -128,7 +130,6 @@ export function suivreNiveau(e, dt) {
   const v = vitesse(m);
   e.temps += dt; e.vmax = Math.max(e.vmax, v); e.vmin = Math.min(e.vmin, v);
   e.dehors = Math.hypot(m.joueur.x, m.joueur.y) > e.g.rayon ? e.dehors + dt : 0;
-  for (const p of e.remarquables) if (!p.vue && Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) < PHOTO * p.R) { p.vue = true; e.photos.push(p); }
   for (const t of m.trous) e.frole = Math.min(e.frole, Math.hypot(m.joueur.x - t.x, m.joueur.y - t.y) - t.horizon);
   if (e.frole < ALBUM_TROU && !e.objets.includes('trou')) e.objets.push('trou'); // album (carnet.js)
   if (m.chocs !== e.chocs) { e.chocs = m.chocs; if (m.heurte && m.heurte.caillou) e.objets.push('caillou'); }
