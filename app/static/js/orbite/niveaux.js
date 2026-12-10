@@ -19,8 +19,8 @@ export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
   { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
     remarquables: [{ nom: "l'Œil", ou: [1127, 937], motif: 'oeil' }, { nom: 'la Naine aux anneaux', ou: [-603, 1926], motif: 'naine' }] },
-  // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
-  { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
+  // Quatre trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin, un au sud-est.
+  { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500], [1300, 1400]],
     remarquables: [{ nom: 'la Couronnée', ou: [2464, -502], motif: 'couronnee' }, { nom: 'la Sentinelle', ou: [27, 2928], motif: 'sentinelle' }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
       plis: true, lunes: true, doubles: true, etirees: true,
@@ -44,13 +44,13 @@ export const GALAXIES = [
   // Givre (graine 4, agrandi le 10 déc. : 85 planètes) : cinq comètes [x, y, angle, vitesse] (comete.js) ; leur
   // queue souffle en s'éloignant de la tête, leur tête casse l'orbite qu'elle traverse. C1 file vers l'est (y = −900),
   // C2 vers le sud (à l'est du départ), C3 vers le nord-ouest (diagonale du sud-ouest), C4 vers l'ouest (y = −2700),
-  // C5 vers le nord (x = 2900). Deux trous noirs (nord-est, sud-ouest) et deux amas (ouest, sud-est, sur la ligne de C3).
+  // C5 vers le nord (x = 2900). Trois trous noirs (nord-est, sud-ouest, est) et trois amas (ouest, sud-est sur la ligne de C3, nord).
   // Un niveau place les têtes au départ (`tetes`, un point par comète, ramené sur sa ligne ; null : celle de la galaxie).
   // raccourci : planètes propres (calotte, cristal, flocons) pas encore dessinées (TODO.md).
   { nom: 'Le Givre', graine: 4, rayon: 4200,
-    remarquables: [{ nom: 'la Frileuse', ou: [-331, 2530], motif: 'frileuse' }, { nom: 'la Craquelée', ou: [1091, -3829], motif: 'craquelee' }],
-    trous: [[1800, -1600], [-2200, 1900]],
-    amas: [[-2500, -500, 260, 34], [1800, 2100, 240, 30]],
+    remarquables: [{ nom: 'la Frileuse', ou: [-1626, -2036], motif: 'frileuse' }, { nom: 'la Craquelée', ou: [3672, -568], motif: 'craquelee' }],
+    trous: [[1800, -1600], [-2200, 1900], [2500, 700]],
+    amas: [[-2500, -500, 260, 34], [1800, 2100, 240, 30], [-300, -3000, 260, 34]],
     cometes: [[300, -900, 0, 180], [800, 0, 100, 140], [-700, 700, 215, 220], [0, -2700, 180, 160], [2900, 0, -90, 200]],
     theme: { papier: '#ebf0f2', g1: '#d5e0e6', g2: '#b3c7d2', fill: '#f6f9fa', accent: '#2e6b8a', fusee: 'atterrisseur',
       formules: ['C/2026 G1', 'glace + poussière', 'la queue pousse', "pas d'accroche", 'v = cste', 'tête : orbite cassée',
@@ -87,56 +87,60 @@ export const NIVEAUX = [
 
   { id: 'g2-1', galaxie: 1, nom: 'Le trou noir', objectif: { type: 'anneaux', anneaux: [[563, -487, 60, 45]] }, etoiles: ['frole', 30, 100],
     but: "Trou noir en vue. Franchissons l'anneau sans y tomber." },
-  // Galaxie 2 refaite le 9 déc. (NIVEAUX.md) : le trou noir présenté, puis des niveaux qui le mettent sur la route.
-  // Trous : T1 (450, -600) près du départ, T2 (-900, -1000) et T3 (-1500, -500) qui se font face.
-  { id: 'g2-7', galaxie: 1, nom: 'Le Gouffre', objectif: { type: 'cible', cible: [-2399, -656] }, etoiles: ['temps', 6, 12],
-    but: "Cap sur la planète entourée." }, // la ligne droite frôle T3 : le contourner ou s'en servir
-  { id: 'g2-8', galaxie: 1, nom: 'La ronde', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 90, 140], [-1150, -300, 90, 0]] },
-    etoiles: ['temps', 6, 16], but: "Franchissons les deux anneaux." }, // entre T2 et T3, et au-dessus de la paire
-  { id: 'g2-9', galaxie: 1, nom: 'Au bord du gouffre', objectif: { type: 'cible', cible: [-1277, -83], distance: 100 },
-    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 20 000 km." }, // la plus proche d'un trou
-  { id: 'g2-10', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['temps', 11.5, 18],
-    but: "Tournée d'inspection : six planètes." },
-  { id: 'g2-11', galaxie: 1, nom: 'La traversée', objectif: { type: 'cible', cible: [-2348, -1457] }, etoiles: ['temps', 8, 14],
-    but: "Cap sur la planète entourée." }, // la ligne droite passe pile entre T2 et T3
+  // Galaxies 2 à 4 refaites le 10 déc. (NIVEAUX.md, « Placer les objectifs ») : un seul type d'objectif par niveau,
+  // plusieurs fois (cibles, photos ou anneaux, dans l'ordre qu'on veut), loin l'un de l'autre, un obstacle entre eux,
+  // le premier souvent sous le départ (on part du haut de sa planète). Plus de niveaux « s'accrocher à x planètes ».
+  // Gouffre : T1 (450, -600) près du départ, T2 (-900, -1000) et T3 (-1500, -500) qui se font face, T4 (1300, 1400) au sud-est.
+  { id: 'g2-12', galaxie: 1, nom: 'Le détour', objectif: { type: 'cible', cible: [-1188, -1598] }, etoiles: ['temps', 4, 8],
+    but: "Cap sur la planète entourée." }, // facile : la ligne droite passe dans T2, on le contourne
+  { id: 'g2-13', galaxie: 1, nom: 'La fronde', objectif: { type: 'anneaux', anneaux: [[1150, -1000, 80, 30]] }, etoiles: ['temps', 12, 25],
+    but: "Franchissons l'anneau." }, // facile : derrière T1, on tourne autour du trou pour y arriver
+  { id: 'g2-14', galaxie: 1, nom: 'Le Gouffre', objectif: { type: 'cible', cibles: [[873, 1707], [-1746, -2186]] }, etoiles: ['temps', 30, 60],
+    but: "Cap sur les planètes entourées." }, // T2 pile sur la ligne entre elles
+  { id: 'g2-15', galaxie: 1, nom: 'La ronde', objectif: { type: 'anneaux', anneaux: [[-2200, 1100, 90, 40], [2000, -1900, 90, 40]] },
+    etoiles: ['temps', 18, 35], but: "Franchissons les deux anneaux." }, // aux coins opposés, la ligne frôle T1
+  { id: 'g2-16', galaxie: 1, nom: 'Au bord du gouffre', objectif: { type: 'cible', cibles: [[873, 1707], [-1277, -83], [1033, -1170]], distance: 100 },
+    etoiles: ['precision', 60, 90], but: "Photographions les planètes entourées : moins de 20 000 km." }, // chacune au bord d'un trou (T4, T3, T1)
+  { id: 'g2-17', galaxie: 1, nom: 'La traversée', objectif: { type: 'cible', cibles: [[1995, -1384], [-2844, 466]] }, etoiles: ['temps', 13, 26],
+    but: "Cap sur les planètes entourées." }, // d'un bord à l'autre : la ligne frôle T1 puis T3
+  { id: 'g2-18', galaxie: 1, nom: "L'échelle", objectif: { type: 'anneaux', anneaux: [[-1800, 1500, 90, 0], [500, 2000, 90, 90], [2150, 600, 90, 0]] },
+    etoiles: ['temps', 25, 50], but: "Franchissons les trois anneaux." }, // tout le sud, T4 au milieu
+  { id: 'g2-19', galaxie: 1, nom: 'Le Siphon', objectif: { type: 'cible', cibles: [[-1188, -1598], [-2399, -656], [-1277, -83]] }, etoiles: ['temps', 6, 12],
+    but: "Cap sur les planètes entourées." }, // en triangle autour de la paire T2-T3
 
-  // Galaxie 3 (refaite le 9 déc., règles de CLAUDE.md) : des niveaux courts qui mêlent astéroïdes, planètes friables
-  // (elles éclatent en astéroïdes derrière soi) et le trou noir de l'est. Plusieurs routes à chaque fois.
-  { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
-    but: "Cap sur la planète entourée." }, // derrière le mur d'amas : le contourner ou rebondir dessus
-  { id: 'g3-7', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
-    but: "Cap sur la planète entourée." }, // route courte par trois friables, qui éclatent derrière soi
-  { id: 'g3-8', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
-    but: "Tournée d'inspection : cinq planètes." },
-  { id: 'g3-9', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
-    etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
-  { id: 'g3-10', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
-    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 20 000 km." }, // un amas devant elle
-  { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
-    but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
+  // Carrière : mur d'amas à l'est du départ, amas au nord, au sud, au sud-ouest, au nord-est et au sud-est, trou noir (1400, 1100).
+  { id: 'g3-11', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cibles: [[1824, 1434], [1847, -852]] }, etoiles: ['temps', 10, 20],
+    but: "Cap sur les planètes entourées." }, // derrière le mur, le trou noir entre elles
+  { id: 'g3-12', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cibles: [[-2114, 2258], [-2559, -1200]] }, etoiles: ['temps', 15, 30],
+    but: "Cap sur les planètes entourées." }, // les friables de l'ouest entre elles
+  { id: 'g3-13', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-1300, 2600, 90, 0], [-900, -2400, 90, 0]] },
+    etoiles: ['temps', 50, 90], but: "Franchissons les deux anneaux." }, // chacun derrière un amas
+  { id: 'g3-14', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cibles: [[-144, 1472], [-806, -964], [2595, -528]], distance: 100 },
+    etoiles: ['precision', 75, 95], but: "Photographions les planètes entourées : moins de 20 000 km." }, // chacune au ras d'un amas
+  { id: 'g3-15', galaxie: 2, nom: "L'éboulis", objectif: { type: 'cible', cibles: [[990, 1627], [2457, 738], [2542, 1189]] }, etoiles: ['temps', 15, 30],
+    but: "Cap sur les planètes entourées." }, // autour du trou noir ; deux sont friables
+  { id: 'g3-16', galaxie: 2, nom: 'Le Ricochet', objectif: { type: 'anneaux', anneaux: [[2400, -1900, 90, 90], [1900, 2450, 90, 0]] },
+    etoiles: ['temps', 60, 100], but: "Franchissons les deux anneaux." }, // chacun derrière un amas, tout l'est entre eux
+  { id: 'g3-17', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cibles: [[2228, 2247], [-2156, -1812]] }, etoiles: ['temps', 25, 50],
+    but: "Cap sur les planètes entourées." }, // aux deux coins : trou noir, amas et friables entre elles
 
-  // Givre (10 déc.) : des cibles plus loin (2 600 à 3 700 px), jusqu'à 3 minutes, la comète sur toutes les routes.
-  { id: 'g4-2', galaxie: 3, nom: 'Le Sillage', objectif: { type: 'cible', cible: [-2607, -883] }, etoiles: ['temps', 6, 12],
-    tetes: [[-300, -900]], but: "Cap sur la planète entourée." }, // la queue de C1 souffle vers elle ; ou d'escale en escale
-  { id: 'g4-3', galaxie: 3, nom: 'Le Passage', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 6, 12],
-    tetes: [null, null, [300, 1400]], but: "Tournée d'inspection : cinq planètes." }, // la tête de C3 fauche les orbites du sud-ouest
-  { id: 'g4-4', galaxie: 3, nom: 'Le Carrefour', objectif: { type: 'cible', cible: [1493, -1304], distance: 100 }, etoiles: ['precision', 50, 80],
-    tetes: [[-400, -900], [1000, -1500]], but: "Photographions la planète entourée : moins de 20 000 km." }, // entre C1, C2 et le trou noir du nord-est
-  { id: 'g4-5', galaxie: 3, nom: 'Contre-vent', objectif: { type: 'anneaux', anneaux: [[950, -1750, 90, 0], [-1600, 300, 90, 90]] },
-    etoiles: ['temps', 15, 30], tetes: [null, [700, 700]], but: "Franchissons les deux anneaux." }, // le nord porté par C2, l'ouest sans aide
-  { id: 'g4-6', galaxie: 3, nom: 'Le Champ de glace', objectif: { type: 'cible', cible: [-2230, -484], distance: 100 },
-    etoiles: ['precision', 50, 80], tetes: [[-1200, -900], null, [-1500, 150]], but: "Photographions la planète entourée : moins de 20 000 km." }, // au bord de l'amas de l'ouest
-  { id: 'g4-7', galaxie: 3, nom: 'Le Puits de glace', objectif: { type: 'cible', cible: [2358, -2043] }, etoiles: ['temps', 6, 12],
-    tetes: [null, [1150, -2000]], but: "Cap sur la planète entourée." }, // derrière le trou noir : fronde, queue de C2 ou détour par le nord
-  { id: 'g4-8', galaxie: 3, nom: 'La Moraine', objectif: { type: 'anneaux', anneaux: [[1450, 1800, 90, 125], [2150, 2450, 90, 125]] },
-    etoiles: ['temps', 25, 45], tetes: [null, null, [1700, 2400]], but: "Franchissons les deux anneaux." }, // la queue de C3 pousse vers l'amas
-  { id: 'g4-9', galaxie: 3, nom: 'Contre-courant', objectif: { type: 'cible', cible: [3059, -2108] }, etoiles: ['temps', 9, 18],
-    tetes: [null, null, null, null, [2900, -600]], but: "Cap sur la planète entourée." }, // remonter l'est contre la queue de C5
-  { id: 'g4-10', galaxie: 3, nom: 'Le Grand Nord', objectif: { type: 'cible', cible: [-773, -3324] }, etoiles: ['temps', 9, 18],
-    tetes: [[-200, -900], null, null, [200, -2700]], but: "Cap sur la planète entourée." }, // croiser C1 puis C4, qui souffle vers l'est
-  { id: 'g4-11', galaxie: 3, nom: 'La Banquise', etoiles: ['temps', 30, 60], but: "Photographions la planète entourée : moins de 20 000 km.",
-    tetes: [null, [800, -600], [-500, 560], null, [2900, 300]],
-    objectif: { type: 'etapes', etapes: [
-      { type: 'cible', cible: [-1946, 1407], distance: 100, but: "Photographions la planète entourée : moins de 20 000 km." },
-      { type: 'cible', cible: [3429, 992], but: "Cap sur la planète entourée, à l'autre bout du Givre." }] } }, // trou noir, puis C3, C2, C5
+  // Givre : trois trous (nord-est, sud-ouest, est), trois amas (ouest, sud-est, nord), cinq comètes.
+  { id: 'g4-12', galaxie: 3, nom: 'Le Sillage', objectif: { type: 'cible', cibles: [[-1946, 1407], [-2607, -883]] }, etoiles: ['temps', 30, 60],
+    but: "Cap sur les planètes entourées." }, // l'amas de l'ouest et la ligne de C3 entre elles
+  { id: 'g4-13', galaxie: 3, nom: 'Le Carrefour', objectif: { type: 'cible', cibles: [[830, 1655], [2358, -2043]], distance: 100 },
+    etoiles: ['precision', 60, 90], but: "Photographions les planètes entourées : moins de 20 000 km." }, // le départ et C2 entre elles, T1 devant la seconde
+  { id: 'g4-14', galaxie: 3, nom: 'Contre-vent', objectif: { type: 'anneaux', anneaux: [[-1300, 3300, 90, 0], [1300, -3400, 90, 0]] },
+    etoiles: ['temps', 50, 90], but: "Franchissons les deux anneaux." }, // toute la carte : C3, C1, C4
+  { id: 'g4-15', galaxie: 3, nom: 'Le Champ de glace', objectif: { type: 'cible', cibles: [[-3357, -13], [-2468, 2395], [-1207, 2925]] },
+    etoiles: ['temps', 30, 60], but: "Cap sur les planètes entourées." }, // autour du trou du sud-ouest
+  { id: 'g4-16', galaxie: 3, nom: 'Le Puits de glace', objectif: { type: 'cible', cibles: [[2645, 2651], [3059, -2108]] }, etoiles: ['temps', 30, 60],
+    but: "Cap sur les planètes entourées." }, // le trou de l'est et la ligne de C5 entre elles
+  { id: 'g4-17', galaxie: 3, nom: 'La Moraine', objectif: { type: 'anneaux', anneaux: [[1100, 2800, 90, 45], [2900, 1400, 90, 45]] },
+    etoiles: ['temps', 38, 70], but: "Franchissons les deux anneaux." }, // l'amas du sud-est pile entre eux
+  { id: 'g4-18', galaxie: 3, nom: 'Contre-courant', objectif: { type: 'cible', cibles: [[424, 3163], [-773, -3324]] }, etoiles: ['temps', 45, 90],
+    but: "Cap sur les planètes entourées." }, // tout au sud, tout au nord : C1, C4 et l'amas du nord
+  { id: 'g4-19', galaxie: 3, nom: 'Le Grand Nord', objectif: { type: 'cible', cibles: [[-1874, -3409], [1561, -3217]] }, etoiles: ['temps', 15, 30],
+    but: "Cap sur les planètes entourées." }, // l'amas du nord et la ligne de C4 entre elles
+  { id: 'g4-20', galaxie: 3, nom: 'La Banquise', objectif: { type: 'cible', cibles: [[-2310, 722], [3429, 992]], distance: 100 },
+    etoiles: ['precision', 70, 95], but: "Photographions les planètes entourées : moins de 20 000 km." }, // toute la largeur : le départ et le trou de l'est entre elles
 ];

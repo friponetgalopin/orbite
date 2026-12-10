@@ -25,6 +25,26 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 
 <!-- entrées -->
 
+## 2026-12-10 — Galaxies 2 à 4 refaites : objectifs éloignés, obstacles entre eux (gacarrere + Claude)
+
+- Constat (gacarrere, en jouant) : trop court, trop facile, zéro échec ; presque tout se faisait d'un seul tir.
+  Mesuré : 2 à 15 % des tirs directs (90 directions × 4 forces) réussissaient les niveaux à cible des galaxies 2,
+  3 et 4. Correction : ma vérification précédente s'accrochait à tout et ne tentait jamais le tir direct.
+- Décision (gacarrere) : la solution est dans le placement, pas dans les comètes. Un seul type d'objectif par
+  niveau, plusieurs fois (cibles, photos ou anneaux, ordre libre) ; objectifs loin l'un de l'autre, un obstacle
+  entre eux, le premier souvent sous le départ ; plus de niveaux « s'accrocher à x planètes ». NIVEAUX.md, règles 4 et 7.
+- Fait : objectif `cibles` (niveau.js : plusieurs planètes entourées, chacune une fois ; photo : la précision est le
+  plus grand écart ; rendu.js : toutes entourées, la flèche vers la plus proche). Gouffre : 4e trou noir
+  (1300, 1400), 8 niveaux g2-12 à g2-19 dont 2 faciles d'ouverture (le Détour, la Fronde) après le Trou noir.
+  Carrière : 7 niveaux g3-11 à g3-17. Givre : 3e trou noir (2500, 700), 3e amas (−300, −3000), 9 niveaux g4-12 à
+  g4-20 ; la Frileuse et la Craquelée déplacées, loin des nouveaux objectifs. Anciens niveaux retirés.
+- Vérifié (joueur qui vise, 3 à 4 essais par niveau, avec en plus « l'orbite choisie survit un tour ») : tous
+  faisables ; durées de 12 à 96 s (le Détour 2 à 3 s, la Fronde 10 à 26 s). Tir direct : 0 % pour tous les niveaux
+  à anneaux, impossible pour ceux à plusieurs cibles ; le Détour 13 % et la Fronde 1 % (ouverture, voulu).
+  Ce joueur échoue parfois (impasse, trou) : Ricochet 1 sur 4, Au ras du Tas 2 sur 4.
+- Banc (joueur au hasard, 25 s au plus) : 0 % presque partout, il ne mesure plus ces niveaux.
+- Seuils provisoires, calés sur le joueur qui vise.
+
 ## 2026-12-10 — Le Givre agrandi : dix niveaux, deux remarquables (gacarrere + Claude)
 
 - Décision (gacarrere) : une galaxie plus grande et plus ambitieuse ; plus de nombre fixe de niveaux par galaxie ;

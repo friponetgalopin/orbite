@@ -42,7 +42,7 @@ function suivrePrise(v, now) {
 }
 
 export function dessiner(v) {
-  const { ctx, monde: m, W, H, dpr } = v, j = m.joueur, s = v.echelle, e = v.niveau, cible = e ? e.cible : m.cible;
+  const { ctx, monde: m, W, H, dpr } = v, j = m.joueur, s = v.echelle, e = v.niveau, cibles = e ? e.cibles.filter((c) => !e.faites.has(c)) : m.cible ? [m.cible] : [];
   const now = performance.now(), vue = Math.max(W, H) / s / 1.6 + 60;
   P.ctx = ctx; P.s = s; suivrePrise(v, now);
   const ecran = (x, y) => [W / 2 + (x - j.x) * s, H / 2 + (y - j.y) * s];
@@ -88,12 +88,12 @@ export function dessiner(v) {
       if (p.friable) fissures(p);
       if (lunes) lune(p, now, true);
     }
-    if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
+    if (cibles.includes(p)) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
     if (e && releve(e.n.galaxie, p)) fanion(p);
     if ((p.remarquable && !p.vue) || (e && !dansAlbum(e.n.galaxie, `famille-${famille(p)}`))) viseur(p, PHOTO); // à photographier
     if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
     ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
-    if (p !== cible) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }
+    if (!cibles.includes(p)) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }
   }
   for (const c of m.cometes) cometeJeu(c, tete(c, m.t), COMETE.R, COMETE.largeur, COMETE.queue);
   if (e) objectif(e, s);
@@ -159,13 +159,13 @@ export function dessiner(v) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   texteCiel(m, vue, ecran, W, H);
   for (const p of vis) {
-    if (p === cible || !p.mu && !p.trou) continue; // pas d'étiquette aux cailloux ni aux éboulis
+    if (cibles.includes(p) || !p.mu && !p.trou) continue; // pas d'étiquette aux cailloux ni aux éboulis
     if (p.trou) { const [x, y] = ecran(p.x, p.y); ecrire('trou noir', x + p.horizon * s + 12, y - p.horizon * s - 8, T.ink, 13); continue; }
     const [x, y] = ecran(p.x, p.y), r = p.R * s, a = -0.75 - (famille(p) === 1 ? 0.5 : 0), lx = x + (r + 4) * Math.cos(a) + 34, ly = y + (r + 4) * Math.sin(a) - 16;
     ecrire(nom(m, p), lx, ly - 1, p === proche || (m.prise && m.prise.p === p) ? T.ink : T.crayon, 11);
     ecrire(`Ø ${diametre(p.R)}`, lx, ly + 12, T.crayon, 9);
   }
-  if (cible) { const [x, y] = ecran(cible.x, cible.y), r = cible.R * s; ecrire('cible', x + r * 1.5 + 10, y - r, T.rouge, 14, { rot: -0.1 }); }
+  for (const c of cibles) { const [x, y] = ecran(c.x, c.y), r = c.R * s; ecrire('cible', x + r * 1.5 + 10, y - r, T.rouge, 14, { rot: -0.1 }); }
   if (e) texteObjectifs(e, ecran);
   if (cote) { const [x, y] = ecran(cote.x, cote.y); ecrire(km(cote.d), x, y, T.crayon, 11, { align: 'center', rot: Math.abs(cote.a) > Math.PI / 2 ? cote.a + Math.PI : cote.a }); }
   if (schema) {
@@ -187,7 +187,7 @@ export function dessiner(v) {
     else ecrire(`v = ${kms(vit)}`, ax, py - 10, T.ink, 11, o);
   }
   graduations(m, ecran, W, H, s);
-  flecheCible(v, e, cible, ecran);
+  flecheCible(v, e, cibles, ecran);
 }
 
 // Trou noir : horizon plein d'encre, disque d'accrétion en spirales fines.
@@ -206,7 +206,7 @@ export function trou(p) {
 // la galaxie qui les introduit.
 function objectif(e, s) {
   const { ctx } = P;
-  if (e.cible && e.o.distance) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(e.cible.x, e.cible.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  if (e.o.distance) for (const c of e.cibles) if (!e.faites.has(c)) { ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.4 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath(); ctx.arc(c.x, c.y, e.o.distance, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
   for (const [n, a] of e.anneaux.entries()) bague(a, n * 5 + 1, s);
 }
 // Un anneau vu en perspective, comme ceux des planètes : moitié arrière pâle, moitié avant hachurée et appuyée.
@@ -241,7 +241,7 @@ export function bague(a, g, s) {
 }
 function texteObjectifs(e, ecran) {
   const s = P.s;
-  if (e.cible && e.o.distance) { const [x, y] = ecran(e.cible.x, e.cible.y - e.o.distance); ecrire(`à moins de ${km(e.o.distance)}`, x, y - 12, T.rouge, 12, { align: 'center' }); }
+  if (e.o.distance) for (const c of e.cibles) if (!e.faites.has(c)) { const [x, y] = ecran(c.x, c.y - e.o.distance); ecrire(`à moins de ${km(e.o.distance)}`, x, y - 12, T.rouge, 12, { align: 'center' }); }
   for (const a of e.anneaux) {
     const [x, y] = ecran(a.x, a.y - a.r);
     if (a.passe) ecrire('passé', x, y - 10, T.crayon, 11, { align: 'center' });
@@ -265,11 +265,11 @@ function graduations(m, ecran, W, H, s) {
   }
 }
 
-// Flèche au stylo rouge au bord de l'écran vers la cible (ou l'anneau restant le plus proche) quand elle est hors champ.
-function flecheCible(v, e, cible, ecran) {
+// Flèche au stylo rouge au bord de l'écran vers la cible ou l'anneau restant le plus proche, quand il est hors champ.
+function flecheCible(v, e, cibles, ecran) {
   const { W, H, echelle: s } = v, j = v.monde.joueur;
-  const reste = e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : [];
-  const c = cible || reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0];
+  const reste = (e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : []).concat(cibles.map((c) => ({ x: c.x, y: c.y, R: c.R, cible: true })));
+  const c = reste.sort((a, b) => Math.hypot(a.x - j.x, a.y - j.y) - Math.hypot(b.x - j.x, b.y - j.y))[0];
   if (!c) return;
   const [sx, sy] = ecran(c.x, c.y), rr = c.R * s;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
@@ -278,7 +278,7 @@ function flecheCible(v, e, cible, ecran) {
   const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
   const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
   P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
-  ecrire(`${cible ? 'cible' : 'anneau'} : ${km(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
+  ecrire(`${c.cible ? 'cible' : 'anneau'} : ${km(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
 }
 
 // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement). Près d'un trou noir
