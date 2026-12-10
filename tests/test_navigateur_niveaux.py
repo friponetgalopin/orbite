@@ -163,7 +163,7 @@ def test_carriere_amas_friables_etapes(page):
         const a = par('g3-1'), c = a.m.cailloux[0]; partir(a);
         Object.assign(a.m.joueur, { x: c.x - c.R - 10, y: c.y, vx: 300, vy: 0 }); suivre(a, 0.1);
         const rebond = [Math.round(a.m.joueur.vx), Math.round(a.m.joueur.vy)], prise = P.planeteProche(a.m);
-        const f = par('g3-2'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
+        const f = par('g3-7'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
         lacher(f); const apres = { mu: q.mu, accroche: (aller(f, q), f.m.prise && f.m.prise.p === q) };
         const nc = f.m.cailloux.length, avant = f.m.planetes.includes(q); lacher(f);
         Object.assign(f.m.joueur, { x: q.x + 4 * q.R, y: q.y, vx: 0, vy: 0 }); suivre(f, DT);
@@ -188,3 +188,55 @@ def test_carriere_amas_friables_etapes(page):
     assert r["eclat"] == {"avant": True, "apres": False, "assez": True}
     assert r["etapes"] == [[1, False], [1, True]] and r["reussi"]
     assert r["texte"] == "étape 1 sur 2 : planète entourée" and r["message"] == "Étape 1 réussie. B"
+
+
+def test_carnet_carte_et_album(page):
+    """Carnet : une accroche est relevée une fois, gardée dans localStorage ; sa famille entre une fois dans
+    l'album ; on compte toutes les planètes de la galaxie ; passer à moins de PHOTO rayons d'une remarquable la
+    photographie, une seule fois par niveau."""
+    r = run(
+        page,
+        NIV
+        + """
+        const K = await import('/static/js/orbite/carnet.js');
+        const e = P.lancerNiveau(0); partir(e); const q = e.m.planetes.find((p) => !p.trou && p !== e.m.p0);
+        aller(e, q); const accroche = e.accrochees.includes(q);
+        localStorage.removeItem('orbite-carnet'); const A = await import('/static/js/orbite/atlas.js');
+        const meme = e.m.planetes.find((p) => !p.trou && p !== q && A.famille(p) === A.famille(q));
+        const familles = [K.accrocher(9, q), K.accrocher(9, meme), K.nbAlbum(9)];
+        const nouveau = [K.relever(0, q), K.relever(0, q)], garde = JSON.parse(localStorage.getItem('orbite-carnet')).releves[0];
+        const g = P.lancerNiveau(0), rq = g.remarquables[0]; partir(g);
+        const passe = () => { Object.assign(g.m.joueur, { x: rq.x, y: rq.y - (P.PHOTO - 0.5) * rq.R, vx: 1, vy: 0 }); suivre(g, DT); };
+        passe(); const une = g.photos.map((p) => p.remarquable); passe();
+        return { accroche, familles, fam: A.FAMILLES[A.famille(q)], taille: K.tailleAlbum(0), nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
+                 une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable) };
+        """,
+    )
+    assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
+    assert r["une"] == ["la Géante"] and r["deux"] == 1
+    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
+    assert r["familles"] == [r["fam"], None, 1]
+
+
+def test_album_objets(page):
+    """Objets du ciel : chaque objet entre par son geste (anneau franchi, trou noir frôlé, caillou heurté,
+    fissurée accrochée) ; anneau, trou noir et astéroïde une fois pour tout le jeu, la fissurée dans l'album de la
+    Carrière."""
+    r = run(
+        page,
+        NIV
+        + """
+        const K = await import('/static/js/orbite/carnet.js');
+        const a = par('g1-8'); partir(a); const an = a.anneaux[0]; Object.assign(a.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(a, DT);
+        const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
+        const c = par('g3-1'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
+        const f = par('g3-7'); partir(f); aller(f, f.m.planetes.find((p) => p.friable));
+        localStorage.removeItem('orbite-carnet'); const premier = K.noterObjet('trou'), second = K.noterObjet('trou');
+        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, notes: [premier, second, K.objetVu('trou')],
+                 propres: [0, 1, 2].map(K.propres), tailles: [0, 1, 2].map(K.tailleAlbum) };
+        """,
+    )
+    assert "anneau" in r["anneau"] and "trou" in r["trou"] and "caillou" in r["caillou"] and "friable" in r["friable"]
+    assert (
+        r["notes"] == ["trou noir", None, True] and r["propres"] == [[], [], ["friable"]] and r["tailles"] == [6, 6, 7]
+    )

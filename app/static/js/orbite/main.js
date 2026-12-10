@@ -2,8 +2,11 @@
 // boucle d'animation. Repris du bac à sable d'orbit-hopper (commit 95cfb27). Gardées dans le navigateur
 // (localStorage, clé orbite-progression) : les meilleures étoiles par niveau.
 import { CFG_DEF, PHYS } from "./gravite.js";
+import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
+import { passage } from "./passage.js";
+import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
-import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirRate, remplirSommaire } from "./menus.js";
+import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
 import { NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { T, habiller } from "./plume.js";
@@ -24,6 +27,8 @@ function demarrer() {
   const AIDE_DECOLLAGE = "Paré au décollage : tirer, puis relâcher.";
   function jouer(i, message = AIDE_DECOLLAGE) {
     e = lancerNiveau(i, cfg); v.monde = e.m; v.niveau = e; v.trace = []; v.reperes = []; v.notes = []; v.priseVue = null; tenir = false; tir = null;
+    relever(e.n.galaxie, e.m.p0); // carnet : la planète de départ est relevée d'office
+    for (const p of e.remarquables) p.vue = dansAlbum(e.n.galaxie, p.remarquable);
     habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
     $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
@@ -31,8 +36,17 @@ function demarrer() {
     $('info').textContent = message;
   }
   // Menus : un niveau choisi s'ouvre sur sa fiche de départ ; le sommaire se remplit à chaque ouverture.
-  function presenter(i) { jouer(i); remplirDepart(e.n); ouvrir('depart'); }
+  // Le niveau 1 d'une galaxie passe d'abord par l'écran d'entrée dans la galaxie (passage.js), devant elle déjà chargée.
+  function presenter(i) {
+    const depart = () => { remplirDepart(e.n); ouvrir('depart'); };
+    jouer(i); if (rang(e.n)[0] === 1) passage(i, prog, depart); else depart();
+  }
   function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
+  const voir = (remplir) => { remplir(); ouvrir('album'); };
+  function garde() {
+    remplirGarde(e.m.theme, prog, (gi) => voir(() => remplirAlbum(gi, e.m.theme)), () => voir(() => remplirObjets(e.m.theme)));
+    ouvrir('garde');
+  }
   // À l'entrée : le sommaire, devant le premier niveau sans étoile (ou le premier si tout est fini).
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
@@ -83,7 +97,9 @@ function demarrer() {
   }
   $('f-rejouer').addEventListener('click', () => jouer(e.i));
   $('f-suivant').addEventListener('click', () => presenter((e.i + 1) % NIVEAUX.length));
-  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu']) $(id).addEventListener('click', menu);
+  for (const id of ['b-menu', 'f-menu', 'd-menu', 'r-menu', 'n-retour', 'g-retour']) $(id).addEventListener('click', menu);
+  $('m-niveaux').addEventListener('click', () => { remplirNiveaux(prog, presenter); ouvrir('niveaux'); });
+  for (const id of ['m-album', 'a-retour']) $(id).addEventListener('click', garde);
   $('d-partir').addEventListener('click', () => $('depart').close());
   $('r-reessayer').addEventListener('click', () => $('rate').close());
   // Élastique : 1 px de geste (à l'échelle du monde) donne 4 px/s, plafonné par viser (physique.js).
@@ -127,7 +143,7 @@ function demarrer() {
 
   $('s-raz').addEventListener('click', () => {
     if (!confirm('Effacer les étoiles de tous les niveaux ?')) return;
-    try { localStorage.removeItem('orbite-progression'); localStorage.removeItem('orbite-bac-cfg6'); } catch {}
+    try { localStorage.removeItem('orbite-progression'); localStorage.removeItem('orbite-bac-cfg6'); localStorage.removeItem('orbite-carnet'); } catch {}
     location.reload();
   });
 
@@ -142,6 +158,12 @@ function demarrer() {
     if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
     if (e.message) { $('info').textContent = e.message; e.message = ''; }
+    const gi = e.n.galaxie, album = (quoi) => { $('info').textContent = `Album : ${quoi} (${nbAlbum(gi)} sur ${tailleAlbum(gi)}).`; };
+    for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
+    for (const k of e.objets.splice(0)) { // objet du ciel (tout le jeu) ou trait propre à la galaxie (son album)
+      if (k in OBJETS) { const o = noterObjet(k); if (o) $('info').textContent = `Objets du ciel : ${o}.`; } else { const o = noterPropre(gi, k); if (o) album(o); }
+    }
+    for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }

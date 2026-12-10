@@ -82,6 +82,7 @@ export function texteCiel(m, vue, ecran, W, H) {
 
 // ---- Planètes : quatre familles, toujours la même pour une planète (d'après sa teinte) ----
 export const famille = (p) => Math.floor(p.teinte / 90); // 0 simple, 1 à anneau, 2 géante à bandes, 3 cratérisée
+export const FAMILLES = ['planète lisse', 'planète à anneau', 'géante à bandes', 'planète cratérisée'];
 
 // Demi-anneau incliné : la moitié arrière (de π à 2π) se dessine avant la planète, l'autre après.
 export function anneau(p, de, a, w = 2) {
@@ -166,5 +167,20 @@ export function fissures(p) {
     const a = rnd() * 2 * Math.PI, pts = [p.x + p.R * Math.cos(a), p.y + p.R * Math.sin(a)];
     for (let i = 1; i <= 4; i++) { const r = p.R * (1 - 0.24 * i), d = (rnd() - 0.5) * 0.5; pts.push(p.x + r * Math.cos(a + d), p.y + r * Math.sin(a + d)); }
     plume(pts, 1.8, T.ink, p.teinte + k, 0.2);
+  }
+}
+// Carte : un fanion planté sur chaque planète où l'on s'est déjà accroché dans cette galaxie (carnet.js).
+export function fanion(p) {
+  const { ctx, s } = P, a = -2.25, x = p.x + p.R * Math.cos(a), y = p.y + p.R * Math.sin(a), h = 16 / s;
+  plume([x, y, x, y - h], 1.3, T.ink, p.teinte + 5, 0.05, plein);
+  ctx.fillStyle = T.ombre; ctx.beginPath(); ctx.moveTo(x, y - h); ctx.lineTo(x - 9 / s, y - h + 3 / s); ctx.lineTo(x, y - h + 6 / s); ctx.fill();
+}
+// Album : le cadre de visée d'une planète remarquable pas encore photographiée ; ses coins sont sur le cercle où
+// la photo se prend (r rayons).
+export function viseur(p, r) {
+  const h = p.R * r * Math.SQRT1_2, l = p.R * 0.7;
+  for (const [u, w] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const x = p.x + u * h, y = p.y + w * h;
+    plume([x - u * l, y, x, y, x, y - w * l], 1.3, T.crayon, p.teinte + u + 2 * w, 0.1, plein);
   }
 }

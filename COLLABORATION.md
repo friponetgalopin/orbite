@@ -46,8 +46,9 @@ Format d'une entrée :
   derrière le mur d'amas), La passerelle (route courte par trois friables), Tournée de la Carrière (5 escales),
   Le Gravier (deux anneaux autour d'un amas), Au ras du Tas (photo à moins de 0,10 UA, un amas ajouté devant la
   planète), La Carrière (finale : trou noir ajouté en (1400, 1100), deux friables de plus, un amas). Consignes
-  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
-  sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
+  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement. Corrigé le 10 déc. :
+  les nouveaux niveaux avaient repris les ids g3-2 à g3-5 des anciennes expéditions (leurs étoiles s'affichaient
+  sur d'autres niveaux) ; ils sont devenus g3-7 à g3-10. Le Mur garde g3-1 (même cible qu'avant).
 - Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
   (0 à 8 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties, refaites après le passage de
   `loin` à 0,25.
@@ -93,6 +94,58 @@ Format d'une entrée :
 - Écarté : des niveaux-tutoriels en G2 et G3 ; de nouveaux modes (collecte, course, golf…) à chaque niveau.
 - Question ouverte : refonte de la G2 (6 niveaux proposés le 9 déc.) à valider ; qui reprend la G3.
 - À suivre : → TODO.md
+
+## 2026-12-10 — Collection fusionnée dans main (gacarrere + Claude)
+
+- Fait : la branche claude/collection-planetes (carte, album, objets du ciel, menu de départ, niveaux verrouillés,
+  entrée dans une galaxie) est fusionnée dans main, avec les galaxies 2 et 3 refaites et les friables qui éclatent.
+- Changé à la fusion : la Géante du Gouffre passe de (−2398, −656), devenue la cible de g2-7 « Le Gouffre », à
+  (2464, −502), à 1 900 px de tout objectif. Les autres remarquables restent à plus de 1 000 px des objectifs.
+- À savoir : le verrouillage suit l'ordre des niveaux de main ; les étoiles des anciens g2-2 à g2-6 n'ouvrent
+  rien.
+
+## 2026-12-09 — Carte et album, première version (gacarrere + Claude, branche claude/collection-planetes)
+
+- Fait, côté joueur : chaque planète où l'on s'est accroché reçoit un fanion, gardé d'un niveau à l'autre dans
+  la galaxie (la planète de départ d'office). L'album d'une galaxie a 6 entrées : une planète de chaque famille
+  (lisse, à anneau, géante à bandes, cratérisée), gagnée à la première accroche sur une planète de cette famille,
+  et deux planètes remarquables, nommées et entourées d'un cadre de visée au crayon, photographiées en passant à
+  moins de 4 rayons. Message en bas : « Album : géante à bandes (3 sur 6). » Le sommaire dit, sous chaque
+  galaxie : « Carte : 3 planètes relevées sur 23. Album : 2 sur 6. » Réinitialiser efface aussi carte et album.
+- Décision (gacarrere) : dans l'album, une version de chaque planète de la galaxie, et une ou deux remarquables au
+  plus, loin des objectifs des niveaux. Retenu : plus de 1 000 px de toute cible et de tout anneau. Berceau — la
+  Géante (1127, 937), la Naine du bord (−603, 1926) ; Gouffre — la Géante (−2398, −656), la Sentinelle (27,
+  2928) ; Carrière — la Vigie (738, −2844), la Solitaire (441, 2751).
+- Données : nouvelle clé localStorage `orbite-carnet` { releves: { galaxie: ["x,y", …] }, album: { galaxie:
+  ["famille-2", "la Géante", …] } } ; une planète est repérée par sa position arrondie (la graine donne toujours
+  les mêmes). `niveaux.js` (`remarquables`) → `niveau.js` (accroches et photos du niveau dans `e.accrochees` /
+  `e.photos`, PHOTO = 4 rayons) → `main.js` → `carnet.js` (`accrocher`, `photographier`, écrit localStorage) →
+  `rendu.js` / `atlas.js` (fanion, viseur) et `menus.js` (comptes). Rien vers le serveur.
+- Entrée dans une galaxie (gacarrere) : avant chaque niveau 1 lancé (« Reprendre », liste des niveaux, niveau
+  suivant), un écran : le trajet dessiné une fois en 1,8 s depuis la galaxie d'avant (rien pour le Berceau), route
+  au stylo rouge qui passe à l'encre derrière le vaisseau, immobile si mouvement réduit ; « Nouvelle galaxie » tant
+  que ce niveau 1 n'est pas réussi, sinon « Galaxie 2 » ; le nom en grand ; « Entrer dans le Gouffre » ouvre la
+  fiche de départ. Pas de phrase d'accroche (trop de texte, gacarrere). passage.js ; rien de stocké.
+- Menu de départ (gacarrere, option A) : trois boutons, « Paré au décollage » (ou « Reprendre : galaxie,
+  niveau k »), « Niveaux », « Album ». Niveaux : un niveau s'ouvre quand le précédent a au moins une étoile ; un
+  niveau verrouillé est un bouton inactif ; une galaxie pas atteinte est pliée, nom caché. `?tout` dans l'adresse
+  ouvre tout pour nos tests, sans rien écrire. Album : page de garde (objets du ciel en premier, puis une entrée par galaxie atteinte, « ? » pour
+  les autres), « Retour » d'une page y ramène. « Reprendre » en grand sur deux lignes (verbe, puis galaxie et niveau), Niveaux et Album à moitié chacun dessous. Rien de nouveau n'est stocké : la règle se
+  calcule sur `orbite-progression` (`debloque` dans menus.js).
+- Objets du ciel (gacarrere) : une page à part, pour tout le jeu, ouverte par « Objets du ciel » sous le bouton
+  du sommaire (un trou noir reviendra dans d'autres galaxies : pas un par album). Anneau (en franchir un), trou
+  noir (passer à moins de 100 px de l'horizon), astéroïde (rebondir sur un caillou), gagnés une fois, où que ce
+  soit ; message « Objets du ciel : trou noir. ». La planète fissurée reste dans l'album de la Carrière, trait
+  propre à cette galaxie (gacarrere). Albums : 6 entrées au Berceau et au Gouffre, 7 à la Carrière. Données :
+  `orbite-carnet` gagne `objets: { tous: ["trou", …] }` ; « objet-friable » dans l'album de la Carrière ;
+  `niveau.js` signale les gestes dans `e.objets` (`physique.js` retient le dernier corps heurté, `m.heurte`).
+- Page album (gacarrere) : titre = nom de la galaxie seul (une page de garde viendra), pas de compte d'entrées ;
+  le nombre de planètes visitées en grand (« 12 planètes visitées sur 46 ») ; au sommaire, « Planètes visitées : 3 sur 23 ».
+- Page album (`album.js`, dialog #album), ouverte par « Album : 2 sur 6 » sous chaque galaxie du sommaire : six
+  vignettes dessinées au trait du jeu, aux couleurs de la galaxie ; ce qui manque en pointillé, nom en gris ; ni
+  sous-titre ni indication de lieu (gacarrere). Lit le carnet, n'écrit rien.
+  La règle CSS plein écran ne vise plus que le canvas du jeu (#cv).
+- Pas fait : un dessin propre aux remarquables, les planètes de départ à débloquer, une carte dessinée de la galaxie au menu (seul le compte y est).
 
 ## 2026-12-08 — Consignes de journal de bord ; « Le bon angle » sous le départ (gacarrere + Claude)
 

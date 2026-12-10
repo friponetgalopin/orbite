@@ -123,7 +123,7 @@
   .bac {
     position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; user-select: none;
     -webkit-user-select: none; font-size: var(--step--1);
-    & canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    & #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
     & .tabular { font-size: var(--step-2); font-weight: 600; }
     & .sub { color: var(--color-mute); }
   }
@@ -180,7 +180,10 @@
     & .btn-primary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
   }
   #sommaire h2 { font-size: var(--step-3); }
-  #m-continuer { justify-self: start; }
+  /* Départ : « Reprendre » en grand sur toute la largeur, les deux autres à moitié chacun en dessous. */
+  #m-continuer { display: grid; gap: 0.2em; min-height: 4.5rem; min-width: 0; font-size: var(--step-1); font-weight: 600; & small { font-size: var(--step--1); font-weight: 400; opacity: 0.8; } }
+  #sommaire .btns .btn { min-width: 0; }
+  #sommaire .btns { display: grid; grid-template-columns: 1fr 1fr; }
   /* Table des matières : nom, points de conduite, étoiles. */
   .toc {
     & h3 { font-size: var(--step--1); color: var(--color-ink); border-bottom: 1px solid var(--color-line); padding-bottom: var(--space-1); margin-top: var(--space-2); }
@@ -190,11 +193,36 @@
       display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--tap);
       border: 0; background: none; cursor: pointer; text-align: left; color: var(--color-ink);
       &::before { content: counter(niv) "."; color: var(--color-mute); min-width: 2ch; }
-      &:hover { color: var(--color-accent); }
+      &:hover:enabled { color: var(--color-accent); }
+      &:disabled { cursor: default; color: var(--color-mute); }
     }
+    & .ferme { color: var(--color-mute); }
     & .points { flex: 1; border-bottom: 1px dotted var(--color-mute); translate: 0 0.35em; }
     & .etoiles { color: var(--color-cible); letter-spacing: 0.1em; }
     & .vide { color: var(--color-mute); }
+  }
+  /* Album : le nombre de planètes visitées, en grand comme la vitesse du jeu. */
+  .visites:empty { display: none; }
+  .visites { color: var(--color-mute); & b { font: 600 var(--step-3) / 1 var(--font-mono); color: var(--color-ink); font-variant-numeric: tabular-nums; } }
+  /* Album : une planche de vignettes dessinées au trait du jeu ; ce qui manque, en pointillé et en gris. */
+  .album {
+    list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3) var(--space-2);
+    & li { display: grid; justify-items: center; align-content: start; gap: var(--space-1); text-align: center; }
+    & b { font: italic 500 var(--step-0) / 1.2 var(--font-note); color: var(--color-ink); }
+    & .manque b { color: var(--color-mute); }
+    @media (max-width: 30rem) { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* Passage de galaxie : le trajet dessiné, puis le nom de la nouvelle galaxie en grand. */
+  .passage {
+    & canvas { width: 100%; height: 9rem; }
+    & h2 { font-size: var(--step-3); }
+  }
+  /* Page de garde de l'album : chaque entrée est un bouton qui ouvre sa page. */
+  .garde {
+    grid-template-columns: repeat(2, 1fr);
+    & .page { display: grid; justify-items: center; gap: var(--space-1); width: 100%; padding: var(--space-1); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    & .page:hover:enabled b { color: var(--color-accent); }
+    & .page:disabled { cursor: default; }
   }
   .but { color: var(--color-ink); font-weight: 600; font-size: var(--step-0); }
   .contraintes { color: var(--color-cible); &:empty { display: none; } }

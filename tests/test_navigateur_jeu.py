@@ -27,23 +27,82 @@ def test_page_sans_erreur(page):
 
 
 def test_menus(page):
-    """Entrée : le sommaire, avec tous les niveaux ; un niveau choisi ouvre sa fiche de départ ; « Commencer » la
-    ferme ; « Sommaire » rouvre le sommaire. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
+    """Entrée : le sommaire, trois boutons. « Niveaux » : seul le premier niveau est ouvert, les galaxies suivantes
+    sont pliées ; un niveau choisi ouvre sa fiche de départ. « Album » : la page de garde, une galaxie s'ouvre, une
+    autre pas encore. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
     assert page.locator("#sommaire").is_visible()
-    assert page.locator("#m-galaxies .ligne").count() == page.evaluate(
-        "async () => (await import('/static/js/orbite/niveaux.js')).NIVEAUX.length"
+    assert page.locator("#m-continuer").inner_text().split("\n") == ["Paré au décollage", "Le Berceau, niveau 1"]
+    page.locator("#m-niveaux").click()
+    lignes = page.locator("#n-galaxies .ligne")
+    assert lignes.count() == 9 and lignes.nth(0).is_enabled() and lignes.nth(1).is_disabled()
+    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["Galaxie 2 verrouillée", "Galaxie 3 verrouillée"]
+    page.locator("#n-retour").click()
+    page.locator("#m-album").click()
+    pages = page.locator("#g-grille .page")
+    assert pages.count() == 4 and pages.nth(1).is_enabled() and pages.nth(2).is_disabled()
+    pages.nth(1).click()
+    assert page.locator("#a-titre").inner_text() == "Le Berceau"
+    page.locator("#a-retour").click()
+    pages.nth(0).click()
+    assert page.locator("#a-titre").inner_text() == "Objets du ciel"
+    page.locator("#a-retour").click()
+    page.locator("#g-retour").click()
+    page.locator("#m-niveaux").click()
+    lignes.nth(0).click()
+    assert (
+        page.locator("#p-rang").inner_text() == "Nouvelle galaxie"
+        and page.locator("#p-nom").inner_text() == "Le Berceau"
     )
-    page.locator("#m-galaxies .ligne").nth(1).click()
+    page.locator("#p-entrer").click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
-    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 2"
-    assert page.locator("#d-but").inner_text() == "Faisons escale sur deux planètes."
+    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 1"
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
     page.locator("#d-partir").click()
     assert not page.locator("#depart").is_visible()
     page.locator("#b-menu").click()
     assert page.locator("#sommaire").is_visible()
     page.locator("#m-continuer").click()
+    page.locator("#p-entrer").click()
     page.locator("#d-partir").click()
+    assert page.errors == []
+
+
+def test_tout_deverrouiller(page):
+    """« ?tout » dans l'adresse : tous les niveaux et toutes les galaxies s'ouvrent, sans rien écrire."""
+    page.goto(page.url.split("?")[0] + "?tout")
+    page.locator("#m-niveaux").click()
+    lignes = page.locator("#n-galaxies .ligne")
+    n = page.evaluate("async () => (await import('/static/js/orbite/niveaux.js')).NIVEAUX.length")
+    assert lignes.count() == n and all(lignes.nth(k).is_enabled() for k in range(n))
+    assert page.evaluate("localStorage.getItem('orbite-progression')") is None
+    page.goto(page.url.split("?")[0])
+
+
+def test_entree_de_galaxie(page):
+    """Avant le niveau 1 d'une galaxie : « Nouvelle galaxie » la première fois, « Galaxie 2 » une fois ce niveau
+    réussi ; le bouton fait ce qu'on lui a donné."""
+    r = page.evaluate("""async () => {
+      const { passage } = await import('/static/js/orbite/passage.js');
+      const { NIVEAUX } = await import('/static/js/orbite/niveaux.js');
+      const i = NIVEAUX.findIndex((n) => n.galaxie === 1), t = (id) => document.getElementById(id).textContent;
+      let entre = false, lu = [];
+      for (const prog of [{}, { [NIVEAUX[i].id]: 1 }]) {
+        passage(i, prog, () => { entre = true; });
+        lu.push(t('p-rang'), t('p-nom'));
+        document.getElementById('p-entrer').click(); document.getElementById('passage').close();
+      }
+      passage(0, {}, () => {}); lu.push(t('p-nom')); document.getElementById('passage').close();
+      return [...lu, t('p-entrer'), entre];
+    }""")
+    assert r == [
+        "Nouvelle galaxie",
+        "Le Gouffre",
+        "Galaxie 2",
+        "Le Gouffre",
+        "Le Berceau",
+        "Entrer dans le Berceau",
+        True,
+    ]
     assert page.errors == []
 
 

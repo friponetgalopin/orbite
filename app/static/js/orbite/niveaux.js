@@ -8,14 +8,19 @@
 // l'écran) tourne son grand axe : on y entre le mieux en le traversant, il choisit donc d'où l'on arrive. Avec une
 // vitesse minimale, c'est une porte de vitesse.
 // raccourci : seuils d'étoiles calés sur des lancers simulés (8 déc.), à régler en jouant (TODO.md).
+// Album d'une galaxie (carnet.js) : une planète de chaque famille (atlas.js), en s'y accrochant, et une ou deux
+// planètes remarquables { nom, ou: [x, y] } (la plus proche du point), loin des objectifs des niveaux (plus de
+// 1 000 px de toute cible et de tout anneau) : on les photographie en passant tout près (PHOTO dans niveau.js).
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
 // planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
-  { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {} },
+  { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
+    remarquables: [{ nom: 'la Géante', ou: [1127, 937] }, { nom: 'la Naine du bord', ou: [-603, 1926] }] },
   // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
   { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
+    remarquables: [{ nom: 'la Géante', ou: [2464, -502] }, { nom: 'la Sentinelle', ou: [27, 2928] }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
       plis: true, lunes: true, doubles: true, etirees: true,
       formules: ['r_s = 2GM/c²', 'horizon : ne pas franchir', 'Φ = −μ / r', 'fronde : Δv ≈ 2u', "fronde, pas d'accroche",
@@ -25,6 +30,7 @@ export const GALAXIES = [
   // Carrière (graine 3) : des amas d'astéroïdes [x, y, rayon, nombre de cailloux] et des planètes friables [x, y]
   // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
   { nom: 'La Carrière', graine: 3, rayon: 3200,
+    remarquables: [{ nom: 'la Vigie', ou: [738, -2844] }, { nom: 'la Solitaire', ou: [441, 2751] }],
     amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
       [1500, 2100, 220, 30], [2200, -1300, 220, 30], [-144, 1192, 150, 18]],
     trous: [[1400, 1100]],
@@ -81,13 +87,13 @@ export const NIVEAUX = [
   // (elles éclatent en astéroïdes derrière soi) et le trou noir de l'est. Plusieurs routes à chaque fois.
   { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
     but: "Cap sur la planète entourée." }, // derrière le mur d'amas : le contourner ou rebondir dessus
-  { id: 'g3-2', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
+  { id: 'g3-7', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
     but: "Cap sur la planète entourée." }, // route courte par trois friables, qui éclatent derrière soi
-  { id: 'g3-3', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
+  { id: 'g3-8', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
     but: "Tournée d'inspection : cinq planètes." },
-  { id: 'g3-4', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
+  { id: 'g3-9', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
     etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
-  { id: 'g3-5', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
+  { id: 'g3-10', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
     etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // un amas devant elle
   { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
