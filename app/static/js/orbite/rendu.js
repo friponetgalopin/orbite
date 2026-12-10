@@ -66,11 +66,6 @@ export function dessiner(v) {
   ctx.lineWidth = 1 / s; ctx.setLineDash([2 / s, 5 / s]);
   for (const p of vis) { if (!p.mu) continue; ctx.strokeStyle = distance(m, p) < 9 * p.R ? T.cr : T.cr2; ctx.beginPath(); ctx.arc(p.x, p.y, 9 * p.R, 0, 7); ctx.stroke(); }
   ctx.setLineDash([]);
-  if (e && e.a0 !== null && e.tour) { // niveau 1 : le tour en cours, au trait rouge autour de la cible
-    const c = e.cible, pts = [], k = Math.ceil(Math.abs(e.tour) * 12), r = Math.hypot(j.x - c.x, j.y - c.y); // sur l'orbite du joueur
-    for (let i = 0; i <= k; i++) { const a = e.a0 + (e.tour * i) / k; pts.push(c.x + r * Math.cos(a), c.y + r * Math.sin(a)); }
-    plume(pts, 3.2, T.rouge, c.teinte + 5, 0.2);
-  }
   for (const p of e ? e.eclats : []) { // l'éclat d'une friable : quelques traits rouges, un quart de seconde
     if (p.eclatee === undefined || e.temps - p.eclatee > 0.25) continue;
     for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + p.teinte, c = Math.cos(a), si = Math.sin(a); plume([p.x + p.R * c, p.y + p.R * si, p.x + 2.6 * p.R * c, p.y + 2.6 * p.R * si], 2.2, T.rouge, p.teinte + k, 0.2); }

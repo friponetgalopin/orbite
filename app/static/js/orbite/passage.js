@@ -40,7 +40,8 @@ function dessiner(c, ga, gb, t) {
 // Ouvre l'entrée du niveau i (premier de sa galaxie). entrer : ce que fait le bouton.
 export function passage(i, prog, entrer) {
   const gi = NIVEAUX[i].galaxie, ga = GALAXIES[gi - 1], gb = GALAXIES[gi];
-  $('p-rang').textContent = prog[NIVEAUX[i].id] ? `Galaxie ${gi + 1}` : 'Nouvelle galaxie';
+  const deja = !!prog[NIVEAUX[i].id]; // pas de numéro de galaxie (gacarrere, 10 déc.) : seulement « Nouvelle galaxie » la 1re fois
+  $('p-rang').textContent = deja ? '' : 'Nouvelle galaxie'; $('p-rang').hidden = deja;
   $('p-nom').textContent = gb.nom;
   $('p-entrer').textContent = `Entrer dans ${gb.nom[0].toLowerCase()}${gb.nom.slice(1)}`;
   $('p-entrer').onclick = entrer;

@@ -20,7 +20,7 @@ Format d'une entrée :
 ## 2026-12-10 — Tour complet au niveau 1, photo en orbite basse, bandeau du bas allégé (gacarrere + Claude)
 
 - Fait : niveau 1 (nouvel id g1-16) : objectif `orbite`, un tour complet accroché à la cible, dessiné au trait
-  rouge sur l'orbite du joueur ; lâcher remet le tour à zéro. Recherche de lancers : 214 réussites sur 840, de
+  rouge sur l'orbite du joueur (retiré le même jour, gacarrere : pas nécessaire) ; lâcher remet le tour à zéro. Recherche de lancers : 214 réussites sur 840, de
   3,6 s à 12,8 s ; étoiles 4 s / 7 s.
 - Fait : la photo, c'est s'accrocher à moins de PHOTO = 2,5 rayons du centre (niveau.js, `e.photos`). Seules les
   planètes photographiées entrent dans l'album : leur famille (`photographierFamille`, carnet.js), la remarquable
