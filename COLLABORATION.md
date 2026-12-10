@@ -46,8 +46,9 @@ Format d'une entrée :
   derrière le mur d'amas), La passerelle (route courte par trois friables), Tournée de la Carrière (5 escales),
   Le Gravier (deux anneaux autour d'un amas), Au ras du Tas (photo à moins de 0,10 UA, un amas ajouté devant la
   planète), La Carrière (finale : trou noir ajouté en (1400, 1100), deux friables de plus, un amas). Consignes
-  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
-  sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
+  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement. Corrigé le 10 déc. :
+  les nouveaux niveaux avaient repris les ids g3-2 à g3-5 des anciennes expéditions (leurs étoiles s'affichaient
+  sur d'autres niveaux) ; ils sont devenus g3-7 à g3-10. Le Mur garde g3-1 (même cible qu'avant).
 - Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
   (0 à 8 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties, refaites après le passage de
   `loin` à 0,25.
