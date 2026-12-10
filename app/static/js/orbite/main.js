@@ -43,7 +43,7 @@ function demarrer() {
     jouer(i); if (rang(e.n)[0] === 1) passage(i, prog, depart); else depart();
   }
   function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
-  const voir = (remplir) => { remplir(); ouvrir('album'); };
+  const voir = (remplir) => { ouvrir('album'); remplir(); }; // ouvert d'abord : la carte prend la largeur du dialog
   function garde() {
     remplirGarde(e.m.theme, prog, (gi) => voir(() => remplirAlbum(gi, e.m.theme)), () => voir(() => remplirObjets(e.m.theme)));
     ouvrir('garde');

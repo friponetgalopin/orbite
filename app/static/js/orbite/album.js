@@ -2,6 +2,7 @@
 // du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nommées « ??? » (gacarrere, 10 déc.).
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, caillou, corps, fissures, viseur } from "./atlas.js";
+import { dessinerCarte } from "./carte.js";
 import { OBJETS, PROPRES, dansAlbum, nbAlbum, nbPlanetes, nbReleves, objetVu, propres, tailleAlbum } from "./carnet.js";
 import { debloque } from "./menus.js";
 import { trouNoir } from "./gravite.js";
@@ -60,6 +61,7 @@ export function remplirAlbum(gi, theme) {
     const p = planeteVers(m, ...ou), eu = dansAlbum(gi, nom);
     items.push([vignette(p.teinte, eu, !eu, undefined, motif), nom, eu]);
   }
+  $('a-carte').hidden = false; dessinerCarte($('a-carte'), gi);
   habiller(theme);
   $('a-titre').textContent = g.nom;
   $('a-compte').replaceChildren(el('b', '', nbReleves(gi)), ` planètes visitées sur ${nbPlanetes(gi)}`);
@@ -72,6 +74,7 @@ export function remplirObjets(theme) {
   const items = Object.entries(OBJETS).map(([k, nom]) => [vignette(0, objetVu(k), false, k), nom, objetVu(k)]);
   habiller(theme);
   $('a-titre').textContent = 'Objets du ciel';
+  $('a-carte').hidden = true;
   $('a-compte').replaceChildren();
   planche(items);
 }
