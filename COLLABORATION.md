@@ -7,6 +7,14 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-10 — TODO rangée
+
+Avec gacarrere : TODO.md réorganisée sans rien perdre. Lignes périmées retirées (« Faire jouer les 12 niveaux »,
+expéditions de la galaxie 3, « La fronde », étoiles autres que les sauts, mort selon le niveau, galaxies en carte
+fixe, niveaux à débloquer : déjà faits ou abandonnés). Doublons fusionnés (carte au menu, sons, pause). Le reste
+est rangé en « À jouer à la main », « Décidé, à coder », « Chantiers à documenter », « Mesures sur un vrai
+téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont dans une rubrique « Fait » en bas.
+
 ## AAAA-MM-JJ — sujet (qui)
 
 - Fait : ce qui a changé, du point de vue de l'utilisateur puis des données (tables, routes, tâches).
