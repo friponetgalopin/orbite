@@ -17,6 +17,41 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
+
+- Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;
+  `uv run banc` donne en plus, par niveau, les réussites d'un lancer, les 3★ et la meilleure mesure.
+- Fait : galaxie 2 = Le trou noir (g2-1, gardé), puis cinq niveaux aux nouveaux ids : Le Gouffre (g2-7, cible
+  au bout, la ligne droite frôle T3), La ronde (g2-8, deux anneaux : entre T2 et T3, et au-dessus), Au bord du
+  gouffre (g2-9, photo de la planète la plus proche d'un trou), Tournée sombre (g2-10, six escales, au temps),
+  La traversée (g2-11, la ligne droite passe entre T2 et T3). Retirés : Coup de fouet (porte de vitesse, à
+  reprendre avec son visuel), De l'autre côté, Le couloir, Derrière les trous, l'ancienne Tournée sombre.
+  Données : `niveaux.js` ; les anciennes étoiles g2-2 à g2-6 restent stockées sans être affichées.
+- Vérifié (joueur au hasard, 250 parties) : Gouffre 17 réussites dont 5 d'un lancer ; photo 14 dont 7 d'un
+  lancer (le plus facile en lancer direct, 2,8 %) ; Tournée 39 ; Traversée 19 dont 1 ; 3★ obtenues partout.
+- Décision : La ronde passe de trois à deux anneaux. À trois, 1 réussite sur 800 parties au hasard et 1 sur
+  2 808 en recherche ciblée (une accroche au plus) ; à deux, 11 solutions sur 2 808, par plusieurs routes, la
+  meilleure en 4,5 s.
+
+## 2026-12-09 — Planches des thèmes de galaxie dans le dépôt (gacarrere + Claude)
+
+- Fait : les deux planches des 8 thèmes validées le 8 déc. (I à III en jeu, IV à VIII à faire) sont dans
+  `docs/galaxies/`, avec les règles du thème, les couleurs d'accent, les planètes, les vaisseaux et la mécanique
+  envisagée de chaque galaxie. Référencées dans CLAUDE.md et NIVEAUX.md.
+- Pourquoi : qu'un autre agent qui crée ou habille une galaxie parte de ce qui a été validé, pas de zéro.
+
+## 2026-12-09 — Galaxie 3 refaite : six niveaux courts (gacarrere + Claude)
+
+- Fait : les cinq expéditions (jusqu'à 7 étapes) sont remplacées par six niveaux d'une étape : Le Mur (cible
+  derrière le mur d'amas), La passerelle (route courte par trois friables), Tournée de la Carrière (5 escales),
+  Le Gravier (deux anneaux autour d'un amas), Au ras du Tas (photo à moins de 0,10 UA, un amas ajouté devant la
+  planète), La Carrière (finale : trou noir ajouté en (1400, 1100), deux friables de plus, un amas). Consignes
+  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
+  sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
+- Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
+  (0 à 8 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties, refaites après le passage de
+  `loin` à 0,25.
+
 ## 2026-12-09 — Vitesse moins variable sur l'orbite : `loin` 0,5 → 0,25 (gacarrere + Claude)
 
 - Fait : réglage par défaut `loin` (ralentissement au loin, `CFG_DEF` dans gravite.js) passé de 0,5 à 0,25 : sur
@@ -35,7 +70,8 @@ Format d'une entrée :
 - Correction (Claude, même jour) : les seuils de « Coup de fouet » restent atteignables. La vitesse y vient de la
   plongée près du trou noir, pas de l'orbite ; le banc mesurait des mondes sans trou noir. Simulation avec
   `loin` = 0,25 : lancers directs, 171 réussites sur 1 440, vitesse de pointe médiane 1 376, 90ᵉ centile 1 739,
-  max 2 093 px/s ; joueur au hasard, 148 sur 3 000, max 2 313. Seuils 1 600 / 1 350 gardés.
+  max 2 093 px/s ; joueur au hasard, 148 sur 3 000, max 2 313. Mesure faite sur une branche en retard : le
+  niveau avait déjà été retiré de main avec la refonte de la galaxie 2 ; elle reste utile pour les portes de vitesse.
 
 ## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
 

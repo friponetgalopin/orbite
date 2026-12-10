@@ -23,14 +23,16 @@ Demandés par gacarrere le 8 déc. :
   à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
 - [ ] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi ? Aujourd'hui tout est ouvert (à trancher)
 - [ ] [S] Distinguer visuellement la planète de départ
+- [x] [XS] « Coup de fouet » : seuils d'étoiles de vitesse hors d'atteinte depuis `loin` = 0,25 (9 déc.) : niveau
+  retiré avec la refonte de la galaxie 2 ; à reprendre avec les portes de vitesse
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
-  les distingue des anneaux (« Coup de fouet », galaxie 2)
+  les distingue des anneaux (aucune porte en jeu depuis le 9 déc.)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
 - [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » : piste retenue le 8 déc., la photo d'une
   planète remarquable (voir l'album ci-dessous) ; reste à décider ce qu'on fait des niveaux « à moins de X »
   sur des planètes ordinaires
 - [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche
-  automatique, qui ne sait faire qu'une accroche) et « Derrière les trous » ; la consigne
+  automatique, qui ne sait faire qu'une accroche) ; « Derrière les trous » retiré le 9 déc. ; la consigne
   d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
 - [ ] [S] Rendre les planètes visitées plus visibles, et garder ce marqueur d'un niveau à l'autre dans une même
   galaxie (à trancher : le garder ou non)
@@ -104,10 +106,11 @@ Demandés par gacarrere le 8 déc. :
 
 ## Pistes de conception (à discuter avant d'approfondir)
 
-- [ ] [L] Refaire la galaxie 2 selon les règles de CLAUDE.md (jouer, pas apprendre) : proposition du 9 déc. à
-  valider (Le Gouffre, La ronde, Au bord du gouffre, Moteur bridé, Tournée sombre, La traversée)
-- [ ] [L] Refaire la galaxie 3 selon les mêmes règles ; la planète friable explose en astéroïdes après l'escale
-  (un seul moment visuel marquant), au lieu de s'effondrer en éboulis sur place
+- [x] [L] Refaire la galaxie 2 selon les règles de CLAUDE.md (jouer, pas apprendre) (9 déc.)
+- [ ] [S] Jouer la galaxie 2 à la main : seuils d'étoiles calés sur un joueur simulé (9 déc.)
+- [x] [L] Refaire la galaxie 3 selon les mêmes règles ; la planète friable explose en astéroïdes après l'escale
+  (un seul moment visuel marquant), au lieu de s'effondrer en éboulis sur place (9 déc.)
+- [ ] [S] Jouer la galaxie 3 à la main : seuils d'étoiles calés sur un joueur simulé au hasard (9 déc.)
 
 - [ ] Galaxies : chaque galaxie est une carte fixe, finie et limitée, partagée par plusieurs niveaux, pour que le
   joueur apprenne à la connaître ; on change de galaxie tous les X niveaux. Une galaxie a son caractère

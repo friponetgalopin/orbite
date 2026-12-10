@@ -97,7 +97,7 @@ def test_niveau_anneaux_et_porte(page):
         + """
         const passer = (e, a, v) => { Object.assign(e.m.joueur, { x: a.x, y: a.y, vx: v, vy: 0 }); suivre(e, DT); };
         const e = par('g1-12'); partir(e); for (const a of [...e.anneaux].reverse()) passer(e, a, 0);
-        const g = par('g2-2'); partir(g); const porte = g.anneaux[0];
+        const g = par('g2-1'); partir(g); const porte = g.anneaux[0]; porte.vmin = 1000; // aucune porte en jeu aujourd'hui
         passer(g, porte, porte.vmin - 50); const lent = { passe: porte.passe, message: g.message }; passer(g, porte, porte.vmin + 50);
         P.NIVEAUX[0].decollage = 300; const f = P.lancerNiveau(0); delete P.NIVEAUX[0].decollage; P.viser(f.m, 0, -2000);
         const a = { x: 0, y: 0, r: 100, rot: 0 }, ellipse = [P.dansAnneau(a, 90, 0), P.dansAnneau(a, 0, 30), P.dansAnneau(a, 0, 60)];
@@ -112,37 +112,18 @@ def test_niveau_anneaux_et_porte(page):
     assert r["debout"] == [True, False]  # tourné d'un quart de tour : grand axe vertical
 
 
-def test_trou_noir_coup_de_fouet_faisable(page):
-    """« Coup de fouet » : porte à 1 000 px/s près du trou noir, décollage à 800 au plus ; passable en plongeant
-    près du trou noir. On cherche un lancer qui marche."""
-    r = run(
-        page,
-        NIV
-        + """
-        for (let k = 0; k < 120; k++) for (const f of [800, 650, 500]) {
-            const e = par('g2-2'), m = e.m, a = (k * 3 * Math.PI) / 180;
-            P.viser(m, f * Math.cos(a), f * Math.sin(a)); P.decoller(m);
-            for (let t = 0; t < 10 && !e.fin; t += DT) { P.pas(m); P.suivreNiveau(e, DT); }
-            if (e.fin && e.fin.reussi) return { k, f };
-        }
-        return null;
-        """,
-    )
-    assert r is not None
-
-
 def test_trou_noir_regles(page):
     """Ignoré par l'accroche ; l'horizon aspire ; la trajectoire prédite, elle, ne change rien."""
     r = run(
         page,
         NIV
         + """
-        const a = par('g2-2'); partir(a); const ta = a.m.trous[0];
+        const a = par('g2-1'); partir(a); const ta = a.m.trous[0];
         Object.assign(a.m.joueur, { x: ta.x, y: ta.y - 100, vx: 900, vy: 0 });
         const proche = P.planeteProche(a.m); P.appuyer(a.m);
         const ignore = proche !== ta && (!a.m.prise || a.m.prise.p !== ta);
-        const c = par('g2-2'); partir(c); const tc = c.m.trous[0];
-        // Sous le trou noir : la chute évite la porte.
+        const c = par('g2-1'); partir(c); const tc = c.m.trous[0];
+        // Sous le trou noir : la chute évite l'anneau.
         Object.assign(c.m.joueur, { x: tc.x, y: tc.y + 200, vx: 0, vy: 0 }); P.prediction(c.m); const apresPred = !!c.m.aspire;
         suivre(c, 3);
         return { ignore, apresPred, chute: c.fin };
@@ -188,7 +169,10 @@ def test_carriere_amas_friables_etapes(page):
         Object.assign(f.m.joueur, { x: q.x + 4 * q.R, y: q.y, vx: 0, vy: 0 }); suivre(f, DT);
         const autour = f.m.cailloux.slice(nc).filter((c) => Math.hypot(c.x - q.x, c.y - q.y) <= 2 * q.R).length;
         const eclat = { avant, apres: f.m.planetes.includes(q), assez: autour >= 5 };
-        const e = par('g3-3'), etapes = []; let message = ''; partir(e);
+        const n1 = P.NIVEAUX.find((n) => n.id === 'g3-1'), sauve = n1.objectif; // aucun niveau n'a d'étapes aujourd'hui
+        n1.objectif = { type: 'etapes', etapes: [{ type: 'cible', cible: [1877, 344], but: 'A' },
+            { type: 'anneaux', anneaux: [[-350, -950, 90, 0]], but: 'B' }] };
+        const e = par('g3-1'), etapes = []; let message = ''; partir(e);
         for (const o of e.n.objectif.etapes) {
             if (o.type === 'cible') aller(e, e.cible);
             else { lacher(e); const an = e.anneaux[0]; Object.assign(e.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(e, DT); }
@@ -196,15 +180,11 @@ def test_carriere_amas_friables_etapes(page):
             if (!e.fin) lacher(e);
         }
         return { rebond, caillou: !!prise && prise.caillou, tenue, apres, eclat, etapes, reussi: e.fin && e.fin.reussi,
-                 texte: (() => { const x = par('g3-3'); return P.texteObjectif(x); })(), but: P.consigne(e.n).but, message };
+                 texte: (() => { const x = par('g3-1'); n1.objectif = sauve; return P.texteObjectif(x); })(), message };
         """,
     )
     assert r["rebond"] == [-300, 0] and not r["caillou"]
     assert r["tenue"] and r["apres"] == {"mu": 0, "accroche": False}
     assert r["eclat"] == {"avant": True, "apres": False, "assez": True}
-    assert r["etapes"] == [[1, False], [2, False], [3, False], [4, False], [4, True]] and r["reussi"]
-    assert r["texte"] == "étape 1 sur 5 : planète entourée"
-    assert (
-        r["but"].startswith("Traversée de la Carrière")
-        and r["message"] == "Étape 1 réussie. Franchissons l'anneau, au ras des astéroïdes."
-    )
+    assert r["etapes"] == [[1, False], [1, True]] and r["reussi"]
+    assert r["texte"] == "étape 1 sur 2 : planète entourée" and r["message"] == "Étape 1 réussie. B"
