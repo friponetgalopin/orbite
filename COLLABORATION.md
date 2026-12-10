@@ -25,8 +25,8 @@ Format d'une entrée :
 - Fait : `pousser` (comete.js) souffle selon −u jusqu'à 520 px/s ; queue de 40 à 320 px de large (40 : la largeur de
   la boule, pour que la zone colle au dessin) ; `cometeJeu` (atlas.js) dessine huit mèches qui partent du pourtour
   arrière de la boule.
-- Question ouverte (gacarrere) : la tête, à rendre plus « glace » ; quatre maquettes (bloc à facettes, boule
-  givrée, flocon, noyau givré).
+- Décision (gacarrere) : tête « noyau givré » (maquette d) : boule cabossée, aiguilles de givre sur l'avant,
+  tournées dans le sens de la comète. Écartés : bloc à facettes, boule givrée, flocon.
 
 ## 2026-12-10 — Comètes : deux corrections après essai sur téléphone (gacarrere + Claude)
 

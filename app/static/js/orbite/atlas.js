@@ -2,7 +2,7 @@
 // formules en marge, semées par zones de 600 px et toujours les mêmes pour une galaxie ; puis les quatre familles de
 // planètes et le vaisseau. Purement visuel : rien ici ne touche à la physique.
 import { rngGraine } from "./gravite.js";
-import { P, T, ecrire, plein, plume, ptsCercle, ptsLigne } from "./plume.js";
+import { N, P, T, ecrire, plein, plume, ptsCercle, ptsLigne } from "./plume.js";
 
 const FORMULES = ['F = μ / r²', 'v² = μ (2/r − 1/a)', 'T² ∝ a³', 'v_lib = √(2μ/r)', 'Δv ?', 'r_p = a (1 − e)', 'L = r · v  (cste)', 'E = ½ v² − μ/r', 'portée : 9 R', 'à revoir !'];
 const CONSTELLATIONS = ['la Fronde', 'le Compas', "l'Hameçon", 'la Corde', 'le Pendule', 'la Balance', 'le Sextant', 'la Plume', 'le Cerf-volant', "l'Ancre"];
@@ -78,7 +78,12 @@ export function cometeJeu(c, q, R, [w0, w1], L) {
     }
     plume(pts, Math.abs(f) === 1 ? 1.6 : 1, T.ombre, f * 7 + 3, 0.6, (t) => 1 - 0.85 * t);
   }
-  P.ctx.fillStyle = T.fill; P.ctx.beginPath(); P.ctx.arc(q.x, q.y, R, 0, 7); P.ctx.fill(); plume(ptsCercle(q.x, q.y, R, 5), 2.2, T.ink, 5, 0.2);
+  // Tête : noyau givré (maquette d, gacarrere 10 déc.) : boule cabossée, aiguilles de givre sur l'avant.
+  const ang = Math.atan2(c.uy, c.ux), bord = [];
+  for (let i = 0; i <= 40; i++) { const a = (i / 40) * 2 * Math.PI, r = R * (1 + 0.12 * N(a * 1.6, 3)); bord.push(q.x + r * Math.cos(a), q.y + r * Math.sin(a)); }
+  P.ctx.fillStyle = T.fill; P.ctx.beginPath(); P.ctx.moveTo(bord[0], bord[1]); for (let i = 2; i < bord.length; i += 2) P.ctx.lineTo(bord[i], bord[i + 1]); P.ctx.fill();
+  plume(bord, 2.2, T.ink, 3, 0.1, plein);
+  for (let k = -3; k <= 3; k++) { const a = ang + k * 0.32, co = Math.cos(a), si = Math.sin(a); plume([q.x + R * 1.15 * co, q.y + R * 1.15 * si, q.x + R * 1.6 * co, q.y + R * 1.6 * si], 1.1, T.ombre, k, 0.05, plein); }
 }
 // Dans le repère de l'écran : noms et numéros de catalogue. ecran(x, y) convertit un point du monde.
 export function texteCiel(m, vue, ecran, W, H) {
