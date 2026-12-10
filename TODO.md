@@ -23,14 +23,16 @@ Demandés par gacarrere le 8 déc. :
   à usage unique, chrono) ; aujourd'hui seules la dérive et le trou noir font perdre
 - [x] [XS] Niveaux verrouillés tant que le précédent n'est pas réussi (9 déc. : oui, `?tout` ouvre tout pour nos tests)
 - [ ] [S] Distinguer visuellement la planète de départ
+- [x] [XS] « Coup de fouet » : seuils d'étoiles de vitesse hors d'atteinte depuis `loin` = 0,25 (9 déc.) : niveau
+  retiré avec la refonte de la galaxie 2 ; à reprendre avec les portes de vitesse
 - [ ] [S] Dessin propre aux portes de vitesse, pour la galaxie qui les introduit ; aujourd'hui seule l'étiquette
-  les distingue des anneaux (« Coup de fouet », galaxie 2)
+  les distingue des anneaux (aucune porte en jeu depuis le 9 déc.)
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
 - [ ] [S] Justifier dans l'univers le « s'accrocher à moins de X » : piste retenue le 8 déc., la photo d'une
   planète remarquable (voir l'album ci-dessous) ; reste à décider ce qu'on fait des niveaux « à moins de X »
   sur des planètes ordinaires
 - [ ] [S] Niveaux à jouer à la main (8 déc.) : « Slalom » (aucune solution trouvée par la recherche
-  automatique, qui ne sait faire qu'une accroche) et « Derrière les trous » ; la consigne
+  automatique, qui ne sait faire qu'une accroche) ; « Derrière les trous » retiré le 9 déc. ; la consigne
   d'un niveau tient aujourd'hui dans la ligne d'info du bas, en attendant l'écran de début de niveau
 - [x] [S] Planètes visitées plus visibles et gardées d'un niveau à l'autre : un fanion (9 déc., branche collection)
 - [x] [M] Carte de chaque galaxie au menu : planètes relevées comptées (« 3 sur 23 ») (9 déc., branche collection)
@@ -51,8 +53,9 @@ Demandés par gacarrere le 8 déc. :
   portage)
 - [ ] [M] Gravité : traiter les questions ouvertes de la passation, une seule à la fois, comparée à l'état précédent
   (origine : passation d'orbit-hopper, §9, 7 déc.) :
-  1. vitesse ressentie comme aléatoire : ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain,
-     rien n'indique le bon moment (piste non validée : repère visuel du point proche) ;
+  1. vitesse ressentie comme trop variable (trop lent : chiant ; trop rapide : injouable, surtout sur téléphone) :
+     ×1,47 en lâchant au point proche d'un ovale, ×0,64 au point lointain. 9 déc. : `loin` 0,5 → 0,25 (environ
+     ×1,21 et ×0,80), à jouer. Si ça ne suffit pas : compresser la vitesse de sortie vers une cible au lâcher ;
   2. orbites longues : accroche à 20 rayons, tour de 17 à 20 s (plafonner la durée du tour : refusé) ;
   3. 96 % d'orbites ovales ; fréquence des orbites cassées jamais mesurée ;
   4. ~~banc de ~4 min~~ : 38 s une fois porté dans Chromium, réglé.
@@ -103,6 +106,12 @@ Demandés par gacarrere le 8 déc. :
   Internet par le workflow (origine : init)
 
 ## Pistes de conception (à discuter avant d'approfondir)
+
+- [x] [L] Refaire la galaxie 2 selon les règles de CLAUDE.md (jouer, pas apprendre) (9 déc.)
+- [ ] [S] Jouer la galaxie 2 à la main : seuils d'étoiles calés sur un joueur simulé (9 déc.)
+- [x] [L] Refaire la galaxie 3 selon les mêmes règles ; la planète friable explose en astéroïdes après l'escale
+  (un seul moment visuel marquant), au lieu de s'effondrer en éboulis sur place (9 déc.)
+- [ ] [S] Jouer la galaxie 3 à la main : seuils d'étoiles calés sur un joueur simulé au hasard (9 déc.)
 
 - [ ] Galaxies : chaque galaxie est une carte fixe, finie et limitée, partagée par plusieurs niveaux, pour que le
   joueur apprenne à la connaître ; on change de galaxie tous les X niveaux. Une galaxie a son caractère

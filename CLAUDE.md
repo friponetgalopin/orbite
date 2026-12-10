@@ -11,6 +11,8 @@ l'une construit un prototype, la suivante l'autre personne l'utilise et écrit s
 | [STACK.md](STACK.md) | toute la stack technique : règles, commandes, défauts, backend, frontend, déploiement, VPS | lire la section concernée avant d'écrire du code ; ses défauts s'appliquent sans redemander |
 | [TODO.md](TODO.md) | la liste cochable, du bug à la piste long terme, avec une taille XS à XL | ajouter ce que tu repères, cocher ce qui est fait et en ligne |
 | [COLLABORATION.md](COLLABORATION.md) | le journal : ce qui a été fait et décidé, et pourquoi | le lire en début de session ; ajouter une entrée en fin de session ; ne pas rouvrir une décision qui y figure sans raison nouvelle |
+| [NIVEAUX.md](NIVEAUX.md) | concevoir, vérifier et documenter une galaxie et ses niveaux | le lire avant de proposer ou de coder un niveau |
+| [docs/galaxies/](docs/galaxies/README.md) | les planches validées des 8 thèmes de galaxie (I à III en jeu, IV à VIII à faire) | les regarder avant de créer ou d'habiller une galaxie |
 | [REVIEW.md](REVIEW.md) | les retours d'utilisation de la semaine de revue | transformer chaque retour en ligne de TODO.md, puis le cocher |
 
 ## Conversation
@@ -72,6 +74,18 @@ barreau qui marche entièrement :
   (« Enregistrer », pas « Valider ») et garde ce nom jusqu'au message de confirmation. Une erreur dit ce qui s'est
   passé et comment corriger, sans s'excuser. Un écran vide invite à agir.
 - Vérifier avec `uv run shot`, regarder, et retirer un accessoire avant de conclure.
+
+## Conception des galaxies et des niveaux (décidé avec gacarrere, 9 déc.)
+
+- La galaxie 1, le berceau, est la seule qui apprend. Ensuite on joue, on n'apprend plus.
+- Une seule nouveauté par galaxie : G2 les trous noirs, G3 les astéroïdes (les planètes friables explosent en
+  astéroïdes après l'escale, c'est le même phénomène), puis une par galaxie (poursuite, trou de ver…).
+- Les niveaux combinent ce qui est déjà connu ; aucun niveau n'apporte sa propre mécanique.
+- Plusieurs routes possibles, pas une solution unique à trouver ; le danger de la galaxie est sur le chemin.
+- Au plus 2 étapes par niveau, moins d'une minute quand on le réussit.
+- Chaque niveau est vérifié en simulation : faisable, pas d'un seul lancer, 3 étoiles atteignables.
+- Proposer les niveaux et les textes à gacarrere avant de les coder. Le détail (textes, étoiles, vérification,
+  documentation) est dans NIVEAUX.md.
 
 ## Rappels
 

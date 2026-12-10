@@ -160,7 +160,7 @@ export function caillou(p, R = p.R, x = p.x, y = p.y, g = p.teinte) {
   for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()); ctx.beginPath(); ctx.arc(x + d * Math.cos(a), y + d * Math.sin(a), 0.9 / s, 0, 7); ctx.fill(); }
 }
 
-// Planète friable : fissurée à l'accent ; une fois effondrée (plus de gravité), un tas de blocs dans son contour en pointillé.
+// Planète friable : fissurée à l'accent ; elle éclate en cailloux une fois lâchée (niveau.js).
 export function fissures(p) {
   const rnd = rngGraine(Math.round(p.teinte * 13));
   for (let k = 0; k < 3; k++) {
@@ -169,12 +169,6 @@ export function fissures(p) {
     plume(pts, 1.8, T.ink, p.teinte + k, 0.2);
   }
 }
-export function eboulis(p) {
-  const { ctx, s } = P, rnd = rngGraine(Math.round(p.teinte * 7));
-  ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.setLineDash([3 / s, 4 / s]); ctx.beginPath(); ctx.arc(p.x, p.y, p.R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-  for (let k = 0; k < 4; k++) { const a = rnd() * 2 * Math.PI, d = p.R * 0.5 * Math.sqrt(rnd()); caillou(p, p.R * (0.38 + 0.15 * rnd()), p.x + d * Math.cos(a), p.y + d * Math.sin(a), p.teinte + k * 11); }
-}
-
 // Carte : un fanion planté sur chaque planète où l'on s'est déjà accroché dans cette galaxie (carnet.js).
 export function fanion(p) {
   const { ctx, s } = P, a = -2.25, x = p.x + p.R * Math.cos(a), y = p.y + p.R * Math.sin(a), h = 16 / s;

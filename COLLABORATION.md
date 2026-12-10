@@ -17,6 +17,88 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
+
+- Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;
+  `uv run banc` donne en plus, par niveau, les réussites d'un lancer, les 3★ et la meilleure mesure.
+- Fait : galaxie 2 = Le trou noir (g2-1, gardé), puis cinq niveaux aux nouveaux ids : Le Gouffre (g2-7, cible
+  au bout, la ligne droite frôle T3), La ronde (g2-8, deux anneaux : entre T2 et T3, et au-dessus), Au bord du
+  gouffre (g2-9, photo de la planète la plus proche d'un trou), Tournée sombre (g2-10, six escales, au temps),
+  La traversée (g2-11, la ligne droite passe entre T2 et T3). Retirés : Coup de fouet (porte de vitesse, à
+  reprendre avec son visuel), De l'autre côté, Le couloir, Derrière les trous, l'ancienne Tournée sombre.
+  Données : `niveaux.js` ; les anciennes étoiles g2-2 à g2-6 restent stockées sans être affichées.
+- Vérifié (joueur au hasard, 250 parties) : Gouffre 17 réussites dont 5 d'un lancer ; photo 14 dont 7 d'un
+  lancer (le plus facile en lancer direct, 2,8 %) ; Tournée 39 ; Traversée 19 dont 1 ; 3★ obtenues partout.
+- Décision : La ronde passe de trois à deux anneaux. À trois, 1 réussite sur 800 parties au hasard et 1 sur
+  2 808 en recherche ciblée (une accroche au plus) ; à deux, 11 solutions sur 2 808, par plusieurs routes, la
+  meilleure en 4,5 s.
+
+## 2026-12-09 — Planches des thèmes de galaxie dans le dépôt (gacarrere + Claude)
+
+- Fait : les deux planches des 8 thèmes validées le 8 déc. (I à III en jeu, IV à VIII à faire) sont dans
+  `docs/galaxies/`, avec les règles du thème, les couleurs d'accent, les planètes, les vaisseaux et la mécanique
+  envisagée de chaque galaxie. Référencées dans CLAUDE.md et NIVEAUX.md.
+- Pourquoi : qu'un autre agent qui crée ou habille une galaxie parte de ce qui a été validé, pas de zéro.
+
+## 2026-12-09 — Galaxie 3 refaite : six niveaux courts (gacarrere + Claude)
+
+- Fait : les cinq expéditions (jusqu'à 7 étapes) sont remplacées par six niveaux d'une étape : Le Mur (cible
+  derrière le mur d'amas), La passerelle (route courte par trois friables), Tournée de la Carrière (5 escales),
+  Le Gravier (deux anneaux autour d'un amas), Au ras du Tas (photo à moins de 0,10 UA, un amas ajouté devant la
+  planète), La Carrière (finale : trou noir ajouté en (1400, 1100), deux friables de plus, un amas). Consignes
+  sans indication méta (ni direction, ni mode d'emploi). Données : `niveaux.js` seulement ; les ids g3-1 à g3-5
+  sont réutilisés, donc d'anciennes étoiles stockées peuvent s'afficher sur un autre niveau.
+- Vérifié en simulation (joueur au hasard, 250 parties par niveau) : tous faisables, lancers directs rares
+  (0 à 8 sur 250), 3 étoiles obtenues dans chacun. Seuils calés sur ces parties, refaites après le passage de
+  `loin` à 0,25.
+
+## 2026-12-09 — Vitesse moins variable sur l'orbite : `loin` 0,5 → 0,25 (gacarrere + Claude)
+
+- Fait : réglage par défaut `loin` (ralentissement au loin, `CFG_DEF` dans gravite.js) passé de 0,5 à 0,25 : sur
+  l'ovale, la vitesse varie moins entre le point proche et le point lointain (environ ×1,21 et ×0,80 au lieu de
+  ×1,47 et ×0,64). Rien d'autre ne change : même ovale, même accroche, tout dans le navigateur.
+- Pourquoi (gacarrere) : la vitesse n'est pas aléatoire mais trop variable ; trop lent, c'est pénible, trop rapide,
+  injouable sur téléphone. Les bornes dures (7 déc.) avaient été abandonnées ; on essaie d'abord le réglage qui
+  existe déjà.
+- Mesures (banc, avant → après) : joueur au hasard, vitesse en vol (5ᵉ / 50ᵉ / 95ᵉ centile, max) 122 / 227 / 402 /
+  867 → 155 / 242 / 446 / 800 ; chercheur de vitesse 220 / 311 / 1 232 / 5 204 → 221 / 294 / 539 / 1 089 (le
+  cliquet est fortement freiné) ; cibles 12/12, médiane 2 sauts ; fenêtre de lâcher médiane 1 840 → 640 ms
+  (viser est plus exigeant) ; réussite des niveaux au hasard proche, dans le bruit de 150 essais.
+- Écarté pour l'instant : lissage continu en vol (casse la trajectoire prédite) ; compression de la vitesse de
+  sortie au lâcher, gardée si 0,25 ne suffit pas.
+- Question ouverte (gacarrere) : valider en jouant, surtout sur téléphone ; la fenêtre de lâcher plus courte.
+- À suivre : → TODO.md (seuils de « Coup de fouet »)
+
+## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
+
+- Fait : une planète friable lâchée perd sa gravité, puis éclate en 5 à 8 cailloux d'amas sur 2 fois son rayon dès
+  que le joueur s'en est assez éloigné (jamais sur lui). Un éclat de traits rouges dure un quart de seconde.
+  L'éboulis sur place est retiré. Données : `niveau.js` (`e.eclats`, `eclater`) ajoute les cailloux à
+  `m.cailloux` ; `monde.js` retire la planète éclatée des planètes actives ; rien n'est enregistré.
+- Décision : cailloux posés directement à leur place, sans animation de vol (plus simple, rebonds sur obstacles
+  fixes inchangés) ; l'éclat seul marque le moment.
+
+## 2026-12-09 — Règles de conception des galaxies (gacarrere + Claude)
+
+- Décision : les galaxies 2 et 3 ressemblaient trop à de la formation, et la 3 à un enchaînement de tâches
+  répétitif. Règles retenues, notées dans CLAUDE.md pour que les deux agents les aient sous les yeux : le berceau
+  seul apprend ; une nouveauté par galaxie ; des niveaux qui combinent le connu, avec plusieurs routes et le
+  danger sur le chemin ; 2 étapes au plus ; moins d'une minute ; vérifiés en simulation.
+- Décision : en G3, pas de planètes « fissurées » à part : une planète friable explose en astéroïdes après
+  l'escale. Astéroïdes et explosion forment une seule nouveauté, plus spectaculaire.
+- Écarté : des niveaux-tutoriels en G2 et G3 ; de nouveaux modes (collecte, course, golf…) à chaque niveau.
+- Question ouverte : refonte de la G2 (6 niveaux proposés le 9 déc.) à valider ; qui reprend la G3.
+- À suivre : → TODO.md
+
+## 2026-12-10 — Collection fusionnée dans main (gacarrere + Claude)
+
+- Fait : la branche claude/collection-planetes (carte, album, objets du ciel, menu de départ, niveaux verrouillés,
+  entrée dans une galaxie) est fusionnée dans main, avec les galaxies 2 et 3 refaites et les friables qui éclatent.
+- Changé à la fusion : la Géante du Gouffre passe de (−2398, −656), devenue la cible de g2-7 « Le Gouffre », à
+  (2464, −502), à 1 900 px de tout objectif. Les autres remarquables restent à plus de 1 000 px des objectifs.
+- À savoir : le verrouillage suit l'ordre des niveaux de main ; les étoiles des anciens g2-2 à g2-6 n'ouvrent
+  rien.
+
 ## 2026-12-09 — Carte et album, première version (gacarrere + Claude, branche claude/collection-planetes)
 
 - Fait, côté joueur : chaque planète où l'on s'est accroché reçoit un fanion, gardé d'un niveau à l'autre dans

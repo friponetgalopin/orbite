@@ -9,10 +9,10 @@
 // Planètes remarquables (galaxie) : photographiées en passant à moins de PHOTO rayons ; main.js les garde dans
 // l'album (carnet.js), comme toutes les planètes où l'on s'accroche (e.nouvelles), sur la carte.
 export const PHOTO = 4, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
-// Planètes friables (galaxie) : une accroche, puis elles s'effondrent au lâcher (plus de gravité, plus d'accroche,
+// Planètes friables (galaxie) : une accroche, puis elles éclatent en astéroïdes au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
-import { amas, trouNoir } from "./gravite.js";
-import { planeteVers } from "./monde.js";
+import { PHYS, amas, trouNoir } from "./gravite.js";
+import { actualiserMonde, planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { kms, ua } from "./unites.js";
@@ -74,7 +74,7 @@ export function lancerNiveau(i, cfg = {}) {
   m.cible = null; // la chaîne de cibles du monde sans bord (monde.js) ne joue pas dans les niveaux
   if (n.decollage) m.forceMax = n.decollage;
   const e = { i, n, g, m, temps: 0, vmax: 0, vmin: Infinity, dehors: 0, frole: Infinity, precision: Infinity, fin: null, sauts: 1, prise: null,
-    message: '', etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0,
+    message: '', eclats: [], etapes: o.type === 'etapes' ? o.etapes : [o], etape: 0, ecartMax: 0,
     remarquables, accrochees: [], photos: [], objets: [], chocs: 0 }; // accrochees, photos, objets : à lire et vider par main.js
   return charger(e, e.etapes[0]);
 }
@@ -97,6 +97,15 @@ function texteEtape(e, o) {
   return o.distance ? `planète entourée, à moins de ${ua(o.distance)}` : 'planète entourée';
 }
 
+
+// Une friable lâchée éclate en cailloux d'amas sur 2 R, une fois le joueur hors de leur portée (gacarrere, 9 déc.).
+function eclater(e) {
+  const m = e.m, j = m.joueur;
+  for (const p of e.eclats) {
+    if (p.eclatee !== undefined || Math.hypot(j.x - p.x, j.y - p.y) < 2 * p.R + 22 + PHYS.rJoueur) continue; // 22 : rayon max d'un caillou
+    p.eclatee = e.temps; m.cailloux.push(...amas([p.x, p.y, 2 * p.R, 8])); m.ci = NaN; actualiserMonde(m);
+  }
+}
 
 function accroche(e, p) {
   const m = e.m, o = e.o;
@@ -123,10 +132,11 @@ export function suivreNiveau(e, dt) {
   if (m.chocs !== e.chocs) { e.chocs = m.chocs; if (m.heurte && m.heurte.caillou) e.objets.push('caillou'); }
   let reussi = false;
   if (m.prise !== e.prise) { // une accroche, un lâcher (ou une orbite cassée, qui compte comme un lâcher)
-    if (e.prise && !m.prise) { e.sauts++; if (e.prise.p.friable) e.prise.p.mu = 0; } // friable : s'effondre au lâcher
+    if (e.prise && !m.prise) { e.sauts++; if (e.prise.p.friable) { e.prise.p.mu = 0; e.eclats.push(e.prise.p); } } // friable : éclatera
     if (m.prise) reussi = accroche(e, m.prise.p);
     e.prise = m.prise;
   }
+  eclater(e);
   for (const a of e.anneaux) {
     if (a.passe || !dansAnneau(a, m.joueur.x, m.joueur.y)) continue;
     if (v >= a.vmin) { a.passe = true; a.ecart = ecartPassage(a, m.joueur); e.objets.push('anneau'); }
