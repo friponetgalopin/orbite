@@ -110,6 +110,9 @@ Demandés par gacarrere le 8 déc. :
   provisoire) (origine : 10 déc.)
 - [ ] [S] Givre : planètes propres de la planche (calotte de glace, planète de cristal, planète aux flocons) et deux
   remarquables pour l'album (origine : raccourci du 10 déc.)
+- [ ] [S] Comète : nouveau dessin de la queue et de la tête, parmi les maquettes A à D du 10 déc. (gacarrere)
+- [ ] [XS] Comète : sens de la poussée (avec la comète, ou en s'éloignant de la tête comme la matière de la queue),
+  à trancher par gacarrere
 - [ ] [XS] Givre : régler en jouant la queue (longueur, largeur, poussée, courant) et la vitesse des comètes
 - [ ] [XS] Album : la comète comme objet du ciel (carnet.js, OBJETS)
 

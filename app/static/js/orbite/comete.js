@@ -1,14 +1,15 @@
 // Comètes (galaxie du Givre, décidé avec gacarrere le 10 déc.) : elles traversent la galaxie en ligne droite, à
-// vitesse fixe, puis repartent du bord opposé, sur la même ligne. Pas de gravité, pas d'accroche. Deux effets :
+// vitesse fixe, sortent entièrement, puis reviennent par le bord opposé, sur la même ligne. Pas de gravité, pas d'accroche. Deux effets :
 //   - la queue pousse : en vol libre, y être accélère dans le sens de la comète, jusqu'à COMETE.courant ;
 //   - la tête casse l'orbite : si elle entre dans l'ovale qu'on tient, on repart en vol libre.
 // La position ne dépend que du temps du monde (m.t) : la trajectoire prévue (prediction) les voit bouger juste.
-export const COMETE = { R: 16, queue: 1100, largeur: [70, 320], pousse: 900, courant: 520 };
+// hors : la tête ne revient au bord opposé qu'une fois si loin que sa queue est sortie entière et hors de vue, même en dérive.
+export const COMETE = { R: 16, queue: 1100, largeur: [70, 320], pousse: 900, courant: 520, hors: 1600 };
 
-// [x, y, angle en degrés, vitesse px/s] : position à t = 0, direction, vitesse. La ligne coupe le disque de rayon
-// `rayon` sur une corde [−h, h] (h : demi-corde), le long de laquelle la tête avance et revient au début.
-export function comete([x, y, angle, v], rayon) {
-  const a = (angle * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), s0 = x * ux + y * uy, dx = x - s0 * ux, dy = y - s0 * uy;
+// [x, y, angle en degrés, vitesse px/s] : position à t = 0, direction, vitesse. La ligne coupe le disque de la galaxie,
+// agrandi de la queue et de `hors`, sur une corde [−h, h] (h : demi-corde), que la tête parcourt puis recommence.
+export function comete([x, y, angle, v], galaxie) {
+  const rayon = galaxie + COMETE.queue + COMETE.hors, a = (angle * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), s0 = x * ux + y * uy, dx = x - s0 * ux, dy = y - s0 * uy;
   return { ux, uy, v, dx, dy, s0, h: Math.sqrt(Math.max(0, rayon * rayon - dx * dx - dy * dy)) };
 }
 // Tête au temps t, et longueur de queue visible (la queue naît avec la comète au bord d'entrée).
@@ -32,8 +33,11 @@ export function pousser(m, dt) {
     if (dv > 0) { j.vx += dv * c.ux; j.vy += dv * c.uy; }
   }
 }
-// Orbite tenue : une tête dans l'ovale (somme des distances aux deux foyers < 2a, avec la marge de la tête) la casse.
-export function teteDansOrbite(m) {
+// Orbite tenue : elle casse quand une tête entre dans l'ovale (somme des distances aux deux foyers < 2a, sans marge :
+// pas avant que la tête touche la ligne). Une tête déjà dedans à l'accroche ne casse rien : on peut toujours s'accrocher.
+export function teteEntre(m) {
   const o = m.prise, fx = o.p.x - 2 * o.a * o.e * Math.cos(o.w), fy = o.p.y - 2 * o.a * o.e * o.sens * Math.sin(o.w);
-  return m.cometes.some((c) => { const q = tete(c, m.t); return Math.hypot(q.x - o.p.x, q.y - o.p.y) + Math.hypot(q.x - fx, q.y - fy) < 2 * (o.a + COMETE.R); });
+  const dans = m.cometes.map((c) => { const q = tete(c, m.t); return Math.hypot(q.x - o.p.x, q.y - o.p.y) + Math.hypot(q.x - fx, q.y - fy) < 2 * o.a; });
+  const avant = o.cometes || dans; o.cometes = dans;
+  return dans.some((d, i) => d && !avant[i]);
 }

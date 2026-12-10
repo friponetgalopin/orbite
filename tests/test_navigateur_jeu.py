@@ -360,21 +360,25 @@ def test_reinitialiser_progression(page):
 
 
 def test_cometes(page):
-    """Comètes : la tête revient sur sa corde sans quitter la galaxie ; en vol libre, la queue pousse dans le sens de
-    la comète jusqu'au courant, et rien hors de la queue ; une tête qui entre dans l'ovale tenu casse l'orbite."""
+    """Comètes : la tête parcourt sa corde, loin hors de la galaxie, puis recommence ; en vol libre, la queue pousse dans le sens de
+    la comète jusqu'au courant, et rien hors de la queue ; une tête qui entre dans l'ovale tenu casse l'orbite, une tête
+    déjà dedans à l'accroche ne casse rien."""
     r = run(
         page,
         """const loin = (c) => { const m = seule({}); m.cometes = [c]; m.decollage = false; return m; };
-        const roule = P.comete([0, 0, 30, 400], 2000), dedans = [0, 2, 5, 9.99, 10.01, 17].every((t) => Math.hypot(P.tete(roule, t).x, P.tete(roule, t).y) <= 2000.01);
-        const periode = Math.hypot(P.tete(roule, 3).x - P.tete(roule, 13).x, P.tete(roule, 3).y - P.tete(roule, 13).y);
+        const H = 2000 + P.COMETE.queue + P.COMETE.hors, T = (2 * H) / 400, roule = P.comete([0, 0, 30, 400], 2000);
+        const dedans = [0, 2, 5, T / 2 - 0.01, T / 2 + 0.01, 17].every((t) => Math.hypot(P.tete(roule, t).x, P.tete(roule, t).y) <= H + 0.01);
+        const periode = Math.hypot(P.tete(roule, 3).x - P.tete(roule, 3 + T).x, P.tete(roule, 3).y - P.tete(roule, 3 + T).y);
         const fixe = P.comete([-1000, 1000, 0, 0], 5000), a = loin(fixe), b = loin(fixe);
         Object.assign(a.joueur, { x: -1300, y: 1000, vx: 0, vy: 0 }); run(a, 1);
         Object.assign(b.joueur, { x: -1300, y: 1300, vx: 0, vy: 0 }); run(b, 1);
         const orbite = (c) => { const m = loin(c); Object.assign(m.joueur, { x: 0, y: -90, vx: Math.sqrt(m.planetes[0].mu / 90), vy: 0 }); P.appuyer(m); run(m, 3); return { prise: !!m.prise, casse: m.casse || null }; };
         return { dedans, periode, poussee: [a.joueur.vx, a.joueur.vy], hors: Math.hypot(b.joueur.vx, b.joueur.vy), courant: P.COMETE.courant,
-          loin: orbite(P.comete([0, -1500, 0, 0], 5000)), traverse: orbite(P.comete([0, -700, 90, 300], 5000)) };""",
+          loin: orbite(P.comete([0, -1500, 0, 0], 5000)), traverse: orbite(P.comete([0, -700, 90, 300], 5000)),
+          deja: orbite(P.comete([0, 30, 0, 0], 5000)) };""",
     )
-    assert r["dedans"] and r["periode"] < 1e-6  # corde de 4 000 px à 400 px/s : la tête revient toutes les 10 s
+    assert r["dedans"] and r["periode"] < 1e-6  # la tête reste dans le disque agrandi, revient toutes les T s
     assert abs(r["poussee"][0] - r["courant"]) < 1 and abs(r["poussee"][1]) < 1e-9 and r["hors"] == 0
     assert r["loin"] == {"prise": True, "casse": None}
     assert r["traverse"] == {"prise": False, "casse": "comete"}
+    assert r["deja"] == {"prise": True, "casse": None}  # une tête déjà dans l'ovale n'empêche pas de s'accrocher

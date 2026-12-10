@@ -17,6 +17,18 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Comètes : deux corrections après essai sur téléphone (gacarrere + Claude)
+
+- Retour (gacarrere) : vitesse des comètes bonne ; orbite qui casse « parfaite » ; queue et tête jugées très
+  moches (quatre maquettes proposées, pas encore codées) ; doute sur le sens de la poussée.
+- Corrigé : une tête déjà dans l'ovale au moment de l'accroche cassait l'orbite aussitôt, donc empêchait de
+  s'accrocher. L'orbite ne casse plus que quand une tête *entre* dans l'ovale (`teteEntre`, état gardé dans la
+  prise), et sans marge : pas avant que la tête touche la ligne.
+- Corrigé : les comètes disparaissaient d'un coup au bord, en dérive. La corde parcourue est maintenant celle du
+  disque agrandi de la queue et de 1 600 px (`COMETE.hors`) : la comète sort entière, hors de vue, avant de
+  revenir. Conséquence : un passage toutes les 50 à 80 s environ au lieu de 30 à 45.
+- À suivre : → TODO.md (choix du visuel, sens de la poussée, nombre de comètes)
+
 ## 2026-12-10 — Comètes et galaxie du Givre, mécanique seule (gacarrere + Claude)
 
 - Décision (gacarrere) : la nouveauté de la galaxie IV, le Givre, est la comète, d'après la planche validée
