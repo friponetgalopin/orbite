@@ -65,17 +65,20 @@ export function dessinerCiel(m, vue) {
     }
   });
 }
-// Comète du jeu (comete.js) : la queue est une zone (lavis de l'accent et traits qui s'écartent), la tête à l'encre.
+// Comète du jeu (comete.js), maquette A choisie par gacarrere (10 déc.) : des mèches à la plume qui partent de la boule
+// et s'écartent en s'effilant ; les deux mèches du bord tracent la limite de la zone qui souffle.
 export function cometeJeu(c, q, R, [w0, w1], L) {
-  const { ctx } = P, k = q.queue / L, wb = w0 + (w1 - w0) * k, bx = q.x - c.ux * q.queue, by = q.y - c.uy * q.queue, nx = -c.uy, ny = c.ux;
-  ctx.globalAlpha = 0.13; ctx.fillStyle = T.ombre; ctx.beginPath();
-  ctx.moveTo(q.x + (nx * w0) / 2, q.y + (ny * w0) / 2); ctx.lineTo(bx + (nx * wb) / 2, by + (ny * wb) / 2);
-  ctx.lineTo(bx - (nx * wb) / 2, by - (ny * wb) / 2); ctx.lineTo(q.x - (nx * w0) / 2, q.y - (ny * w0) / 2); ctx.fill(); ctx.globalAlpha = 1;
-  for (const f of [-1, -0.45, 0, 0.45, 1]) { // de la tête vers l'arrière ; les deux traits du bord tracent la limite
-    const l = q.queue * (Math.abs(f) === 1 ? 1 : 0.75), w = ((w0 + (w1 - w0) * (l / L)) * f) / 2, bord = Math.abs(f) === 1;
-    plume(ptsLigne(q.x + (nx * w0 * f) / 2, q.y + (ny * w0 * f) / 2, q.x - c.ux * l + nx * w, q.y - c.uy * l + ny * w, f * 9 + 20, 0), bord ? 2 : 1.1, T.ombre, f * 9 + 20, 0.4, (t) => 1 - 0.7 * t);
+  const bx = -c.ux, by = -c.uy;
+  for (const f of [-1, -0.7, -0.4, -0.15, 0.15, 0.4, 0.7, 1]) {
+    const a = f * 1.2, sx = bx * Math.cos(a) - by * Math.sin(a), sy = bx * Math.sin(a) + by * Math.cos(a); // départ sur la boule
+    const l = Math.min(q.queue, L * (0.72 + 0.28 * Math.abs(f))), w = ((w0 + ((w1 - w0) * l) / L) * f) / 2, pts = [];
+    for (let i = 0; i <= 30; i++) {
+      const t = i / 30, ond = 14 * Math.sin(t * 3 + f * 5) * t, d = l * t, lat = R * Math.sin(a) * (1 - t) + w * t + ond;
+      pts.push(q.x + bx * (R * Math.cos(a) * (1 - t) + d) - by * lat, q.y + by * (R * Math.cos(a) * (1 - t) + d) + bx * lat);
+    }
+    plume(pts, Math.abs(f) === 1 ? 1.6 : 1, T.ombre, f * 7 + 3, 0.6, (t) => 1 - 0.85 * t);
   }
-  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(q.x, q.y, R, 0, 7); ctx.fill(); plume(ptsCercle(q.x, q.y, R, 5), 2.2, T.ink, 5, 0.2);
+  P.ctx.fillStyle = T.fill; P.ctx.beginPath(); P.ctx.arc(q.x, q.y, R, 0, 7); P.ctx.fill(); plume(ptsCercle(q.x, q.y, R, 5), 2.2, T.ink, 5, 0.2);
 }
 // Dans le repère de l'écran : noms et numéros de catalogue. ecran(x, y) convertit un point du monde.
 export function texteCiel(m, vue, ecran, W, H) {

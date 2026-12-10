@@ -17,6 +17,17 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Comètes : la queue souffle vers l'arrière, mèches à la plume (gacarrere + Claude)
+
+- Décision (gacarrere) : la queue pousse en s'éloignant de la tête, comme la matière d'une vraie queue et comme le
+  montre le dessin (avant : dans le sens de la comète). Dessin de la queue : maquette A, des mèches à la plume, qui
+  partent de la boule elle-même (pas d'un trait perpendiculaire comme sur la maquette). Lavis retiré.
+- Fait : `pousser` (comete.js) souffle selon −u jusqu'à 520 px/s ; queue de 40 à 320 px de large (40 : la largeur de
+  la boule, pour que la zone colle au dessin) ; `cometeJeu` (atlas.js) dessine huit mèches qui partent du pourtour
+  arrière de la boule.
+- Question ouverte (gacarrere) : la tête, à rendre plus « glace » ; quatre maquettes (bloc à facettes, boule
+  givrée, flocon, noyau givré).
+
 ## 2026-12-10 — Comètes : deux corrections après essai sur téléphone (gacarrere + Claude)
 
 - Retour (gacarrere) : vitesse des comètes bonne ; orbite qui casse « parfaite » ; queue et tête jugées très

@@ -360,8 +360,8 @@ def test_reinitialiser_progression(page):
 
 
 def test_cometes(page):
-    """Comètes : la tête parcourt sa corde, loin hors de la galaxie, puis recommence ; en vol libre, la queue pousse dans le sens de
-    la comète jusqu'au courant, et rien hors de la queue ; une tête qui entre dans l'ovale tenu casse l'orbite, une tête
+    """Comètes : la tête parcourt sa corde, loin hors de la galaxie, puis recommence ; en vol libre, la queue souffle en s'éloignant
+    de la tête jusqu'au courant, et rien hors de la queue ; une tête qui entre dans l'ovale tenu casse l'orbite, une tête
     déjà dedans à l'accroche ne casse rien."""
     r = run(
         page,
@@ -378,7 +378,8 @@ def test_cometes(page):
           deja: orbite(P.comete([0, 30, 0, 0], 5000)) };""",
     )
     assert r["dedans"] and r["periode"] < 1e-6  # la tête reste dans le disque agrandi, revient toutes les T s
-    assert abs(r["poussee"][0] - r["courant"]) < 1 and abs(r["poussee"][1]) < 1e-9 and r["hors"] == 0
+    # la queue souffle vers l'arrière de la comète
+    assert abs(r["poussee"][0] + r["courant"]) < 1 and abs(r["poussee"][1]) < 1e-9 and r["hors"] == 0
     assert r["loin"] == {"prise": True, "casse": None}
     assert r["traverse"] == {"prise": False, "casse": "comete"}
     assert r["deja"] == {"prise": True, "casse": None}  # une tête déjà dans l'ovale n'empêche pas de s'accrocher
