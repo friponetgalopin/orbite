@@ -77,8 +77,12 @@ Format d'une entrée :
   (viser est plus exigeant) ; réussite des niveaux au hasard proche, dans le bruit de 150 essais.
 - Écarté pour l'instant : lissage continu en vol (casse la trajectoire prédite) ; compression de la vitesse de
   sortie au lâcher, gardée si 0,25 ne suffit pas.
-- Question ouverte (gacarrere) : valider en jouant, surtout sur téléphone ; la fenêtre de lâcher plus courte.
-- À suivre : → TODO.md (seuils de « Coup de fouet »)
+- Décision (gacarrere) : validé en jouant sur téléphone, « c'est mieux ». Reste à voir la fenêtre de lâcher plus courte.
+- Correction (Claude, même jour) : les seuils de « Coup de fouet » restent atteignables. La vitesse y vient de la
+  plongée près du trou noir, pas de l'orbite ; le banc mesurait des mondes sans trou noir. Simulation avec
+  `loin` = 0,25 : lancers directs, 171 réussites sur 1 440, vitesse de pointe médiane 1 376, 90ᵉ centile 1 739,
+  max 2 093 px/s ; joueur au hasard, 148 sur 3 000, max 2 313. Mesure faite sur une branche en retard : le
+  niveau avait déjà été retiré de main avec la refonte de la galaxie 2 ; elle reste utile pour les portes de vitesse.
 
 ## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
 
