@@ -33,11 +33,12 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
 
 - **Consigne** (`but`) : une ligne de journal de bord, à la 1re personne du pluriel, qui dit seulement quoi
   atteindre : « Cap sur la planète entourée. », « Franchissons les deux anneaux. », « Tournée d'inspection :
-  cinq planètes. », « Photographions la planète entourée : moins de 0,10 UA. »
+  cinq planètes. », « Photographions la planète entourée : moins de 20 000 km. »
 - Rien de méta : ni direction (« à l'ouest »), ni mode d'emploi (« on y rebondit »), ni indice de route
   (« elle est dessous, tu pars du haut »). Ce qui sert à nous va en commentaire dans le code.
-- Le **nom** du niveau (Le Mur, La passerelle…) reste interne : le joueur voit « Galaxie 3 : niveau 2 ».
-- La fiche de départ tient en deux lignes ; la fiche de fin donne le critère d'étoiles et la mesure du joueur.
+- Le **nom** du niveau (Le Mur, La passerelle…) est montré au joueur avec celui de la galaxie (« La Carrière :
+  Le Mur ») : jamais « Galaxie 3 : niveau 2 ». Distances en km, jamais en UA.
+- La fiche de départ tient en deux lignes ; la fiche de fin donne les étoiles ; le barème reste replié (« Barème des étoiles »).
   Peu de texte, ton de carnet, un peu d'humour permis dans les échecs (« Les trous noirs aspirent… on perd du
   temps. »).
 

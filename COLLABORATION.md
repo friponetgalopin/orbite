@@ -17,6 +17,16 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Noms à la place des numéros, km à la place des UA, barème replié (gacarrere + Claude)
+
+- Fait : en jeu, sur la fiche de départ et au sommaire, un niveau s'appelle « Le Berceau : Premier envol » (nom de
+  la galaxie, nom du niveau) ; fin de galaxie : « Le Gouffre : galaxie cartographiée » ; galaxie verrouillée :
+  « ??? ». Toutes les distances en km (1 px = 200 km, `km` remplace `ua` dans unites.js) : consignes photo
+  « moins de 20 000 km », flèches, cotes, graduations. Le barème des étoiles est replié sous la fiche de fin
+  (`<details>`). Album : une entrée manquante s'appelle « ??? ». Téléphone : l'état du niveau tient sur une ligne
+  (objectif et vitesse, le nom est sur la fiche de départ) et la flèche hors écran se pose sous lui (`v.haut`).
+- Question ouverte : niveau 1 en tour complet, photo pour entrer dans l'album, messages du bandeau du bas.
+
 ## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
 
 - Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;

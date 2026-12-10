@@ -7,7 +7,7 @@ import { INCL, PHOTO } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
 import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
-import { diametre, kms, ua } from "./unites.js";
+import { diametre, km, kms } from "./unites.js";
 
 // La trace reste à l'encre FRAIS s, puis pâlit jusqu'à disparaître à OUBLI s : le niveau ne se surcharge pas.
 const FRAIS = 1.2, OUBLI = 4.5;
@@ -160,7 +160,7 @@ export function dessiner(v) {
   }
   if (cible) { const [x, y] = ecran(cible.x, cible.y), r = cible.R * s; ecrire('cible', x + r * 1.5 + 10, y - r, T.rouge, 14, { rot: -0.1 }); }
   if (e) texteObjectifs(e, ecran);
-  if (cote) { const [x, y] = ecran(cote.x, cote.y); ecrire(ua(cote.d), x, y, T.crayon, 11, { align: 'center', rot: Math.abs(cote.a) > Math.PI / 2 ? cote.a + Math.PI : cote.a }); }
+  if (cote) { const [x, y] = ecran(cote.x, cote.y); ecrire(km(cote.d), x, y, T.crayon, 11, { align: 'center', rot: Math.abs(cote.a) > Math.PI / 2 ? cote.a + Math.PI : cote.a }); }
   if (schema) {
     const [xp, yp] = ecran(...schema.pe), [xa, ya] = ecran(...schema.ap), [xc, yc] = ecran(schema.p.x, schema.p.y);
     if (schema.e > 0.04) { ecrire('péri', xp + (xp - xc) * 0.25, yp + (yp - yc) * 0.25, T.crayon, 10, { align: 'center' }); ecrire('apo', xa + (xa - xc) * 0.12, ya + (ya - yc) * 0.12, T.crayon, 10, { align: 'center' }); }
@@ -234,7 +234,7 @@ export function bague(a, g, s) {
 }
 function texteObjectifs(e, ecran) {
   const s = P.s;
-  if (e.cible && e.o.distance) { const [x, y] = ecran(e.cible.x, e.cible.y - e.o.distance); ecrire(`à moins de ${ua(e.o.distance)}`, x, y - 12, T.rouge, 12, { align: 'center' }); }
+  if (e.cible && e.o.distance) { const [x, y] = ecran(e.cible.x, e.cible.y - e.o.distance); ecrire(`à moins de ${km(e.o.distance)}`, x, y - 12, T.rouge, 12, { align: 'center' }); }
   for (const a of e.anneaux) {
     const [x, y] = ecran(a.x, a.y - a.r);
     if (a.passe) ecrire('passé', x, y - 10, T.crayon, 11, { align: 'center' });
@@ -242,9 +242,9 @@ function texteObjectifs(e, ecran) {
   }
 }
 
-// Graduations du monde (en UA) le long des bords gauche et bas, comme le cadre d'un relevé.
+// Graduations du monde (en km) le long des bords gauche et bas, comme le cadre d'un relevé.
 function graduations(m, ecran, W, H, s) {
-  const { ctx } = P, j = m.joueur, n = (u) => ua(u).replace(' UA', '');
+  const { ctx } = P, j = m.joueur, n = (u) => km(u).replace(' km', '');
   ctx.strokeStyle = T.crayon; ctx.lineWidth = 1;
   for (let y = Math.ceil((j.y - H / 2 / s) / 100) * 100; y < j.y + H / 2 / s; y += 100) {
     const [, sy] = ecran(0, y); if (sy < 90 || sy > H - 70) continue;
@@ -267,11 +267,11 @@ function flecheCible(v, e, cible, ecran) {
   const [sx, sy] = ecran(c.x, c.y), rr = c.R * s;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
   // Cadre où peut se poser la flèche : sous le haut de l'écran (état du niveau, boutons), au-dessus du message.
-  const h = 130, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
+  const h = (v.haut || 100) + 30, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
   const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
   const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
   P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
-  ecrire(`${cible ? 'cible' : 'anneau'} : ${ua(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
+  ecrire(`${cible ? 'cible' : 'anneau'} : ${km(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
 }
 
 // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement). Près d'un trou noir

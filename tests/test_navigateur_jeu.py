@@ -31,11 +31,11 @@ def test_menus(page):
     sont pliées ; un niveau choisi ouvre sa fiche de départ. « Album » : la page de garde, une galaxie s'ouvre, une
     autre pas encore. Jeu en pause et clavier ignoré tant qu'un menu est ouvert."""
     assert page.locator("#sommaire").is_visible()
-    assert page.locator("#m-continuer").inner_text().split("\n") == ["Paré au décollage", "Le Berceau, niveau 1"]
+    assert page.locator("#m-continuer").inner_text().split("\n") == ["Paré au décollage", "Le Berceau : Premier envol"]
     page.locator("#m-niveaux").click()
     lignes = page.locator("#n-galaxies .ligne")
     assert lignes.count() == 9 and lignes.nth(0).is_enabled() and lignes.nth(1).is_disabled()
-    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["Galaxie 2 verrouillée", "Galaxie 3 verrouillée"]
+    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["??? verrouillée", "??? verrouillée"]
     page.locator("#n-retour").click()
     page.locator("#m-album").click()
     pages = page.locator("#g-grille .page")
@@ -55,7 +55,7 @@ def test_menus(page):
     )
     page.locator("#p-entrer").click()
     assert page.locator("#depart").is_visible() and not page.locator("#sommaire").is_visible()
-    assert page.locator("#d-titre").inner_text() == "Galaxie 1 : niveau 1"
+    assert page.locator("#d-titre").inner_text() == "Le Berceau : Premier envol"
     page.keyboard.press("ArrowLeft")  # ignoré : la fiche est ouverte
     page.locator("#d-partir").click()
     assert not page.locator("#depart").is_visible()

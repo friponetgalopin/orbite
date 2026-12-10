@@ -58,7 +58,7 @@ export const NIVEAUX = [
   { id: 'g1-15', galaxie: 0, nom: 'Le bon angle', objectif: { type: 'anneaux', anneaux: [[0, 300, 70, 0]] }, etoiles: ['centre', 0.15, 0.5],
     but: "Franchissons l'anneau." },
   { id: 'g1-9', galaxie: 0, nom: 'Au plus près', objectif: { type: 'cible', cible: [632, -919], distance: 130 }, etoiles: ['precision', 50, 90],
-    but: "Photographions la planète entourée : moins de 0,13 UA." },
+    but: "Photographions la planète entourée : moins de 26 000 km." },
   { id: 'g1-14', galaxie: 0, nom: 'La dérive', objectif: { type: 'cible', cible: [346, -1944] }, etoiles: ['temps', 3, 5],
     but: "Cap sur la planète du bord, sans quitter la galaxie." },
   { id: 'g1-12', galaxie: 0, nom: 'Slalom',
@@ -77,7 +77,7 @@ export const NIVEAUX = [
   { id: 'g2-8', galaxie: 1, nom: 'La ronde', objectif: { type: 'anneaux', anneaux: [[-1200, -750, 90, 140], [-1150, -300, 90, 0]] },
     etoiles: ['temps', 6, 16], but: "Franchissons les deux anneaux." }, // entre T2 et T3, et au-dessus de la paire
   { id: 'g2-9', galaxie: 1, nom: 'Au bord du gouffre', objectif: { type: 'cible', cible: [-1277, -83], distance: 100 },
-    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // la plus proche d'un trou
+    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 20 000 km." }, // la plus proche d'un trou
   { id: 'g2-10', galaxie: 1, nom: 'Tournée sombre', objectif: { type: 'explorer', n: 6 }, etoiles: ['temps', 11.5, 18],
     but: "Tournée d'inspection : six planètes." },
   { id: 'g2-11', galaxie: 1, nom: 'La traversée', objectif: { type: 'cible', cible: [-2348, -1457] }, etoiles: ['temps', 8, 14],
@@ -94,7 +94,7 @@ export const NIVEAUX = [
   { id: 'g3-9', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
     etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
   { id: 'g3-10', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
-    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // un amas devant elle
+    etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 20 000 km." }, // un amas devant elle
   { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
 ];

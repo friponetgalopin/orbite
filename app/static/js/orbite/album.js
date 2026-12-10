@@ -1,5 +1,5 @@
 // Album : page de garde (dialog #garde), puis la page d'une galaxie (dialog #album) : ses entrées (carnet.js), dessinées au trait
-// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nom en gris, sans rien d'autre.
+// du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nommées « ??? » (gacarrere, 10 déc.).
 // Lit le carnet ; n'écrit rien.
 import { FAMILLES, anneau, caillou, corps, fissures, viseur } from "./atlas.js";
 import { OBJETS, PROPRES, dansAlbum, nbAlbum, nbPlanetes, nbReleves, objetVu, propres, tailleAlbum } from "./carnet.js";
@@ -16,7 +16,7 @@ const COTE = 112, R = 24; // vignette carrée, en px CSS ; rayon de la planète 
 
 // La planche : une vignette et un nom par entrée, en gris ce qui manque.
 function planche(items) {
-  $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => { const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', nom)); return li; }));
+  $('a-grille').replaceChildren(...items.map(([c, nom, eu]) => { const li = el('li', eu ? '' : 'manque'); li.append(c, el('b', '', eu ? nom : '???')); return li; }));
 }
 
 // Une vignette : la planète ou l'objet s'il est dans l'album ; sinon un emplacement en pointillé, et le cadre de
