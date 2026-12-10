@@ -87,13 +87,13 @@ export const NIVEAUX = [
   // (elles éclatent en astéroïdes derrière soi) et le trou noir de l'est. Plusieurs routes à chaque fois.
   { id: 'g3-1', galaxie: 2, nom: 'Le Mur', objectif: { type: 'cible', cible: [1877, 344] }, etoiles: ['temps', 4, 7],
     but: "Cap sur la planète entourée." }, // derrière le mur d'amas : le contourner ou rebondir dessus
-  { id: 'g3-2', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
+  { id: 'g3-7', galaxie: 2, nom: 'La passerelle', objectif: { type: 'cible', cible: [-2559, -1200] }, etoiles: ['temps', 4, 12],
     but: "Cap sur la planète entourée." }, // route courte par trois friables, qui éclatent derrière soi
-  { id: 'g3-3', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
+  { id: 'g3-8', galaxie: 2, nom: 'Tournée de la Carrière', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 8, 14],
     but: "Tournée d'inspection : cinq planètes." },
-  { id: 'g3-4', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
+  { id: 'g3-9', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-350, -950, 90, 0], [-750, -1300, 90, 90]] },
     etoiles: ['temps', 6, 14], but: "Franchissons les deux anneaux." }, // de part et d'autre d'un amas, dans l'ordre qu'on veut
-  { id: 'g3-5', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
+  { id: 'g3-10', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cible: [-144, 1472], distance: 100 },
     etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 0,10 UA." }, // un amas devant elle
   { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route

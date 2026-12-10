@@ -163,7 +163,7 @@ def test_carriere_amas_friables_etapes(page):
         const a = par('g3-1'), c = a.m.cailloux[0]; partir(a);
         Object.assign(a.m.joueur, { x: c.x - c.R - 10, y: c.y, vx: 300, vy: 0 }); suivre(a, 0.1);
         const rebond = [Math.round(a.m.joueur.vx), Math.round(a.m.joueur.vy)], prise = P.planeteProche(a.m);
-        const f = par('g3-2'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
+        const f = par('g3-7'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
         lacher(f); const apres = { mu: q.mu, accroche: (aller(f, q), f.m.prise && f.m.prise.p === q) };
         const nc = f.m.cailloux.length, avant = f.m.planetes.includes(q); lacher(f);
         Object.assign(f.m.joueur, { x: q.x + 4 * q.R, y: q.y, vx: 0, vy: 0 }); suivre(f, DT);
