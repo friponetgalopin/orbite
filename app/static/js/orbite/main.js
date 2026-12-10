@@ -147,7 +147,7 @@ function demarrer() {
     if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
     e.message = ''; // bandeau du bas : seulement le décollage, le bord et l'album (gacarrere, 10 déc.)
-    const gi = e.n.galaxie, album = (quoi) => breve(`Album : ${quoi}`);
+    const gi = e.n.galaxie, album = (quoi) => breve(`Nouvelle photo : ${quoi}`);
     for (const p of e.accrochees.splice(0)) relever(gi, p);
     for (const k of e.objets.splice(0)) { // objet du ciel (tout le jeu) ou trait propre à la galaxie (son album)
       if (k in OBJETS) { const o = noterObjet(k); if (o) breve(`Objets du ciel : ${o}`); } else { const o = noterPropre(gi, k); if (o) album(o); }
