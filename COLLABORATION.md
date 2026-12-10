@@ -17,6 +17,28 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Le Givre agrandi : dix niveaux, deux remarquables (gacarrere + Claude)
+
+- Décision (gacarrere) : une galaxie plus grande et plus ambitieuse ; plus de nombre fixe de niveaux par galaxie ;
+  un niveau peut durer jusqu'à 3 minutes, avec un ou deux objectifs au plus (avant : moins d'une minute).
+  NIVEAUX.md et CLAUDE.md mis à jour.
+- Fait : carte de rayon 4 200 (85 planètes), deux trous noirs (1800, −1600) et (−2200, 1900), deux amas (ouest,
+  sud-est), cinq comètes. Chaque niveau place les têtes au départ (`tetes`, niveau.js). Dix niveaux g4-2 à g4-11 :
+  le Sillage, le Passage, le Carrefour, Contre-vent, le Champ de glace, le Puits de glace, la Moraine,
+  Contre-courant, le Grand Nord, la Banquise (deux étapes). Le niveau provisoire g4-1 est retiré.
+- Fait : deux remarquables, dessinées dans remarquables.js : la Frileuse (−331, 2530 : calotte de neige, glaçons
+  pendus dessous) et la Crevassée (1091, −3829 : crevasse en zigzag à l'accent). Toutes deux à plus de 1 000 px de
+  tout objectif.
+- Vérifié : joueur qui vise (à chaque saut, 28 instants de lâcher essayés, ou 480 décollages, et un des trois
+  meilleurs gardé) : 6 réussites sur 6 pour chaque niveau, aucun d'un seul lancer (au moins 2 sauts). Durées :
+  Sillage 3 à 9 s, Passage 2 à 3 s, Contre-vent 11 à 47 s, Puits 3 à 5 s, Moraine 22 à 40 s, Contre-courant 6 à
+  9 s, Grand Nord 5 à 12 s, Banquise 22 à 49 s ; photos du Carrefour à 47–70 px, du Champ de glace à 42–80 px.
+  Le Carrefour visait d'abord (740, −772), faisable d'un seul lancer : la cible passe en (1493, −1304).
+- Banc (joueur au hasard, 25 s au plus) : Passage 55 %, Sillage et Champ de glace 1 %, les autres 0 % (trop loin
+  pour lui, comme la Carrière) ; aucune réussite d'un seul lancer.
+- Seuils provisoires, calés sur le joueur qui vise (3★ vers ses meilleures, 2★ largement au-dessus) : à revoir en
+  jouant à la main.
+
 ## 2026-12-10 — Comètes : la queue souffle vers l'arrière, mèches à la plume (gacarrere + Claude)
 
 - Décision (gacarrere) : la queue pousse en s'éloignant de la tête, comme la matière d'une vraie queue et comme le

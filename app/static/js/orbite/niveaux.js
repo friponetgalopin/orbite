@@ -41,11 +41,17 @@ export const GALAXIES = [
         'friable : une fois', 'trier les blocs', 'F = μ / r²', 'à revoir !'],
       constellations: ['le Tas', 'la Grêle', 'le Caillou', 'la Pioche', 'le Gravier', 'la Meule', "l'Éboulis", 'le Ricochet',
         'le Galet', 'la Herse'] } },
-  // Givre (graine 4, 10 déc.) : des comètes [x, y, angle, vitesse] qui traversent la galaxie (comete.js) ; leur queue
-  // pousse, leur tête casse l'orbite qu'elles traversent. raccourci : planètes propres (calotte, cristal, flocons) et
-  // remarquables pas encore dessinées (TODO.md).
-  { nom: 'Le Givre', graine: 4, rayon: 3000, remarquables: [],
-    cometes: [[0, -900, 0, 180], [800, 0, 100, 140], [-700, 700, 215, 220]],
+  // Givre (graine 4, agrandi le 10 déc. : 85 planètes) : cinq comètes [x, y, angle, vitesse] (comete.js) ; leur
+  // queue souffle en s'éloignant de la tête, leur tête casse l'orbite qu'elle traverse. C1 file vers l'est (y = −900),
+  // C2 vers le sud (à l'est du départ), C3 vers le nord-ouest (diagonale du sud-ouest), C4 vers l'ouest (y = −2700),
+  // C5 vers le nord (x = 2900). Deux trous noirs (nord-est, sud-ouest) et deux amas (ouest, sud-est, sur la ligne de C3).
+  // Un niveau place les têtes au départ (`tetes`, un point par comète, ramené sur sa ligne ; null : celle de la galaxie).
+  // raccourci : planètes propres (calotte, cristal, flocons) pas encore dessinées (TODO.md).
+  { nom: 'Le Givre', graine: 4, rayon: 4200,
+    remarquables: [{ nom: 'la Frileuse', ou: [-331, 2530], motif: 'frileuse' }, { nom: 'la Crevassée', ou: [1091, -3829], motif: 'crevassee' }],
+    trous: [[1800, -1600], [-2200, 1900]],
+    amas: [[-2500, -500, 260, 34], [1800, 2100, 240, 30]],
+    cometes: [[300, -900, 0, 180], [800, 0, 100, 140], [-700, 700, 215, 220], [0, -2700, 180, 160], [2900, 0, -90, 200]],
     theme: { papier: '#ebf0f2', g1: '#d5e0e6', g2: '#b3c7d2', fill: '#f6f9fa', accent: '#2e6b8a', fusee: 'atterrisseur',
       formules: ['C/2026 G1', 'glace + poussière', 'la queue pousse', "pas d'accroche", 'v = cste', 'tête : orbite cassée',
         'périhélie', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
@@ -109,7 +115,28 @@ export const NIVEAUX = [
   { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
 
-  // Givre : niveau provisoire pour essayer les comètes, à remplacer par la liste validée avec gacarrere.
-  { id: 'g4-1', galaxie: 3, nom: 'Premières comètes', objectif: { type: 'explorer', n: 4 }, etoiles: ['temps', 10, 18],
-    but: "Tournée d'inspection : quatre planètes." },
+  // Givre (10 déc.) : des cibles plus loin (2 600 à 3 700 px), jusqu'à 3 minutes, la comète sur toutes les routes.
+  { id: 'g4-2', galaxie: 3, nom: 'Le Sillage', objectif: { type: 'cible', cible: [-2607, -883] }, etoiles: ['temps', 6, 12],
+    tetes: [[-300, -900]], but: "Cap sur la planète entourée." }, // la queue de C1 souffle vers elle ; ou d'escale en escale
+  { id: 'g4-3', galaxie: 3, nom: 'Le Passage', objectif: { type: 'explorer', n: 5 }, etoiles: ['temps', 6, 12],
+    tetes: [null, null, [300, 1400]], but: "Tournée d'inspection : cinq planètes." }, // la tête de C3 fauche les orbites du sud-ouest
+  { id: 'g4-4', galaxie: 3, nom: 'Le Carrefour', objectif: { type: 'cible', cible: [1493, -1304], distance: 100 }, etoiles: ['precision', 50, 80],
+    tetes: [[-400, -900], [1000, -1500]], but: "Photographions la planète entourée : moins de 20 000 km." }, // entre C1, C2 et le trou noir du nord-est
+  { id: 'g4-5', galaxie: 3, nom: 'Contre-vent', objectif: { type: 'anneaux', anneaux: [[950, -1750, 90, 0], [-1600, 300, 90, 90]] },
+    etoiles: ['temps', 15, 30], tetes: [null, [700, 700]], but: "Franchissons les deux anneaux." }, // le nord porté par C2, l'ouest sans aide
+  { id: 'g4-6', galaxie: 3, nom: 'Le Champ de glace', objectif: { type: 'cible', cible: [-2230, -484], distance: 100 },
+    etoiles: ['precision', 50, 80], tetes: [[-1200, -900], null, [-1500, 150]], but: "Photographions la planète entourée : moins de 20 000 km." }, // au bord de l'amas de l'ouest
+  { id: 'g4-7', galaxie: 3, nom: 'Le Puits de glace', objectif: { type: 'cible', cible: [2358, -2043] }, etoiles: ['temps', 6, 12],
+    tetes: [null, [1150, -2000]], but: "Cap sur la planète entourée." }, // derrière le trou noir : fronde, queue de C2 ou détour par le nord
+  { id: 'g4-8', galaxie: 3, nom: 'La Moraine', objectif: { type: 'anneaux', anneaux: [[1450, 1800, 90, 125], [2150, 2450, 90, 125]] },
+    etoiles: ['temps', 25, 45], tetes: [null, null, [1700, 2400]], but: "Franchissons les deux anneaux." }, // la queue de C3 pousse vers l'amas
+  { id: 'g4-9', galaxie: 3, nom: 'Contre-courant', objectif: { type: 'cible', cible: [3059, -2108] }, etoiles: ['temps', 9, 18],
+    tetes: [null, null, null, null, [2900, -600]], but: "Cap sur la planète entourée." }, // remonter l'est contre la queue de C5
+  { id: 'g4-10', galaxie: 3, nom: 'Le Grand Nord', objectif: { type: 'cible', cible: [-773, -3324] }, etoiles: ['temps', 9, 18],
+    tetes: [[-200, -900], null, null, [200, -2700]], but: "Cap sur la planète entourée." }, // croiser C1 puis C4, qui souffle vers l'est
+  { id: 'g4-11', galaxie: 3, nom: 'La Banquise', etoiles: ['temps', 30, 60], but: "Traversée du Givre, en deux étapes.",
+    tetes: [null, [800, -600], [-500, 560], null, [2900, 300]],
+    objectif: { type: 'etapes', etapes: [
+      { type: 'cible', cible: [-1946, 1407], distance: 100, but: "Photographions la planète entourée : moins de 20 000 km." },
+      { type: 'cible', cible: [3429, 992], but: "Cap sur la planète entourée, à l'autre bout du Givre." }] } }, // trou noir, puis C3, C2, C5
 ];

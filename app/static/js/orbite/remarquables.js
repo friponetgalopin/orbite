@@ -91,5 +91,44 @@ function taillee(p) {
   plume([...S.flat(), ...S[0]], 1.9, T.ink, p.teinte, 0.15, plein);
 }
 
-export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee };
+// La Frileuse : une calotte de neige au bord festonné sur une roche striée, et des glaçons pendus sous elle, trop longs.
+function frileuse(p) {
+  const { ctx } = P;
+  corps({ ...p, teinte: p.teinte % 90 }); // lisse, quelle que soit sa famille
+  dans(p, () => {
+    const F = []; for (let i = 0; i <= 24; i++) { const t = i / 24; F.push(p.x - p.R + 2 * p.R * t, p.y - p.R * (0.38 + 0.07 * Math.sin(t * 19))); }
+    for (const dy of [-0.05, 0.22, 0.5]) { const L = []; for (let i = 0; i <= 16; i++) { const t = i / 16; L.push(p.x - p.R + 2 * p.R * t, p.y + p.R * (dy + 0.05 * Math.sin(t * 7 + dy * 9))); } plume(L, 0.9, T.ombre, p.teinte + dy * 10, 0.2); } // roche sous la neige
+    ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(p.x - p.R, p.y - p.R); for (let i = 0; i < F.length; i += 2) ctx.lineTo(F[i], F[i + 1]); ctx.lineTo(p.x + p.R, p.y - p.R); ctx.fill();
+    plume(F, 1.1, T.ombre, p.teinte + 5, 0.15);
+  });
+  contour(p);
+  [[0.55, 0.45], [0.3, 0.75], [0.05, 0.55], [-0.2, 0.85], [-0.45, 0.4]].forEach(([d, l], i) => { // [décalage depuis le bas, longueur] en R
+    const a = Math.PI / 2 + d, w = 0.07, b1 = [p.x + p.R * 0.97 * Math.cos(a - w), p.y + p.R * 0.97 * Math.sin(a - w)], b2 = [p.x + p.R * 0.97 * Math.cos(a + w), p.y + p.R * 0.97 * Math.sin(a + w)];
+    const pointe = [p.x + p.R * Math.cos(a) * 0.95, p.y + p.R * (0.95 + l)];
+    ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(...b1); ctx.lineTo(...pointe); ctx.lineTo(...b2); ctx.fill();
+    plume([...b1, ...pointe, ...b2], 1.2, T.ink, p.teinte + i, 0.05, plein);
+    plume([(b1[0] + b2[0]) / 2 + p.R * 0.03, (b1[1] + b2[1]) / 2, pointe[0] + p.R * 0.01, pointe[1] - p.R * l * 0.3], 0.8, T.ombre, p.teinte + i + 7, 0.05);
+  });
+}
+
+// La Crevassée : une crevasse en zigzag la fend de part en part, sombre à l'accent, avec ses fêlures.
+function crevassee(p) {
+  const { ctx } = P, n = 9, H = [], B = [];
+  for (let k = 0; k <= n; k++) {
+    const t = k / n, x = p.x - p.R * 1.05 + 2.1 * p.R * t, y = p.y + p.R * (0.55 * (t - 0.5) + (k % 2 ? 0.13 : -0.1)), w = p.R * (0.03 + 0.16 * Math.sin(Math.PI * t));
+    H.push(x - w * 0.3, y - w / 2); B.push(x + w * 0.3, y + w / 2);
+  }
+  corps({ ...p, teinte: p.teinte % 90 });
+  dans(p, () => {
+    ctx.fillStyle = T.ombre; ctx.beginPath(); ctx.moveTo(H[0], H[1]);
+    for (let i = 2; i < H.length; i += 2) ctx.lineTo(H[i], H[i + 1]);
+    for (let i = B.length - 2; i >= 0; i -= 2) ctx.lineTo(B[i], B[i + 1]);
+    ctx.fill();
+    plume(H, 1.2, T.ink, p.teinte + 2, 0.08, plein); plume(B, 1, T.ink, p.teinte + 4, 0.08, plein);
+    for (const [k, dx, dy] of [[3, -0.1, -0.32], [5, 0.12, 0.3], [7, 0.05, -0.28]]) plume([H[2 * k], H[2 * k + 1] + (dy > 0 ? p.R * 0.1 : 0), H[2 * k] + p.R * dx, H[2 * k + 1] + p.R * dy, H[2 * k] + p.R * dx * 2.2, H[2 * k + 1] + p.R * dy * 1.5], 0.8, T.ink, p.teinte + k, 0.1);
+  });
+  contour(p);
+}
+
+export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee, frileuse, crevassee };
 export function remarquable(p, motif) { MOTIFS[motif](p); }

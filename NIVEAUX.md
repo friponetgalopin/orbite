@@ -22,12 +22,14 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
    (« moteur bridé » écarté pour ça).
 2. Plusieurs routes possibles, pas une solution unique à trouver.
 3. Le danger de la galaxie est sur le chemin, pas à côté.
-4. Au plus 2 étapes ; moins d'une minute quand on le réussit.
+4. Au plus 2 étapes (un ou deux objectifs) ; jusqu'à 3 minutes quand on le réussit (assoupli par gacarrere le 10 déc. :
+   avant, moins d'une minute).
 5. Pas réussi d'un seul lancer pour la plupart des essais (le berceau excepté) ; « Demi-tour » est le modèle :
    la cible est là où le décollage ne mène pas.
 6. Le décollage part toujours du haut de la planète de départ ; viser vers le bas, c'est rebondir dessus
    (voulu). En tenir compte en plaçant les cibles.
-7. 4 à 6 niveaux par galaxie, du plus ouvert au plus exigeant ; le dernier fait la synthèse.
+7. Pas de nombre fixe de niveaux (le Givre en a 10) ; les galaxies grandissent à mesure qu'on avance (carte plus
+   grande, cibles plus loin). Du plus ouvert au plus exigeant ; le dernier fait la synthèse.
 
 ## Les textes
 

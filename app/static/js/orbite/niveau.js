@@ -71,7 +71,8 @@ export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
   const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)), (g.amas || []).flatMap(amas));
   for (const [x, y] of g.friables || []) planeteVers(m, x, y).friable = true;
-  m.cometes = (g.cometes || []).map((c) => comete(c, g.rayon));
+  m.cometes = (g.cometes || []).map((c, k) => { // tête au départ du niveau : n.tetes[k], ramené sur la ligne de la comète
+    const q = comete(c, g.rayon), t = n.tetes && n.tetes[k]; if (t) q.s0 = t[0] * q.ux + t[1] * q.uy; return q; });
   const remarquables = (g.remarquables || []).map(({ nom, ou, motif }) => Object.assign(planeteVers(m, ...ou), { remarquable: nom, motif }));
   poser(m);
   m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)

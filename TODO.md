@@ -106,10 +106,11 @@ Demandés par gacarrere le 8 déc. :
 - [x] [XS] Mettre en ligne sur https://orbite.ebgn.fr : dépôt renommé `orbite` et public, /healthz vérifié depuis
   Internet par le workflow (origine : init)
 
-- [ ] [M] Galaxie IV, le Givre : niveaux à proposer à gacarrere puis coder et vérifier au banc (remplacent `g4-1`,
-  provisoire) (origine : 10 déc.)
-- [ ] [S] Givre : planètes propres de la planche (calotte de glace, planète de cristal, planète aux flocons) et deux
-  remarquables pour l'album (origine : raccourci du 10 déc.)
+- [x] [M] Galaxie IV, le Givre : dix niveaux g4-2 à g4-11, carte agrandie, vérifiés en simulation (10 déc.)
+- [x] [S] Givre : deux remarquables, la Frileuse et la Crevassée (10 déc.)
+- [ ] [S] Jouer la galaxie 4 à la main et recaler ses seuils d'étoiles (provisoires, calés sur un joueur simulé)
+- [ ] [S] Givre : planètes propres de la planche (calotte de glace, planète de cristal, planète aux flocons)
+  (origine : raccourci du 10 déc.)
 - [x] [S] Comète : dessin de la queue (maquette A, mèches qui partent de la boule) ; poussée en s'éloignant de la tête
 - [x] [XS] Comète : tête « noyau givré » (maquette d, choisie par gacarrere le 10 déc.)
 - [ ] [XS] Givre : régler en jouant la queue (longueur, largeur, poussée, courant) et la vitesse des comètes

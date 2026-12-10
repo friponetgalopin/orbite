@@ -82,7 +82,7 @@ barreau qui marche entièrement :
   astéroïdes après l'escale, c'est le même phénomène), puis une par galaxie (poursuite, trou de ver…).
 - Les niveaux combinent ce qui est déjà connu ; aucun niveau n'apporte sa propre mécanique.
 - Plusieurs routes possibles, pas une solution unique à trouver ; le danger de la galaxie est sur le chemin.
-- Au plus 2 étapes par niveau, moins d'une minute quand on le réussit.
+- Au plus 2 étapes par niveau, jusqu'à 3 minutes quand on le réussit ; pas de nombre fixe de niveaux par galaxie.
 - Chaque niveau est vérifié en simulation : faisable, pas d'un seul lancer, 3 étoiles atteignables.
 - Proposer les niveaux et les textes à gacarrere avant de les coder. Le détail (textes, étoiles, vérification,
   documentation) est dans NIVEAUX.md.
