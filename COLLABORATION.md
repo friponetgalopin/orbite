@@ -71,7 +71,7 @@ Format d'une entrée :
   elle-même, la planète fissurée. Passer près ne suffit plus. Toute accroche reste relevée sur la carte. Un cadre
   de visée marque chaque planète dont la photo manque (famille absente de l'album, ou remarquable).
 - Fait : bandeau du bas : seulement l'aide au décollage (et l'envol du niveau 1), le compte à rebours du bord et
-  une ligne brève « Album : … » (2,5 s). Retirés : la mesure après chaque lâcher, « Trop loin », « Trop lent »,
+  une ligne brève « Nouvelle photo : … » (2,5 s). Retirés : la mesure après chaque lâcher, « Trop loin », « Trop lent »,
   « Orbite cassée », les étapes. Téléphone : « (R) » masqué et boutons qui passent à la ligne, vérifié de 280 à
   430 px de large.
 
