@@ -111,24 +111,28 @@ function frileuse(p) {
   });
 }
 
-// La Crevassée : une crevasse en zigzag la fend de part en part, sombre à l'accent, avec ses fêlures.
-function crevassee(p) {
-  const { ctx } = P, n = 9, H = [], B = [];
-  for (let k = 0; k <= n; k++) {
-    const t = k / n, x = p.x - p.R * 1.05 + 2.1 * p.R * t, y = p.y + p.R * (0.55 * (t - 0.5) + (k % 2 ? 0.13 : -0.1)), w = p.R * (0.03 + 0.16 * Math.sin(Math.PI * t));
-    H.push(x - w * 0.3, y - w / 2); B.push(x + w * 0.3, y + w / 2);
-  }
+// La Craquelée : sa glace s'est fendue en plaques, séparées par des chenaux hachurés à l'accent.
+const PLAQUES = [[-0.5, -0.45], [0.25, -0.55], [0.7, 0.05], [-0.1, 0.05], [-0.65, 0.35], [0.3, 0.6], [-0.15, -0.95], [0.95, -0.6], [-1, -0.2], [0.9, 0.75], [-0.3, 0.95]];
+function craquelee(p) {
+  const { ctx, s } = P, hach = (pas) => { ctx.strokeStyle = T.ombre; ctx.lineWidth = 1 / s; ctx.beginPath(); for (let k = -p.R * 3; k < p.R * 3; k += pas / s) { ctx.moveTo(p.x + k - p.R, p.y - p.R); ctx.lineTo(p.x + k + p.R, p.y + p.R); } ctx.stroke(); };
   corps({ ...p, teinte: p.teinte % 90 });
   dans(p, () => {
-    ctx.fillStyle = T.ombre; ctx.beginPath(); ctx.moveTo(H[0], H[1]);
-    for (let i = 2; i < H.length; i += 2) ctx.lineTo(H[i], H[i + 1]);
-    for (let i = B.length - 2; i >= 0; i -= 2) ctx.lineTo(B[i], B[i + 1]);
-    ctx.fill();
-    plume(H, 1.2, T.ink, p.teinte + 2, 0.08, plein); plume(B, 1, T.ink, p.teinte + 4, 0.08, plein);
-    for (const [k, dx, dy] of [[3, -0.1, -0.32], [5, 0.12, 0.3], [7, 0.05, -0.28]]) plume([H[2 * k], H[2 * k + 1] + (dy > 0 ? p.R * 0.1 : 0), H[2 * k] + p.R * dx, H[2 * k + 1] + p.R * dy, H[2 * k] + p.R * dx * 2.2, H[2 * k + 1] + p.R * dy * 1.5], 0.8, T.ink, p.teinte + k, 0.1);
+    hach(1.6); // les chenaux, sous les plaques
+    PLAQUES.forEach(([cx, cy], i) => { // une plaque : la cellule de Voronoï de son centre, rétrécie
+      const L = [];
+      for (let a = 0; a < 64; a++) {
+        const t = (a / 64) * 2 * Math.PI, ux = Math.cos(t), uy = Math.sin(t); let r = 3;
+        for (const [ox, oy] of PLAQUES) { const dx = ox - cx, dy = oy - cy, d = ux * dx + uy * dy; if (d > 0) r = Math.min(r, (dx * dx + dy * dy) / (2 * d)); }
+        r = Math.max(0, r - 0.06); L.push(p.x + p.R * (cx + r * ux), p.y + p.R * (cy + r * uy));
+      }
+      ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(L[0], L[1]); for (let k = 2; k < L.length; k += 2) ctx.lineTo(L[k], L[k + 1]); ctx.fill();
+      plume([...L, L[0], L[1]], 1, T.ink, p.teinte + i, 0.1, plein);
+    });
+    ctx.beginPath(); ctx.rect(p.x - 2 * p.R, p.y - 2 * p.R, 4 * p.R, 4 * p.R); ctx.arc(p.x - p.R * 0.45, p.y - p.R * 0.45, p.R * 1.05, 0, 7); ctx.clip('evenodd');
+    hach(4.5); // l'ombre de la sphère, par-dessus
   });
   contour(p);
 }
 
-export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee, frileuse, crevassee };
+export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee, frileuse, craquelee };
 export function remarquable(p, motif) { MOTIFS[motif](p); }

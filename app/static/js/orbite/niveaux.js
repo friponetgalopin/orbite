@@ -48,7 +48,7 @@ export const GALAXIES = [
   // Un niveau place les têtes au départ (`tetes`, un point par comète, ramené sur sa ligne ; null : celle de la galaxie).
   // raccourci : planètes propres (calotte, cristal, flocons) pas encore dessinées (TODO.md).
   { nom: 'Le Givre', graine: 4, rayon: 4200,
-    remarquables: [{ nom: 'la Frileuse', ou: [-331, 2530], motif: 'frileuse' }, { nom: 'la Crevassée', ou: [1091, -3829], motif: 'crevassee' }],
+    remarquables: [{ nom: 'la Frileuse', ou: [-331, 2530], motif: 'frileuse' }, { nom: 'la Craquelée', ou: [1091, -3829], motif: 'craquelee' }],
     trous: [[1800, -1600], [-2200, 1900]],
     amas: [[-2500, -500, 260, 34], [1800, 2100, 240, 30]],
     cometes: [[300, -900, 0, 180], [800, 0, 100, 140], [-700, 700, 215, 220], [0, -2700, 180, 160], [2900, 0, -90, 200]],

@@ -27,7 +27,7 @@ Format d'une entrée :
   le Sillage, le Passage, le Carrefour, Contre-vent, le Champ de glace, le Puits de glace, la Moraine,
   Contre-courant, le Grand Nord, la Banquise (deux étapes). Le niveau provisoire g4-1 est retiré.
 - Fait : deux remarquables, dessinées dans remarquables.js : la Frileuse (−331, 2530 : calotte de neige, glaçons
-  pendus dessous) et la Crevassée (1091, −3829 : crevasse en zigzag à l'accent). Toutes deux à plus de 1 000 px de
+  pendus dessous) et la Craquelée (1091, −3829 : glace fendue en plaques, chenaux hachurés à l'accent ; choisie par gacarrere parmi trois pistes, avant : une crevasse en zigzag). Toutes deux à plus de 1 000 px de
   tout objectif.
 - Vérifié : joueur qui vise (à chaque saut, 28 instants de lâcher essayés, ou 480 décollages, et un des trois
   meilleurs gardé) : 6 réussites sur 6 pour chaque niveau, aucun d'un seul lancer (au moins 2 sauts). Durées :

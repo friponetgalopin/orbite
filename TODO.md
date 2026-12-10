@@ -107,7 +107,7 @@ Demandés par gacarrere le 8 déc. :
   Internet par le workflow (origine : init)
 
 - [x] [M] Galaxie IV, le Givre : dix niveaux g4-2 à g4-11, carte agrandie, vérifiés en simulation (10 déc.)
-- [x] [S] Givre : deux remarquables, la Frileuse et la Crevassée (10 déc.)
+- [x] [S] Givre : deux remarquables, la Frileuse et la Craquelée (10 déc.)
 - [ ] [S] Jouer la galaxie 4 à la main et recaler ses seuils d'étoiles (provisoires, calés sur un joueur simulé)
 - [ ] [S] Givre : planètes propres de la planche (calotte de glace, planète de cristal, planète aux flocons)
   (origine : raccourci du 10 déc.)
