@@ -17,6 +17,27 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Comètes et galaxie du Givre, mécanique seule (gacarrere + Claude)
+
+- Décision (gacarrere) : la nouveauté de la galaxie IV, le Givre, est la comète, d'après la planche validée
+  (docs/galaxies). On ne s'y accroche pas (« sinon on va péter la mécanique ») et elle n'a pas de gravité ; elle a
+  deux effets : sa queue pousse, sa tête casse l'orbite. Queue longue et épaisse : un vrai élément de jeu.
+- Écarté : rebond « raquette » sur la tête (pics de vitesse, ceux qu'on vient de lisser) ; simple attraction
+  (anecdotique).
+- Fait : `comete.js` (nouveau). Une comète [x, y, angle, vitesse] file en ligne droite sur une corde de la galaxie
+  et repart du bord opposé ; sa position ne dépend que de `m.t`, donc la trajectoire prévue la voit bouger. Queue :
+  1 100 px, de 70 à 320 px de large ; en vol libre, elle pousse dans le sens de la comète (900 px/s²) jusqu'à
+  520 px/s le long de la comète. Tête (rayon 16) : si elle entre dans l'ovale tenu (somme des distances aux foyers),
+  l'orbite casse, message « Orbite cassée : une comète l'a traversée. ». `physique.js` (`pas`) appelle les deux
+  effets ; `niveau.js` crée les comètes de la galaxie ; `atlas.js` dessine la comète (lavis de l'accent, traits de
+  bord, tête à l'encre) et l'atterrisseur ; les comètes de décor du ciel ne sont plus semées là où il y a des vraies.
+- Fait : galaxie « Le Givre » dans `niveaux.js` (graine 4, rayon 3 000, trois comètes, thème bleu glacier
+  `#2e6b8a`, atterrisseur, formules et constellations). Un seul niveau, provisoire (`g4-1`, quatre planètes), pour
+  essayer ; la liste des niveaux reste à valider. Rien n'est enregistré de nouveau ; tout se passe dans le navigateur.
+- Test : `test_cometes` (corde, poussée jusqu'au courant, rien hors queue, orbite cassée ou non).
+- Question ouverte (gacarrere) : valeurs de la queue et vitesses des comètes, à régler en jouant ; liste des niveaux.
+- À suivre : → TODO.md
+
 ## 2026-12-10 — Dessins des planètes remarquables (gacarrere + Claude)
 
 - Fait : chaque remarquable a son propre dessin, en jeu et dans l'album, au trait du carnet et à l'accent de sa

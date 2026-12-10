@@ -1,8 +1,9 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, caillou, corps, dessinerCiel, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
+import { anneau, caillou, cometeJeu, corps, dessinerCiel, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
 import { releve } from "./carnet.js";
+import { COMETE, tete } from "./comete.js";
 import { INCL, PHOTO } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
 import { remarquable } from "./remarquables.js";
@@ -94,6 +95,7 @@ export function dessiner(v) {
     ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
     if (p !== cible) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }
   }
+  for (const c of m.cometes) cometeJeu(c, tete(c, m.t), COMETE.R, COMETE.largeur, COMETE.queue);
   if (e) objectif(e, s);
   // Cote jusqu'à la planète qui accrocherait si l'on appuyait maintenant.
   let cote = null;

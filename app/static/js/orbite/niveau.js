@@ -11,6 +11,7 @@
 export const PHOTO = 4, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
 // Planètes friables (galaxie) : une accroche, puis elles éclatent en astéroïdes au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
+import { comete } from "./comete.js";
 import { PHYS, amas, trouNoir } from "./gravite.js";
 import { actualiserMonde, planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
@@ -68,6 +69,7 @@ export function lancerNiveau(i, cfg = {}) {
   const n = NIVEAUX[i], o = n.objectif, g = GALAXIES[n.galaxie];
   const m = creerMonde(g.graine, cfg, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)), (g.amas || []).flatMap(amas));
   for (const [x, y] of g.friables || []) planeteVers(m, x, y).friable = true;
+  m.cometes = (g.cometes || []).map((c) => comete(c, g.rayon));
   const remarquables = (g.remarquables || []).map(({ nom, ou, motif }) => Object.assign(planeteVers(m, ...ou), { remarquable: nom, motif }));
   poser(m);
   m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)

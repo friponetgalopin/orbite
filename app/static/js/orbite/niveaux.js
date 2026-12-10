@@ -41,6 +41,16 @@ export const GALAXIES = [
         'friable : une fois', 'trier les blocs', 'F = μ / r²', 'à revoir !'],
       constellations: ['le Tas', 'la Grêle', 'le Caillou', 'la Pioche', 'le Gravier', 'la Meule', "l'Éboulis", 'le Ricochet',
         'le Galet', 'la Herse'] } },
+  // Givre (graine 4, 10 déc.) : des comètes [x, y, angle, vitesse] qui traversent la galaxie (comete.js) ; leur queue
+  // pousse, leur tête casse l'orbite qu'elles traversent. raccourci : planètes propres (calotte, cristal, flocons) et
+  // remarquables pas encore dessinées (TODO.md).
+  { nom: 'Le Givre', graine: 4, rayon: 3000, remarquables: [],
+    cometes: [[0, -900, 0, 180], [800, 0, 100, 140], [-700, 700, 215, 220]],
+    theme: { papier: '#ebf0f2', g1: '#d5e0e6', g2: '#b3c7d2', fill: '#f6f9fa', accent: '#2e6b8a', fusee: 'atterrisseur',
+      formules: ['C/2026 G1', 'glace + poussière', 'la queue pousse', "pas d'accroche", 'v = cste', 'tête : orbite cassée',
+        'périhélie', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
+      constellations: ['le Glaçon', 'la Stalactite', 'le Traîneau', 'la Banquise', 'le Flocon', 'la Luge', 'la Congère',
+        'le Phoque', 'la Moufle', 'le Grésil'] } },
 ];
 
 export const NIVEAUX = [
@@ -98,4 +108,8 @@ export const NIVEAUX = [
     etoiles: ['precision', 50, 80], but: "Photographions la planète entourée : moins de 20 000 km." }, // un amas devant elle
   { id: 'g3-6', galaxie: 2, nom: 'La Carrière', objectif: { type: 'cible', cible: [2228, 2247] }, etoiles: ['temps', 10, 20],
     but: "Cap sur la planète entourée." }, // trou noir, friables et amas sur la route
+
+  // Givre : niveau provisoire pour essayer les comètes, à remplacer par la liste validée avec gacarrere.
+  { id: 'g4-1', galaxie: 3, nom: 'Premières comètes', objectif: { type: 'explorer', n: 4 }, etoiles: ['temps', 10, 18],
+    but: "Tournée d'inspection : quatre planètes." },
 ];

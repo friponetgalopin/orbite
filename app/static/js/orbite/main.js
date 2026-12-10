@@ -167,7 +167,7 @@ function demarrer() {
     for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
-    if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
+    if (v.monde.casse) { $('info').textContent = v.monde.casse === 'comete' ? "Orbite cassée : une comète l'a traversée." : "Orbite cassée : elle traversait une autre planète."; v.monde.casse = false; }
     v.haut = hud.getBoundingClientRect().bottom; // la flèche hors écran se pose sous l'état du niveau
     dessiner(v);
     $('spd').textContent = Math.round((v.monde.decollage ? v.monde.force : vitesse(v.monde)) / 10); // en km/s ; au départ : la force visée

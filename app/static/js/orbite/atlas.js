@@ -29,7 +29,7 @@ function zone(m, i, k) {
       const pts = [];
       for (let n = 0; n < 240; n++) { const u = Math.sqrt(-2 * Math.log(r() + 1e-9)), a = r() * 6.3, e = 0.55 + 0.45 * Math.sin(a * 2 + x); pts.push(x + 85 * u * Math.cos(a) * e, y + 55 * u * Math.sin(a)); }
       Z.objets.push({ k: 'n', x, y, pts, n: 10 + Math.floor(r() * 80) });
-    } else if (q < 0.52) Z.objets.push({ k: 'k', x, y, a: r() * 6.3, n: 10 + Math.floor(r() * 80) }); // comète
+    } else if (q < 0.52) { if (!m.cometes.length) Z.objets.push({ k: 'k', x, y, a: r() * 6.3, n: 10 + Math.floor(r() * 80) }); } // comète (de décor : aucune là où il y en a de vraies)
     else if (q < 0.85) Z.objets.push({ k: 'f', x, y, txt: (m.theme?.formules || FORMULES)[Math.floor(r() * 10)], rot: (r() - 0.5) * 0.25 });
   }
   zones.set(cle, Z); return Z;
@@ -64,6 +64,18 @@ export function dessinerCiel(m, vue) {
       }
     }
   });
+}
+// Comète du jeu (comete.js) : la queue est une zone (lavis de l'accent et traits qui s'écartent), la tête à l'encre.
+export function cometeJeu(c, q, R, [w0, w1], L) {
+  const { ctx } = P, k = q.queue / L, wb = w0 + (w1 - w0) * k, bx = q.x - c.ux * q.queue, by = q.y - c.uy * q.queue, nx = -c.uy, ny = c.ux;
+  ctx.globalAlpha = 0.13; ctx.fillStyle = T.ombre; ctx.beginPath();
+  ctx.moveTo(q.x + (nx * w0) / 2, q.y + (ny * w0) / 2); ctx.lineTo(bx + (nx * wb) / 2, by + (ny * wb) / 2);
+  ctx.lineTo(bx - (nx * wb) / 2, by - (ny * wb) / 2); ctx.lineTo(q.x - (nx * w0) / 2, q.y - (ny * w0) / 2); ctx.fill(); ctx.globalAlpha = 1;
+  for (const f of [-1, -0.45, 0, 0.45, 1]) { // de la tête vers l'arrière ; les deux traits du bord tracent la limite
+    const l = q.queue * (Math.abs(f) === 1 ? 1 : 0.75), w = ((w0 + (w1 - w0) * (l / L)) * f) / 2, bord = Math.abs(f) === 1;
+    plume(ptsLigne(q.x + (nx * w0 * f) / 2, q.y + (ny * w0 * f) / 2, q.x - c.ux * l + nx * w, q.y - c.uy * l + ny * w, f * 9 + 20, 0), bord ? 2 : 1.1, T.ombre, f * 9 + 20, 0.4, (t) => 1 - 0.7 * t);
+  }
+  ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(q.x, q.y, R, 0, 7); ctx.fill(); plume(ptsCercle(q.x, q.y, R, 5), 2.2, T.ink, 5, 0.2);
 }
 // Dans le repère de l'écran : noms et numéros de catalogue. ecran(x, y) convertit un point du monde.
 export function texteCiel(m, vue, ecran, W, H) {
@@ -126,6 +138,12 @@ export function vaisseau(x, y, a, type = 'fusee') {
     }
     const [cx, cy] = vers([[0, 0]]); ctx.fillStyle = T.fill; ctx.beginPath(); ctx.arc(cx, cy, 4 * k, 0, 7); ctx.fill(); plume(ptsCercle(cx, cy, 4 * k, 3, 1.05), 1.8, T.ink, 3, 0.05, plein);
     plume(vers([[4, 0], [11, 0]]), 1.2, T.ink, 10, 0, plein); const [ax, ay] = vers([[11, 0]]); ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(ax, ay, 1.3 * k, 0, 7); ctx.fill();
+    return;
+  }
+  if (type === 'atterrisseur') { // une boîte sur deux pattes, l'antenne vers l'avant
+    for (const g of [-1, 1]) { plume(vers([[-4, g * 3], [-10, g * 8]]), 1.3, T.ink, 6, 0, plein); plume(vers([[-10, g * 5.5], [-10, g * 10.5]]), 1.3, T.ink, 8, 0, plein); }
+    forme([[6, -5], [-4, -5], [-4, 5], [6, 5], [6, -5]], 1.8);
+    plume(vers([[1, -5], [1, 5]]), 0.9, T.ombre, 7, 0, plein); plume(vers([[6, 0], [11, -3], [13, -3]]), 1.1, T.ink, 9, 0, plein);
     return;
   }
   if (type === 'navette') {

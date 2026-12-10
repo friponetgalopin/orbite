@@ -1,4 +1,5 @@
 // Un pas de simulation, l'accroche (appuyer / lâcher), les contacts, l'énergie et la trajectoire prédite.
+import { pousser, teteDansOrbite } from "./comete.js";
 import { PHYS, attenuation, potentiel } from "./gravite.js";
 import { actualiserMonde, verifierCible } from "./monde.js";
 import { orbiteImposee, suivreOrbite } from "./orbite.js";
@@ -64,6 +65,7 @@ export function pas(m, dt = PHYS.dt) {
     m.prise.tau += dt; suivreOrbite(m, dt);
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
     for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
+    if (m.prise && teteDansOrbite(m)) { m.prise = null; m.casse = 'comete'; } // une comète la traverse
     m.t += dt;
     return;
   }
@@ -74,6 +76,7 @@ export function pas(m, dt = PHYS.dt) {
   [ax, ay] = acceleration(m, j.x, j.y);
   j.vx += (ax * dt) / 2; j.vy += (ay * dt) / 2;
   if (m.prise && m.prise.mode === 'corde') tendreCorde(m, dt);
+  else if (!m.prise) pousser(m, dt); // queue de comète
   collisions(m);
   m.t += dt;
 }

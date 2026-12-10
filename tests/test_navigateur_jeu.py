@@ -10,7 +10,7 @@ def run(page, body: str):
     return page.evaluate(
         f"""async () => {{
             const mods = await Promise.all(
-                ["gravite", "monde", "orbite", "physique", "niveau", "niveaux", "unites"].map((m) => import("{JS}" + m + ".js")));
+                ["comete", "gravite", "monde", "orbite", "physique", "niveau", "niveaux", "unites"].map((m) => import("{JS}" + m + ".js")));
             const P = Object.assign({{}}, ...mods);
             const DT = P.PHYS.dt;
             const run = (m, s) => {{ for (let t = 0; t < s; t += DT) P.pas(m); }};
@@ -35,11 +35,11 @@ def test_menus(page):
     page.locator("#m-niveaux").click()
     lignes = page.locator("#n-galaxies .ligne")
     assert lignes.count() == 9 and lignes.nth(0).is_enabled() and lignes.nth(1).is_disabled()
-    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["??? verrouillée", "??? verrouillée"]
+    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["??? verrouillée"] * 3
     page.locator("#n-retour").click()
     page.locator("#m-album").click()
     pages = page.locator("#g-grille .page")
-    assert pages.count() == 4 and pages.nth(1).is_enabled() and pages.nth(2).is_disabled()
+    assert pages.count() == 5 and pages.nth(1).is_enabled() and pages.nth(2).is_disabled()
     pages.nth(1).click()
     assert page.locator("#a-titre").inner_text() == "Le Berceau"
     page.locator("#a-retour").click()
@@ -357,3 +357,24 @@ def test_reinitialiser_progression(page):
         page.locator("#s-raz").click()
     assert page.evaluate("localStorage.getItem('orbite-progression')") is None
     assert page.locator("#sommaire").is_visible()
+
+
+def test_cometes(page):
+    """Comètes : la tête revient sur sa corde sans quitter la galaxie ; en vol libre, la queue pousse dans le sens de
+    la comète jusqu'au courant, et rien hors de la queue ; une tête qui entre dans l'ovale tenu casse l'orbite."""
+    r = run(
+        page,
+        """const loin = (c) => { const m = seule({}); m.cometes = [c]; m.decollage = false; return m; };
+        const roule = P.comete([0, 0, 30, 400], 2000), dedans = [0, 2, 5, 9.99, 10.01, 17].every((t) => Math.hypot(P.tete(roule, t).x, P.tete(roule, t).y) <= 2000.01);
+        const periode = Math.hypot(P.tete(roule, 3).x - P.tete(roule, 13).x, P.tete(roule, 3).y - P.tete(roule, 13).y);
+        const fixe = P.comete([-1000, 1000, 0, 0], 5000), a = loin(fixe), b = loin(fixe);
+        Object.assign(a.joueur, { x: -1300, y: 1000, vx: 0, vy: 0 }); run(a, 1);
+        Object.assign(b.joueur, { x: -1300, y: 1300, vx: 0, vy: 0 }); run(b, 1);
+        const orbite = (c) => { const m = loin(c); Object.assign(m.joueur, { x: 0, y: -90, vx: Math.sqrt(m.planetes[0].mu / 90), vy: 0 }); P.appuyer(m); run(m, 3); return { prise: !!m.prise, casse: m.casse || null }; };
+        return { dedans, periode, poussee: [a.joueur.vx, a.joueur.vy], hors: Math.hypot(b.joueur.vx, b.joueur.vy), courant: P.COMETE.courant,
+          loin: orbite(P.comete([0, -1500, 0, 0], 5000)), traverse: orbite(P.comete([0, -700, 90, 300], 5000)) };""",
+    )
+    assert r["dedans"] and r["periode"] < 1e-6  # corde de 4 000 px à 400 px/s : la tête revient toutes les 10 s
+    assert abs(r["poussee"][0] - r["courant"]) < 1 and abs(r["poussee"][1]) < 1e-9 and r["hors"] == 0
+    assert r["loin"] == {"prise": True, "casse": None}
+    assert r["traverse"] == {"prise": False, "casse": "comete"}

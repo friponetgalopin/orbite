@@ -66,7 +66,7 @@ export function actualiserMonde(m) {
 // avec ses trous noirs et ses cailloux (amas, gravite.js).
 export function creerMonde(seed = 1, cfg = {}, planetes = null, rayon = Infinity, trous = [], cailloux = []) {
   const m = { seed, rayon, trous, cailloux, planetes: planetes || [], zones: planetes ? null : new Map(), ci: NaN, cj: NaN,
-    prise: null, t: 0, chocs: 0, cfg: { ...CFG_DEF, ...cfg }, sauts: 0, atteintes: [], rndCible: rngGraine(seed * 31 + 5) };
+    prise: null, t: 0, chocs: 0, cometes: [], cfg: { ...CFG_DEF, ...cfg }, sauts: 0, atteintes: [], rndCible: rngGraine(seed * 31 + 5) };
   const p0 = planetes ? planetes[0] : planetesZone(m, 0, 0).find((q) => q.x === 0 && q.y === 0), r0 = 3 * p0.R;
   m.p0 = p0;
   m.joueur = { x: p0.x, y: p0.y - r0, vx: Math.sqrt(p0.mu / r0), vy: 0 };
