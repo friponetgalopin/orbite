@@ -9,6 +9,8 @@ const el = (tag, cls, texte = '') => { const x = document.createElement(tag); if
 const plural = (k, mot) => `${k} ${mot}${k > 1 ? 's' : ''}`;
 
 // Rang du niveau dans sa galaxie, et nombre de niveaux de la galaxie.
+// Ce que le joueur lit d'un niveau : le nom de sa galaxie et le sien (gacarrere, 10 déc. : plus de numéros).
+export const titre = (n) => `${GALAXIES[n.galaxie].nom} : ${n.nom}`;
 export const rang = (n) => { const L = NIVEAUX.filter((q) => q.galaxie === n.galaxie); return [L.indexOf(n) + 1, L.length]; };
 
 export function ouvrir(id) { for (const d of document.querySelectorAll('dialog[open]')) d.close(); $(id).showModal(); }
@@ -24,7 +26,7 @@ export const debloque = (prog, k) => TOUT || k === 0 || !!prog[NIVEAUX[k - 1].id
 export function remplirSommaire(prog, choisir) {
   const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i), n = NIVEAUX[suite];
   const verbe = NIVEAUX.some((q) => prog[q.id]) ? 'Reprendre' : 'Paré au décollage';
-  $('m-continuer').replaceChildren(el('span', '', verbe), el('small', '', `${GALAXIES[n.galaxie].nom}, niveau ${rang(n)[0]}`));
+  $('m-continuer').replaceChildren(el('span', '', verbe), el('small', '', titre(n)));
   $('m-continuer').onclick = () => choisir(suite);
 }
 
@@ -34,7 +36,7 @@ export function remplirNiveaux(prog, choisir) {
   const sections = GALAXIES.map((g, gi) => {
     const L = NIVEAUX.map((n, k) => [n, k]).filter(([n]) => n.galaxie === gi), s = el('section', 'toc');
     if (!debloque(prog, L[0][1])) {
-      const h = el('h3', 'ferme', `Galaxie ${gi + 1}`); h.append(' ', el('span', 'note', 'verrouillée')); s.append(h); return s;
+      const h = el('h3', 'ferme', '???'); h.append(' ', el('span', 'note', 'verrouillée')); s.append(h); return s;
     }
     const total = L.reduce((t, [n]) => t + (prog[n.id] || 0), 0), h = el('h3', '', g.nom), ol = el('ol');
     h.append(' ', el('span', 'note', `${total}/${3 * L.length} ★`));
@@ -60,7 +62,7 @@ export function paliers(box, n) {
 // Fiche de départ : où l'on est, la consigne, la contrainte s'il y en a une.
 export function remplirDepart(n) {
   const c = consigne(n);
-  $('d-titre').textContent = `Galaxie ${n.galaxie + 1} : niveau ${rang(n)[0]}`;
+  $('d-titre').textContent = titre(n);
   $('d-but').textContent = c.but;
   $('d-contraintes').textContent = c.contrainte;
 }

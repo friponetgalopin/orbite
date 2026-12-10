@@ -30,6 +30,16 @@ Format d'une entrée :
   remarquables.js, appelé par rendu.js (à la place du dessin de famille, sans lune ni étirement du thème) et par
   album.js. Une photo prise sous un ancien nom (orbite-carnet) ne compte plus : seuls nos tests sont touchés.
 
+## 2026-12-10 — Noms à la place des numéros, km à la place des UA, barème replié (gacarrere + Claude)
+
+- Fait : en jeu, sur la fiche de départ et au sommaire, un niveau s'appelle « Le Berceau : Premier envol » (nom de
+  la galaxie, nom du niveau) ; fin de galaxie : « Le Gouffre : galaxie cartographiée » ; galaxie verrouillée :
+  « ??? ». Toutes les distances en km (1 px = 200 km, `km` remplace `ua` dans unites.js) : consignes photo
+  « moins de 20 000 km », flèches, cotes, graduations. Le barème des étoiles est replié sous la fiche de fin
+  (`<details>`). Album : une entrée manquante s'appelle « ??? ». Téléphone : l'état du niveau tient sur une ligne
+  (objectif et vitesse, le nom est sur la fiche de départ) et la flèche hors écran se pose sous lui (`v.haut`).
+- Question ouverte : niveau 1 en tour complet, photo pour entrer dans l'album, messages du bandeau du bas.
+
 ## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
 
 - Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;
@@ -80,8 +90,12 @@ Format d'une entrée :
   (viser est plus exigeant) ; réussite des niveaux au hasard proche, dans le bruit de 150 essais.
 - Écarté pour l'instant : lissage continu en vol (casse la trajectoire prédite) ; compression de la vitesse de
   sortie au lâcher, gardée si 0,25 ne suffit pas.
-- Question ouverte (gacarrere) : valider en jouant, surtout sur téléphone ; la fenêtre de lâcher plus courte.
-- À suivre : → TODO.md (seuils de « Coup de fouet »)
+- Décision (gacarrere) : validé en jouant sur téléphone, « c'est mieux ». Reste à voir la fenêtre de lâcher plus courte.
+- Correction (Claude, même jour) : les seuils de « Coup de fouet » restent atteignables. La vitesse y vient de la
+  plongée près du trou noir, pas de l'orbite ; le banc mesurait des mondes sans trou noir. Simulation avec
+  `loin` = 0,25 : lancers directs, 171 réussites sur 1 440, vitesse de pointe médiane 1 376, 90ᵉ centile 1 739,
+  max 2 093 px/s ; joueur au hasard, 148 sur 3 000, max 2 313. Mesure faite sur une branche en retard : le
+  niveau avait déjà été retiré de main avec la refonte de la galaxie 2 ; elle reste utile pour les portes de vitesse.
 
 ## 2026-12-09 — Les planètes friables éclatent en astéroïdes (gacarrere + Claude)
 

@@ -151,9 +151,14 @@
   #objectif { max-width: 22rem; margin-bottom: var(--space-1); line-height: 1.35; }
   /* Écran étroit : les boutons d'abord, l'état du niveau dessous sur toute la largeur. */
   @media (max-width: 40rem) {
-    .hud { flex-wrap: wrap; }
-    .hud .etat { order: 2; flex-basis: 100%; }
+    .hud { flex-wrap: wrap; gap: var(--space-2); }
+    .hud .etat { order: 2; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2);
+      padding: var(--space-1) var(--space-2); }
     .hud .btns { margin-inline-start: auto; }
+    /* Téléphone : l'état tient sur une ligne ; le nom du niveau est sur la fiche de départ. */
+    #niveau { display: none; }
+    #objectif { margin: 0; flex: 1; }
+    .bac .tabular { font-size: var(--step-0); }
   }
   /* Fiche de fin de niveau : au centre, par-dessus le jeu en pause. */
   .fiche {
@@ -228,6 +233,7 @@
   .contraintes { color: var(--color-cible); &:empty { display: none; } }
   /* Note au crayon dans la marge : la mécanique du niveau, la cause d'un échec. */
   .annot { font: italic 500 var(--step-1) / 1.3 var(--font-note); color: var(--color-mute); &:empty { display: none; } }
+  .bareme { color: var(--color-mute); & summary { cursor: pointer; } & .paliers { margin-top: var(--space-1); } }
   .paliers { display: grid; gap: var(--space-1); & span { color: var(--color-mute); } & b { color: var(--color-ink); } }
   .rate h2 { color: var(--color-cible); }
   #info:empty { display: none; }

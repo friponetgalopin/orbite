@@ -6,7 +6,7 @@
 <main class="bac">
   <h1 class="visually-hidden">{{ config.TITLE }} : niveaux</h1>
   <canvas id="cv" aria-label="Espace de jeu. Au départ, flèches pour viser et Espace pour décoller. Ensuite, maintenir Espace pour s'accrocher, relâcher pour partir. R pour recommencer le niveau."></canvas>
-  <div class="hud">
+  <div class="hud" id="hud">
     <div class="etat"><p id="niveau"></p><p id="objectif" class="sub"></p><b id="spd" class="tabular">0</b> <span class="sub">km/s</span></div>
     <div class="btns">
       <button class="btn" id="b-menu" type="button">Sommaire</button>
@@ -27,7 +27,7 @@
       <div><dt>Vitesse max</dt><dd id="f-vmax"></dd></div>
       <div><dt>Vitesse min</dt><dd id="f-vmin"></dd></div>
     </dl>
-    <p class="paliers" id="f-objectif"></p>
+    <details class="bareme"><summary>Barème des étoiles</summary><p class="paliers" id="f-objectif"></p></details>
     <div class="btns"><button class="btn" id="f-menu" type="button">Sommaire</button><button class="btn" id="f-rejouer" type="button">Rejouer</button><button class="btn" id="f-suivant" type="button">Niveau suivant</button></div>
   </section>
   <!-- Menus (main.js) : sommaire à l'entrée, fiche de départ de chaque niveau, niveau raté et pourquoi. -->

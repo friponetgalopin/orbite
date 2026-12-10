@@ -6,18 +6,19 @@ import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
 import { passage } from "./passage.js";
 import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
-import { ouvert, ouvrir, paliers, rang, remplirDepart, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
-import { NIVEAUX } from "./niveaux.js";
+import { ouvert, ouvrir, paliers, rang, remplirDepart, titre, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
+import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { T, habiller } from "./plume.js";
 import { dessiner, noterTrace } from "./rendu.js";
-import { kms, ua } from "./unites.js";
+import { km, kms } from "./unites.js";
 
 const $ = (id) => document.getElementById(id);
 const cv = $('cv');
 if (cv) demarrer();
 
 function demarrer() {
+  const hud = $('hud');
   const cfg = { ...CFG_DEF }; // réglages de la physique : ceux par défaut (gravite.js), plus de menu pour les changer
   let prog = {}; // id du niveau → meilleures étoiles
   try { prog = JSON.parse(localStorage.getItem('orbite-progression') || '{}'); } catch {}
@@ -31,7 +32,7 @@ function demarrer() {
     for (const p of e.remarquables) p.vue = dansAlbum(e.n.galaxie, p.remarquable);
     habiller(e.m.theme); for (const k of ['--color-paper', '--color-surface']) document.documentElement.style.setProperty(k, T.bg); // papier de la galaxie
     $('fiche').hidden = true;
-    $('niveau').textContent = `Galaxie ${e.n.galaxie + 1} : niveau ${rang(e.n)[0]}`;
+    $('niveau').textContent = titre(e.n);
     $('objectif').textContent = texteObjectif(e);
     $('info').textContent = message;
   }
@@ -66,7 +67,7 @@ function demarrer() {
         + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)} (à l'arrivée : ${fmt(i.v0)}).` : `Encore captif de la planète.`);
     }
     if (i.mode === 'corde') {
-      return `Corde raccourcie de ${ua(i.L0)} à ${ua(i.L)} : rotation ${fmt(i.v0)} → ${fmt(i.vt)} (×${dec(i.vt / i.v0)}, la loi donne ×${dec(i.L0 / i.L)}). `
+      return `Corde raccourcie de ${km(i.L0)} à ${km(i.L)} : rotation ${fmt(i.v0)} → ${fmt(i.vt)} (×${dec(i.vt / i.v0)}, la loi donne ×${dec(i.L0 / i.L)}). `
         + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)}.` : `Encore captif de la planète.`);
     }
     return `Lâché à ${dec(i.hauteur)} rayon de la surface, à ${fmt(i.v)}. `
@@ -90,7 +91,7 @@ function demarrer() {
     paliers($('f-objectif'), n);
     const ici = document.createElement('b'); ici.textContent = texteCritere(n.etoiles[0], f.mesure, false); $('f-objectif').prepend(ici);
     const [k, nb] = rang(n), fin = k === nb, dernier = e.i === NIVEAUX.length - 1;
-    $('f-titre').textContent = fin ? `Galaxie ${n.galaxie + 1} cartographiée` : 'Objectif atteint';
+    $('f-titre').textContent = fin ? `${GALAXIES[n.galaxie].nom} : galaxie cartographiée` : 'Objectif atteint';
     $('f-suivant').textContent = dernier ? 'Recommencer au niveau 1' : fin ? 'Galaxie suivante' : 'Niveau suivant';
     $('fiche').hidden = false; $('info').textContent = '';
     $('f-suivant').focus();
@@ -167,6 +168,7 @@ function demarrer() {
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
     if (v.monde.casse) { v.monde.casse = false; $('info').textContent = "Orbite cassée : elle traversait une autre planète."; }
+    v.haut = hud.getBoundingClientRect().bottom; // la flèche hors écran se pose sous l'état du niveau
     dessiner(v);
     $('spd').textContent = Math.round((v.monde.decollage ? v.monde.force : vitesse(v.monde)) / 10); // en km/s ; au départ : la force visée
     requestAnimationFrame(image);

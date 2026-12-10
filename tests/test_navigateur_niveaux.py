@@ -143,7 +143,7 @@ def test_consigne_et_echecs(page):
         const c = (id) => P.consigne(P.NIVEAUX.find((n) => n.id === id));
         P.NIVEAUX[0].decollage = 300; const limite = c('g1-1'); delete P.NIVEAUX[0].decollage;
         // Chaque consigne existe ; celle d'un niveau « à moins de X » ou à porte en donne la valeur.
-        const valeurs = P.NIVEAUX.filter((n) => !n.but || (n.objectif.distance && !n.but.includes(P.ua(n.objectif.distance)))
+        const valeurs = P.NIVEAUX.filter((n) => !n.but || (n.objectif.distance && !n.but.includes(P.km(n.objectif.distance)))
             || (n.objectif.anneaux || []).some((a) => a[4] && !n.but.includes(P.kms(a[4])))).map((n) => n.id);
         return { cercle: c('g1-9'), limite, explorer: c('g1-13'), valeurs, raisons: Object.keys(P.ECHECS) };
         """,

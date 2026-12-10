@@ -15,7 +15,7 @@ import { PHYS, amas, trouNoir } from "./gravite.js";
 import { actualiserMonde, planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
-import { kms, ua } from "./unites.js";
+import { km, kms } from "./unites.js";
 
 // Un anneau est vu en perspective (aplati de INCL, son grand axe tourné de a.rot) : on le passe dans l'ellipse
 // dessinée. On y entre le plus facilement à travers le grand axe ; par la tranche, l'ellipse est étroite.
@@ -49,9 +49,9 @@ const sec = (x) => `${x.toFixed(1).replace('.', ',')} s`;
 export const CRITERES = {
   temps: { mesure: (e) => e.temps, dire: sec, avant: 'vol' },
   sauts: { mesure: (e) => e.sauts, dire: (x) => `${x} saut${x > 1 ? 's' : ''}` },
-  precision: { mesure: (e) => e.precision, dire: ua, apres: 'du centre' },
+  precision: { mesure: (e) => e.precision, dire: km, apres: 'du centre' },
   centre: { mesure: (e) => Math.max(e.ecartMax, ...e.anneaux.map((a) => a.ecart)), dire: (x) => `${Math.round(x * 100)} %`, apres: "d'écart au centre" },
-  frole: { mesure: (e) => e.frole, dire: ua, apres: 'du trou noir' },
+  frole: { mesure: (e) => e.frole, dire: km, apres: 'du trou noir' },
   vitesse: { mesure: (e) => e.vmax, dire: kms, avant: 'pointe', plus: true },
 };
 // « vol ≤ 4,0 s », « pointe ≥ 130 km/s » ; sans comparaison : la mesure faite (« vol 3,2 s »).
@@ -94,7 +94,7 @@ export function texteObjectif(e) {
 function texteEtape(e, o) {
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
-  return o.distance ? `planète entourée, à moins de ${ua(o.distance)}` : 'planète entourée';
+  return o.distance ? `planète entourée, à moins de ${km(o.distance)}` : 'planète entourée';
 }
 
 
