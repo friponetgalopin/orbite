@@ -1,6 +1,6 @@
 // Carnet de bord, gardé dans le navigateur (localStorage, clé orbite-carnet) d'un niveau à l'autre :
 //   releves : par galaxie, les planètes où l'on s'est accroché au moins une fois (la carte) ;
-//   album   : par galaxie, une entrée par famille de planète où l'on s'est accroché (« famille-2 »), par trait propre
+//   album   : par galaxie, une entrée par famille de planète photographiée (« famille-2 »), par trait propre
 //             à la galaxie (« objet-friable », voir PROPRES) et le nom de chaque planète remarquable photographiée
 //             (niveaux.js, `remarquables`) ;
 //   objets  : pour tout le jeu (objets.tous), les objets du ciel déjà croisés, quelle que soit la galaxie (OBJETS).
@@ -25,10 +25,9 @@ function noter(liste, gi, x) {
 }
 export const relever = (gi, p) => noter('releves', gi, ici(p));
 export const photographier = (gi, nom) => noter('album', gi, nom);
-// Accroche à p : la planète est relevée, et sa famille entre dans l'album si c'est la première. Renvoie le nom de
-// la famille quand elle est nouvelle.
-export function accrocher(gi, p) {
-  relever(gi, p);
+// Photo de p (accroche en orbite basse, niveau.js) : sa famille entre dans l'album si c'est la première. Renvoie le
+// nom de la famille quand elle est nouvelle.
+export function photographierFamille(gi, p) {
   const f = famille(p);
   return noter('album', gi, `famille-${f}`) ? FAMILLES[f] : null;
 }

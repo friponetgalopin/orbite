@@ -2,7 +2,7 @@
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
 import { anneau, caillou, cometeJeu, corps, dessinerCiel, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
-import { releve } from "./carnet.js";
+import { dansAlbum, releve } from "./carnet.js";
 import { COMETE, tete } from "./comete.js";
 import { INCL, PHOTO } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
@@ -90,7 +90,7 @@ export function dessiner(v) {
     }
     if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
     if (e && releve(e.n.galaxie, p)) fanion(p);
-    if (p.remarquable && !p.vue) viseur(p, PHOTO);
+    if ((p.remarquable && !p.vue) || (e && !dansAlbum(e.n.galaxie, `famille-${famille(p)}`))) viseur(p, PHOTO); // à photographier
     if (e && e.visitees.has(p)) { const x = p.x + p.R * 0.9, y = p.y + p.R * 0.9; plume([x - 7 / s, y - 2 / s, x - 2 / s, y + 5 / s, x + 10 / s, y - 9 / s], 2.4, T.ink, p.teinte, 0.2); } // explorer : coche
     ctx.fillStyle = T.ink; ctx.fillRect(p.x - 1.5 / s, p.y - 1.5 / s, 3 / s, 3 / s);
     if (p !== cible) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }

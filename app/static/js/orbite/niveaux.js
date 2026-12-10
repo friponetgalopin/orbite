@@ -11,7 +11,7 @@
 // Album d'une galaxie (carnet.js) : une planète de chaque famille (atlas.js), en s'y accrochant, et une ou deux
 // planètes remarquables { nom, ou: [x, y], motif } (la plus proche du point ; motif : son dessin, remarquables.js),
 // loin des objectifs des niveaux (plus de 1 000 px de toute cible et de tout anneau) : on les photographie en
-// passant tout près (PHOTO dans niveau.js).
+// s'accrochant tout près, en orbite basse (PHOTO dans niveau.js).
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
 // planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
@@ -54,8 +54,8 @@ export const GALAXIES = [
 ];
 
 export const NIVEAUX = [
-  { id: 'g1-1', galaxie: 0, nom: 'Premier envol', objectif: { type: 'cible', cible: [907, -368] }, etoiles: ['temps', 1.2, 2.5],
-    but: "Paré au décollage : mettons-nous en orbite autour de la planète entourée.", envol: "Maintenir pour se mettre en orbite." },
+  { id: 'g1-16', galaxie: 0, nom: 'Premier envol', objectif: { type: 'orbite', cible: [907, -368] }, etoiles: ['temps', 4, 7],
+    but: "Paré au décollage : un tour complet autour de la planète entourée.", envol: "Maintenir pour se mettre en orbite." },
   { id: 'g1-13', galaxie: 0, nom: 'Lâcher prise', objectif: { type: 'explorer', n: 2 }, etoiles: ['temps', 3, 6],
     but: "Faisons escale sur deux planètes." },
   // La cible est sous le départ, et l'on part du haut de sa planète : il faut faire demi-tour.

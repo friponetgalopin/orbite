@@ -79,8 +79,8 @@ def test_tout_deverrouiller(page):
 
 
 def test_entree_de_galaxie(page):
-    """Avant le niveau 1 d'une galaxie : « Nouvelle galaxie » la première fois, « Galaxie 2 » une fois ce niveau
-    réussi ; le bouton fait ce qu'on lui a donné."""
+    """Avant le niveau 1 d'une galaxie : « Nouvelle galaxie » la première fois, rien (pas de numéro) une fois ce
+    niveau réussi ; le bouton fait ce qu'on lui a donné."""
     r = page.evaluate("""async () => {
       const { passage } = await import('/static/js/orbite/passage.js');
       const { NIVEAUX } = await import('/static/js/orbite/niveaux.js');
@@ -97,7 +97,7 @@ def test_entree_de_galaxie(page):
     assert r == [
         "Nouvelle galaxie",
         "Le Gouffre",
-        "Galaxie 2",
+        "",
         "Le Gouffre",
         "Le Berceau",
         "Entrer dans le Berceau",
@@ -347,7 +347,7 @@ def test_decollage(page):
 
 def test_reinitialiser_progression(page):
     """Réglages → « Réinitialiser ma progression » : les étoiles sont effacées et la page revient au sommaire."""
-    page.evaluate("localStorage.setItem('orbite-progression', JSON.stringify({ 'g1-1': 3 }))")
+    page.evaluate("localStorage.setItem('orbite-progression', JSON.stringify({ 'g1-16': 3 }))")
     page.reload()
     page.locator("#m-continuer").click()
     page.locator("#d-partir").click()

@@ -4,14 +4,14 @@
 import { CFG_DEF, PHYS } from "./gravite.js";
 import { remplirAlbum, remplirGarde, remplirObjets } from "./album.js";
 import { passage } from "./passage.js";
-import { OBJETS, accrocher, dansAlbum, nbAlbum, noterObjet, noterPropre, photographier, relever, tailleAlbum } from "./carnet.js";
+import { OBJETS, dansAlbum, noterObjet, noterPropre, photographier, photographierFamille, relever } from "./carnet.js";
 import { BORD, lancerNiveau, suivreNiveau, texteCritere, texteObjectif } from "./niveau.js";
 import { ouvert, ouvrir, paliers, rang, remplirDepart, titre, remplirNiveaux, remplirRate, remplirSommaire } from "./menus.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { DECOLLAGE, appuyer, decoller, lacher, pas, vitesse, viser } from "./physique.js";
 import { T, habiller } from "./plume.js";
 import { dessiner, noterTrace } from "./rendu.js";
-import { km, kms } from "./unites.js";
+import { kms } from "./unites.js";
 
 const $ = (id) => document.getElementById(id);
 const cv = $('cv');
@@ -58,24 +58,12 @@ function demarrer() {
   }
   addEventListener('resize', redim); redim();
 
-  const fmt = (x) => (Number.isFinite(x) ? kms(x) : '—'); // vitesses montrées en km/s (unites.js)
   const dec = (x, n = 2) => x.toFixed(n).replace('.', ',');
-  function texteLacher(i) {
-    if (i.mode === 'orbite') {
-      const forme = i.e < 0.05 ? 'ronde' : `ovale (aplatissement ${dec(i.e)})`;
-      return `Orbite ${forme} : lâché à ${dec(i.hauteur)} rayon de la surface, à ${fmt(i.v)}. `
-        + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)} (à l'arrivée : ${fmt(i.v0)}).` : `Encore captif de la planète.`);
-    }
-    if (i.mode === 'corde') {
-      return `Corde raccourcie de ${km(i.L0)} à ${km(i.L)} : rotation ${fmt(i.v0)} → ${fmt(i.vt)} (×${dec(i.vt / i.v0)}, la loi donne ×${dec(i.L0 / i.L)}). `
-        + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)}.` : `Encore captif de la planète.`);
-    }
-    return `Lâché à ${dec(i.hauteur)} rayon de la surface, à ${fmt(i.v)}. `
-      + (Number.isFinite(i.sortie) ? `Hors de l'attraction : ${fmt(i.sortie)} (au départ de la prise : ${fmt(i.v0)}).` : `Encore captif de la planète.`);
-  }
-
+  // Une ligne brève dans le bandeau du bas (entrée d'album), effacée après 2,5 s si rien ne l'a remplacée.
+  let breveT = 0;
+  function breve(t) { $('info').textContent = t; clearTimeout(breveT); breveT = setTimeout(() => { if ($('info').textContent === t) $('info').textContent = ''; }, 2500); }
   function presser() { if (tenir) return; tenir = true; appuyer(v.monde); }
-  function relacher() { if (!tenir) return; tenir = false; if (e.fin) return; const i = lacher(v.monde); if (i) $('info').textContent = texteLacher(i); }
+  function relacher() { if (!tenir) return; tenir = false; if (e.fin) return; lacher(v.monde); }
   const retour = () => jouer(e.i);
   function finir() {
     const f = e.fin, n = e.n, temps = e.temps;
@@ -158,16 +146,19 @@ function demarrer() {
     const r = e.dehors > 0 && !e.fin ? Math.ceil(BORD.delai - e.dehors) : 0;
     if (r && r !== compte) $('info').textContent = `Hors galaxie : demi-tour ! ${r}…`;
     compte = r;
-    if (e.message) { $('info').textContent = e.message; e.message = ''; }
-    const gi = e.n.galaxie, album = (quoi) => { $('info').textContent = `Album : ${quoi} (${nbAlbum(gi)} sur ${tailleAlbum(gi)}).`; };
-    for (const p of e.accrochees.splice(0)) { const f = accrocher(gi, p); if (f) album(f); }
+    e.message = ''; // bandeau du bas : seulement le décollage, le bord et l'album (gacarrere, 10 déc.)
+    const gi = e.n.galaxie, album = (quoi) => breve(`Album : ${quoi}`);
+    for (const p of e.accrochees.splice(0)) relever(gi, p);
     for (const k of e.objets.splice(0)) { // objet du ciel (tout le jeu) ou trait propre à la galaxie (son album)
-      if (k in OBJETS) { const o = noterObjet(k); if (o) $('info').textContent = `Objets du ciel : ${o}.`; } else { const o = noterPropre(gi, k); if (o) album(o); }
+      if (k in OBJETS) { const o = noterObjet(k); if (o) breve(`Objets du ciel : ${o}`); } else { const o = noterPropre(gi, k); if (o) album(o); }
     }
-    for (const p of e.photos.splice(0)) if (photographier(gi, p.remarquable)) album(`${p.remarquable}, photographiée`);
+    for (const p of e.photos.splice(0)) { // photo en orbite basse : la famille, et la remarquable elle-même
+      const f = photographierFamille(gi, p); if (f) album(f);
+      if (p.remarquable && photographier(gi, p.remarquable)) { p.vue = true; album(p.remarquable); }
+    }
     const obj = texteObjectif(e); if ($('objectif').textContent !== obj) $('objectif').textContent = obj;
     noterTrace(v, dt);
-    if (v.monde.casse) { $('info').textContent = v.monde.casse === 'comete' ? "Orbite cassée : une comète l'a traversée." : "Orbite cassée : elle traversait une autre planète."; v.monde.casse = false; }
+    v.monde.casse = false;
     v.haut = hud.getBoundingClientRect().bottom; // la flèche hors écran se pose sous l'état du niveau
     dessiner(v);
     $('spd').textContent = Math.round((v.monde.decollage ? v.monde.force : vitesse(v.monde)) / 10); // en km/s ; au départ : la force visée

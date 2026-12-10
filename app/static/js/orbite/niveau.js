@@ -2,13 +2,15 @@
 // L'état e (voir lancerNiveau) est lu par main.js (textes, fiche) et rendu.js (cible, anneaux) ; rien ne part
 // vers le serveur. Objectifs (n.objectif.type) :
 //   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
+//   orbite   : faire un tour complet accroché à la planète cible ; lâcher remet le tour à zéro (niveau 1) ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
 //   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
 //   etapes   : une suite d'objectifs des types ci-dessus, enchaînés en vol : l'étape réussie, la suivante
 //              s'allume, sans menu. Rater, c'est recommencer le niveau au début.
-// Planètes remarquables (galaxie) : photographiées en passant à moins de PHOTO rayons ; main.js les garde dans
+// Photo (gacarrere, 10 déc.) : s'accrocher à moins de PHOTO rayons du centre d'une planète la photographie ;
+// seules les planètes photographiées entrent dans l'album (sa famille, ou la remarquable elle-même) ; main.js les garde dans
 // l'album (carnet.js), comme toutes les planètes où l'on s'accroche (e.nouvelles), sur la carte.
-export const PHOTO = 4, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
+export const PHOTO = 2.5, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour que le trou noir entre dans l'album
 // Planètes friables (galaxie) : une accroche, puis elles éclatent en astéroïdes au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
 import { comete } from "./comete.js";
@@ -82,7 +84,7 @@ export function lancerNiveau(i, cfg = {}) {
 }
 // Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
 function charger(e, o) {
-  e.o = o; e.visitees = new Set(); e.cible = o.type === 'cible' ? planeteVers(e.m, ...o.cible) : null;
+  e.o = o; e.visitees = new Set(); e.cible = o.cible ? planeteVers(e.m, ...o.cible) : null; e.tour = 0; e.a0 = null;
   e.anneaux = (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false, ecart: 1 }));
   return e;
 }
@@ -95,6 +97,7 @@ export function texteObjectif(e) {
 }
 function texteEtape(e, o) {
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
+  if (o.type === 'orbite') return `tour complet : ${Math.round((Math.min(1, Math.abs(e.tour) / (2 * Math.PI))) * 100)} %`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
   return o.distance ? `planète entourée, à moins de ${km(o.distance)}` : 'planète entourée';
 }
@@ -112,7 +115,8 @@ function eclater(e) {
 function accroche(e, p) {
   const m = e.m, o = e.o;
   if (p !== m.p0 && !p.trou) e.visitees.add(p);
-  e.accrochees.push(p); if (p.friable) e.objets.push('friable');
+  e.accrochees.push(p); // la carte
+  if (Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) <= PHOTO * p.R) { e.photos.push(p); if (p.friable) e.objets.push('friable'); } // l'album
   if (o.type === 'cible' && p === e.cible) {
     const d = Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y);
     if (!o.distance || d <= o.distance) { e.precision = d; return true; }
@@ -128,7 +132,6 @@ export function suivreNiveau(e, dt) {
   const v = vitesse(m);
   e.temps += dt; e.vmax = Math.max(e.vmax, v); e.vmin = Math.min(e.vmin, v);
   e.dehors = Math.hypot(m.joueur.x, m.joueur.y) > e.g.rayon ? e.dehors + dt : 0;
-  for (const p of e.remarquables) if (!p.vue && Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) < PHOTO * p.R) { p.vue = true; e.photos.push(p); }
   for (const t of m.trous) e.frole = Math.min(e.frole, Math.hypot(m.joueur.x - t.x, m.joueur.y - t.y) - t.horizon);
   if (e.frole < ALBUM_TROU && !e.objets.includes('trou')) e.objets.push('trou'); // album (carnet.js)
   if (m.chocs !== e.chocs) { e.chocs = m.chocs; if (m.heurte && m.heurte.caillou) e.objets.push('caillou'); }
@@ -139,6 +142,12 @@ export function suivreNiveau(e, dt) {
     e.prise = m.prise;
   }
   eclater(e);
+  if (e.o.type === 'orbite') { // angle parcouru autour de la cible depuis l'accroche
+    const j = m.joueur, a = m.prise && m.prise.p === e.cible ? Math.atan2(j.y - e.cible.y, j.x - e.cible.x) : null;
+    if (a === null) { e.tour = 0; e.a0 = null; }
+    else if (e.a0 === null) { e.a0 = e.ap = a; }
+    else { e.tour += ((a - e.ap + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; e.ap = a; if (Math.abs(e.tour) >= 2 * Math.PI) reussi = true; }
+  }
   for (const a of e.anneaux) {
     if (a.passe || !dansAnneau(a, m.joueur.x, m.joueur.y)) continue;
     if (v >= a.vmin) { a.passe = true; a.ecart = ecartPassage(a, m.joueur); e.objets.push('anneau'); }

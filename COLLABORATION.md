@@ -28,7 +28,7 @@ Format d'une entrée :
   et repart du bord opposé ; sa position ne dépend que de `m.t`, donc la trajectoire prévue la voit bouger. Queue :
   1 100 px, de 70 à 320 px de large ; en vol libre, elle pousse dans le sens de la comète (900 px/s²) jusqu'à
   520 px/s le long de la comète. Tête (rayon 16) : si elle entre dans l'ovale tenu (somme des distances aux foyers),
-  l'orbite casse, message « Orbite cassée : une comète l'a traversée. ». `physique.js` (`pas`) appelle les deux
+  l'orbite casse (sans message : le bandeau du bas a été allégé sur main). `physique.js` (`pas`) appelle les deux
   effets ; `niveau.js` crée les comètes de la galaxie ; `atlas.js` dessine la comète (lavis de l'accent, traits de
   bord, tête à l'encre) et l'atterrisseur ; les comètes de décor du ciel ne sont plus semées là où il y a des vraies.
 - Fait : galaxie « Le Givre » dans `niveaux.js` (graine 4, rayon 3 000, trois comètes, thème bleu glacier
@@ -37,6 +37,20 @@ Format d'une entrée :
 - Test : `test_cometes` (corde, poussée jusqu'au courant, rien hors queue, orbite cassée ou non).
 - Question ouverte (gacarrere) : valeurs de la queue et vitesses des comètes, à régler en jouant ; liste des niveaux.
 - À suivre : → TODO.md
+
+## 2026-12-10 — Tour complet au niveau 1, photo en orbite basse, bandeau du bas allégé (gacarrere + Claude)
+
+- Fait : niveau 1 (nouvel id g1-16) : objectif `orbite`, un tour complet accroché à la cible, dessiné au trait
+  rouge sur l'orbite du joueur (retiré le même jour, gacarrere : pas nécessaire) ; lâcher remet le tour à zéro. Recherche de lancers : 214 réussites sur 840, de
+  3,6 s à 12,8 s ; étoiles 4 s / 7 s.
+- Fait : la photo, c'est s'accrocher à moins de PHOTO = 2,5 rayons du centre (niveau.js, `e.photos`). Seules les
+  planètes photographiées entrent dans l'album : leur famille (`photographierFamille`, carnet.js), la remarquable
+  elle-même, la planète fissurée. Passer près ne suffit plus. Toute accroche reste relevée sur la carte. Un cadre
+  de visée marque chaque planète dont la photo manque (famille absente de l'album, ou remarquable).
+- Fait : bandeau du bas : seulement l'aide au décollage (et l'envol du niveau 1), le compte à rebours du bord et
+  une ligne brève « Album : … » (2,5 s). Retirés : la mesure après chaque lâcher, « Trop loin », « Trop lent »,
+  « Orbite cassée », les étapes. Téléphone : « (R) » masqué et boutons qui passent à la ligne, vérifié de 280 à
+  430 px de large.
 
 ## 2026-12-10 — Dessins des planètes remarquables (gacarrere + Claude)
 
