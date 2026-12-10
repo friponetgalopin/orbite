@@ -154,7 +154,8 @@
     .hud { flex-wrap: wrap; gap: var(--space-2); }
     .hud .etat { order: 2; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2);
       padding: var(--space-1) var(--space-2); }
-    .hud .btns { margin-inline-start: auto; }
+    .hud .btns { margin-inline-start: auto; flex-wrap: wrap; justify-content: flex-end; }
+    .touche { display: none; } /* raccourci clavier : rien à taper sur un téléphone */
     /* Téléphone : l'état tient sur une ligne ; le nom du niveau est sur la fiche de départ. */
     #niveau { display: none; }
     #objectif { margin: 0; flex: 1; }
