@@ -8,6 +8,7 @@ import { trouNoir } from "./gravite.js";
 import { creerMonde, planeteVers } from "./monde.js";
 import { GALAXIES, NIVEAUX } from "./niveaux.js";
 import { P, T, habiller, plume, ptsCercle } from "./plume.js";
+import { remarquable } from "./remarquables.js";
 import { bague, trou } from "./rendu.js";
 
 const $ = (id) => document.getElementById(id);
@@ -20,8 +21,9 @@ function planche(items) {
 }
 
 // Une vignette : la planète ou l'objet s'il est dans l'album ; sinon un emplacement en pointillé, et le cadre de
-// visée pour une remarquable. objet : clé d'OBJETS (carnet.js), ou rien pour une planète.
-function vignette(teinte, eu, aViser, objet) {
+// visée pour une remarquable. objet : clé d'OBJETS (carnet.js), ou rien pour une planète ; motif : le dessin
+// d'une remarquable (remarquables.js).
+function vignette(teinte, eu, aViser, objet, motif) {
   const c = document.createElement('canvas'), d = Math.min(devicePixelRatio || 1, 2), ctx = c.getContext('2d');
   c.width = c.height = COTE * d; c.style.width = c.style.height = `${COTE}px`; c.setAttribute('aria-hidden', 'true');
   ctx.scale(d, d); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -30,6 +32,7 @@ function vignette(teinte, eu, aViser, objet) {
   if (eu && objet === 'anneau') bague({ x: p.x, y: p.y, r: 44, rot: -0.25, passe: false }, 1, 1);
   else if (eu && objet === 'trou') trou({ x: p.x, y: p.y, horizon: 14 });
   else if (eu && objet === 'caillou') for (const [dx, dy, r, g] of [[-14, 6, 15, 7], [14, -10, 11, 40], [12, 18, 8, 90]]) caillou(p, r, p.x + dx, p.y + dy, g);
+  else if (eu && motif) remarquable({ ...p, R: motif === 'naine' ? 13 : motif === 'couronnee' ? 20 : R }, motif); // anneaux et lunes dans la vignette
   else if (eu) {
     if (aAnneau) anneau(p, Math.PI, 2 * Math.PI);
     corps(p); plume(ptsCercle(p.x, p.y, R, teinte), 1.9, T.ink, teinte, 0.4);
@@ -53,9 +56,9 @@ export function remplirAlbum(gi, theme) {
   });
   for (const k of propres(gi)) items.push([vignette(45, dansAlbum(gi, `objet-${k}`), false, k), PROPRES[k], dansAlbum(gi, `objet-${k}`)]);
   const m = creerMonde(g.graine, {}, null, g.rayon, (g.trous || []).map(([x, y]) => trouNoir(x, y)));
-  for (const { nom, ou } of g.remarquables || []) {
+  for (const { nom, ou, motif } of g.remarquables || []) {
     const p = planeteVers(m, ...ou), eu = dansAlbum(gi, nom);
-    items.push([vignette(p.teinte, eu, !eu), nom, eu]);
+    items.push([vignette(p.teinte, eu, !eu, undefined, motif), nom, eu]);
   }
   habiller(theme);
   $('a-titre').textContent = g.nom;

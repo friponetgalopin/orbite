@@ -5,6 +5,7 @@ import { anneau, caillou, corps, dessinerCiel, famille, fanion, fissures, lune, 
 import { dansAlbum, releve } from "./carnet.js";
 import { INCL, PHOTO } from "./niveau.js";
 import { pointOrbite } from "./orbite.js";
+import { remarquable } from "./remarquables.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
 import { P, T, ecrire, flechePlume, plein, plume, ptsCercle, ptsLigne, tiretsPlume } from "./plume.js";
 import { diametre, km, kms } from "./unites.js";
@@ -78,15 +79,19 @@ export function dessiner(v) {
     if (p.trou) { trou(p); continue; }
     if (p.caillou) { caillou(p); continue; }
     const tenue = m.prise && m.prise.p === p, bague = famille(p) === 1, lunes = th.lunes && Math.floor(p.teinte * 10) % 4 === 0;
-    const double = th.doubles && bague && { ...p, teinte: p.teinte + 3, R: p.R * 1.18 }, tire = th.etirees && etirer(p, trous);
-    if (lunes) lune(p, now, false);
-    if (bague) { anneau(p, Math.PI, 2 * Math.PI); if (double) anneau(double, Math.PI, 2 * Math.PI, 1.2); }
-    corps(p);
-    plume(ptsCercle(p.x, p.y, p.R, p.teinte), tenue ? 3.6 : 1.9, T.ink, p.teinte, 0.4);
-    if (bague) { anneau(p, 0, Math.PI); if (double) anneau(double, 0, Math.PI, 1.2); }
-    if (tire) ctx.restore();
-    if (p.friable) fissures(p);
-    if (lunes) lune(p, now, true);
+    const double = th.doubles && bague && { ...p, teinte: p.teinte + 3, R: p.R * 1.18 }, tire = !p.motif && th.etirees && etirer(p, trous);
+    if (p.motif) { // remarquable : son propre dessin, sans lune, anneau ni étirement du thème
+      remarquable(p, p.motif); if (tenue) plume(ptsCercle(p.x, p.y, p.R, p.teinte), 3.6, T.ink, p.teinte, 0.4);
+    } else {
+      if (lunes) lune(p, now, false);
+      if (bague) { anneau(p, Math.PI, 2 * Math.PI); if (double) anneau(double, Math.PI, 2 * Math.PI, 1.2); }
+      corps(p);
+      plume(ptsCercle(p.x, p.y, p.R, p.teinte), tenue ? 3.6 : 1.9, T.ink, p.teinte, 0.4);
+      if (bague) { anneau(p, 0, Math.PI); if (double) anneau(double, 0, Math.PI, 1.2); }
+      if (tire) ctx.restore();
+      if (p.friable) fissures(p);
+      if (lunes) lune(p, now, true);
+    }
     if (p === cible) { plume(ptsCercle(p.x, p.y, p.R * 1.32, p.teinte + 3, 1.15, 0.9), 2.6, T.rouge, p.teinte + 3); plume(ptsCercle(p.x, p.y, p.R * 1.45, p.teinte + 7, 0.9, 0.88), 2, T.rouge, p.teinte + 7); }
     if (e && releve(e.n.galaxie, p)) fanion(p);
     if ((p.remarquable && !p.vue) || (e && !dansAlbum(e.n.galaxie, `famille-${famille(p)}`))) viseur(p, PHOTO); // à photographier
