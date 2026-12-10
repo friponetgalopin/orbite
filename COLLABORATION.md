@@ -17,6 +17,19 @@ Format d'une entrée :
 
 <!-- entrées -->
 
+## 2026-12-10 — Dessins des planètes remarquables (gacarrere + Claude)
+
+- Fait : chaque remarquable a son propre dessin, en jeu et dans l'album, au trait du carnet et à l'accent de sa
+  galaxie (planche validée par gacarrere : docs/galaxies/remarquables-proposition.png). Berceau : l'Œil (géante à
+  bandes et sa tempête en spirale), la Naine aux anneaux (trois anneaux trop grands) ; Gouffre : la Couronnée
+  (trois lunes en diadème), la Sentinelle (presque toute dans la nuit) ; Carrière : la Vigie (deux aiguilles et
+  un fanion), la Taillée (pierre à facettes).
+- Renommées : la Géante → l'Œil et la Couronnée (il y en avait deux), la Naine du bord → la Naine aux anneaux
+  (le nom disait où la trouver), la Solitaire → la Taillée.
+- Données : `motif` dans les `remarquables` de niveaux.js → `p.motif` (niveau.js) → `remarquable()` de
+  remarquables.js, appelé par rendu.js (à la place du dessin de famille, sans lune ni étirement du thème) et par
+  album.js. Une photo prise sous un ancien nom (orbite-carnet) ne compte plus : seuls nos tests sont touchés.
+
 ## 2026-12-09 — Galaxie 2 refaite ; NIVEAUX.md (gacarrere + Claude)
 
 - Fait : NIVEAUX.md rassemble les principes de conception, de vérification et de documentation des galaxies ;

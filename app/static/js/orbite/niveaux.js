@@ -9,18 +9,19 @@
 // vitesse minimale, c'est une porte de vitesse.
 // raccourci : seuils d'étoiles calés sur des lancers simulés (8 déc.), à régler en jouant (TODO.md).
 // Album d'une galaxie (carnet.js) : une planète de chaque famille (atlas.js), en s'y accrochant, et une ou deux
-// planètes remarquables { nom, ou: [x, y] } (la plus proche du point), loin des objectifs des niveaux (plus de
-// 1 000 px de toute cible et de tout anneau) : on les photographie en passant tout près (PHOTO dans niveau.js).
+// planètes remarquables { nom, ou: [x, y], motif } (la plus proche du point ; motif : son dessin, remarquables.js),
+// loin des objectifs des niveaux (plus de 1 000 px de toute cible et de tout anneau) : on les photographie en
+// passant tout près (PHOTO dans niveau.js).
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
 // planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
   { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
-    remarquables: [{ nom: 'la Géante', ou: [1127, 937] }, { nom: 'la Naine du bord', ou: [-603, 1926] }] },
+    remarquables: [{ nom: "l'Œil", ou: [1127, 937], motif: 'oeil' }, { nom: 'la Naine aux anneaux', ou: [-603, 1926], motif: 'naine' }] },
   // Trois trous noirs : un au-dessus du départ (on part du haut de sa planète), deux qui se font face plus loin.
   { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500]],
-    remarquables: [{ nom: 'la Géante', ou: [2464, -502] }, { nom: 'la Sentinelle', ou: [27, 2928] }],
+    remarquables: [{ nom: 'la Couronnée', ou: [2464, -502], motif: 'couronnee' }, { nom: 'la Sentinelle', ou: [27, 2928], motif: 'sentinelle' }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
       plis: true, lunes: true, doubles: true, etirees: true,
       formules: ['r_s = 2GM/c²', 'horizon : ne pas franchir', 'Φ = −μ / r', 'fronde : Δv ≈ 2u', "fronde, pas d'accroche",
@@ -30,7 +31,7 @@ export const GALAXIES = [
   // Carrière (graine 3) : des amas d'astéroïdes [x, y, rayon, nombre de cailloux] et des planètes friables [x, y]
   // (la plus proche de ce point). Le mur de trois amas coupe la ligne droite du départ vers l'est.
   { nom: 'La Carrière', graine: 3, rayon: 3200,
-    remarquables: [{ nom: 'la Vigie', ou: [738, -2844] }, { nom: 'la Solitaire', ou: [441, 2751] }],
+    remarquables: [{ nom: 'la Vigie', ou: [738, -2844], motif: 'vigie' }, { nom: 'la Taillée', ou: [441, 2751], motif: 'taillee' }],
     amas: [[850, -60, 150, 22], [950, 180, 150, 22], [1050, 420, 150, 22], [-350, -1300, 220, 30], [-1100, 1200, 250, 34],
       [1500, 2100, 220, 30], [2200, -1300, 220, 30], [-144, 1192, 150, 18]],
     trous: [[1400, 1100]],

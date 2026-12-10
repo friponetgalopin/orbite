@@ -28,7 +28,7 @@ function oeil(p) {
 function naine(p) {
   const bagues = [[2.4, 1.8], [3.1, 1.2], [3.7, 0.8]], rot = -0.6;
   for (const [k, w] of bagues) plume(ovale(p.x, p.y, p.R * k, p.R * k * 0.3, rot, Math.PI, 2 * Math.PI), w, T.ink, p.teinte + k, 0.2);
-  corps(p); contour(p, 1.6);
+  corps({ ...p, teinte: p.teinte % 90 }); contour(p, 1.6); // lisse, quelle que soit sa famille
   for (const [k, w] of bagues) plume(ovale(p.x, p.y, p.R * k, p.R * k * 0.3, rot, 0, Math.PI), w, T.ink, p.teinte + k + 1, 0.2);
 }
 

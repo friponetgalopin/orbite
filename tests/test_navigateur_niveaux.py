@@ -198,7 +198,7 @@ def test_carnet_carte_et_album(page):
         page,
         NIV
         + """
-        const K = await import('/static/js/orbite/carnet.js');
+        const K = await import('/static/js/orbite/carnet.js'), M = await import('/static/js/orbite/remarquables.js');
         const e = P.lancerNiveau(0); partir(e); const q = e.m.planetes.find((p) => !p.trou && p !== e.m.p0);
         aller(e, q); const accroche = e.accrochees.includes(q);
         localStorage.removeItem('orbite-carnet'); const A = await import('/static/js/orbite/atlas.js');
@@ -209,12 +209,14 @@ def test_carnet_carte_et_album(page):
         const passe = () => { Object.assign(g.m.joueur, { x: rq.x, y: rq.y - (P.PHOTO - 0.5) * rq.R, vx: 1, vy: 0 }); suivre(g, DT); };
         passe(); const une = g.photos.map((p) => p.remarquable); passe();
         return { accroche, familles, fam: A.FAMILLES[A.famille(q)], taille: K.tailleAlbum(0), nouveau, garde: garde.includes(`${Math.round(q.x)},${Math.round(q.y)}`), total: K.nbPlanetes(0),
-                 une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable) };
+                 une, deux: g.photos.length, noms: g.remarquables.map((p) => p.remarquable),
+                 motifs: (await import('/static/js/orbite/niveaux.js')).GALAXIES.every((G) => G.remarquables.every((q) => q.motif in M.MOTIFS)) };
         """,
     )
     assert r["accroche"] and r["nouveau"] == [True, False] and r["garde"] and r["total"] == 23
-    assert r["une"] == ["la Géante"] and r["deux"] == 1
-    assert r["noms"] == ["la Géante", "la Naine du bord"] and r["taille"] == 6
+    assert r["une"] == ["l'Œil"] and r["deux"] == 1
+    assert r["noms"] == ["l'Œil", "la Naine aux anneaux"] and r["taille"] == 6
+    assert r["motifs"]
     assert r["familles"] == [r["fam"], None, 1]
 
 
