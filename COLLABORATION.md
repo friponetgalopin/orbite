@@ -7,6 +7,12 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-11 — Carte de la galaxie abandonnée
+
+Maquette faite (page de la galaxie dans l'album : planètes visitées à fanion, bord, trous noirs, amas), montrée à
+gacarrere, écartée : visiter une planète ne rapporte rien aujourd'hui, la carte n'était qu'un décor. Jamais mise en
+ligne, retirée de la branche (revert). Ne pas la refaire sans un enjeu à la visite.
+
 ## 2026-12-10 — TODO rangée
 
 Avec gacarrere : TODO.md réorganisée sans rien perdre. Lignes périmées retirées (« Faire jouer les 12 niveaux »,
