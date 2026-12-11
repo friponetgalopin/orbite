@@ -21,9 +21,10 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 
 - [ ] [S] Jouer le Berceau : « Slalom » n'a aucune solution trouvée par la recherche automatique (une seule
   accroche) ; « Le bon angle » se réussit encore d'un lancer (6 sur 1 800)
-- [ ] [S] Jouer le Gouffre (9 déc.) ; « Au bord du gouffre » est à la limite des 3 % réussis d'un lancer
-- [ ] [S] Jouer la Carrière (9 déc.)
-- [ ] [S] Jouer le Givre et régler la comète : queue (longueur, largeur, poussée, courant) et vitesse (10 déc.)
+- [ ] [S] Jouer le Gouffre, la Carrière et le Givre refaits le 10 déc. (objectifs éloignés) : assez durs ? trop longs ?
+- [ ] [S] Le banc (joueur au hasard, 25 s) ne mesure plus les galaxies 2 à 4 : y porter le joueur qui vise
+  (scratchpad du 10 déc.) ?
+- [ ] [S] Régler la comète : queue (longueur, largeur, poussée, courant) et vitesse (10 déc.)
 - [ ] [S] Régler les seuils d'étoiles d'après ces parties (raccourci dans niveaux.js)
 - [ ] [S] Régler la portée de la photo (2,5 rayons, à l'estime le 10 déc.) : l'album se remplit-il trop lentement ?
 

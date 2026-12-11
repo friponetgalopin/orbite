@@ -22,20 +22,25 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
    (« moteur bridé » écarté pour ça).
 2. Plusieurs routes possibles, pas une solution unique à trouver.
 3. Le danger de la galaxie est sur le chemin, pas à côté.
-4. Au plus 2 étapes (un ou deux objectifs) ; jusqu'à 3 minutes quand on le réussit (assoupli par gacarrere le 10 déc. :
-   avant, moins d'une minute).
+4. Un seul type d'objectif par niveau, mais plusieurs fois : 2 ou 3 cibles, 2 ou 3 photos, 2 ou 3 anneaux, dans
+   l'ordre qu'on veut (gacarrere, 10 déc. : le niveau reste cohérent). Jusqu'à 3 minutes quand on le réussit.
+   Plus de niveaux « s'accrocher à x planètes » hors du berceau : trop faciles.
 5. Pas réussi d'un seul lancer pour la plupart des essais (le berceau excepté) ; « Demi-tour » est le modèle :
    la cible est là où le décollage ne mène pas.
 6. Le décollage part toujours du haut de la planète de départ ; viser vers le bas, c'est rebondir dessus
    (voulu). En tenir compte en plaçant les cibles.
-7. Pas de nombre fixe de niveaux (le Givre en a 10) ; les galaxies grandissent à mesure qu'on avance (carte plus
+7. Placer les objectifs (gacarrere, 10 déc. : « ça règle 80 % du problème ») : loin l'un de l'autre (2 000 px et
+   plus), un obstacle entre eux (trou noir, amas, ligne de comète) ; le premier souvent sous le départ, pour forcer
+   un virage ; des anneaux à des bouts différents de la carte, jamais côte à côte. On peut ajouter un obstacle à la
+   carte pour en séparer deux. Seuls les deux ou trois niveaux d'ouverture d'une galaxie restent faciles.
+8. Pas de nombre fixe de niveaux (le Givre en a 10) ; les galaxies grandissent à mesure qu'on avance (carte plus
    grande, cibles plus loin). Du plus ouvert au plus exigeant ; le dernier fait la synthèse.
 
 ## Les textes
 
 - **Consigne** (`but`) : une ligne de journal de bord, à la 1re personne du pluriel, qui dit seulement quoi
-  atteindre : « Cap sur la planète entourée. », « Franchissons les deux anneaux. », « Tournée d'inspection :
-  cinq planètes. », « Photographions la planète entourée : moins de 20 000 km. »
+  atteindre : « Cap sur les planètes entourées. », « Franchissons les deux anneaux. », « Photographions les
+  planètes entourées : moins de 20 000 km. »
 - Rien de méta : ni direction (« à l'ouest »), ni mode d'emploi (« on y rebondit »), ni indice de route
   (« elle est dessous, tu pars du haut »), ni la forme du niveau (« en deux étapes » : jamais, gacarrere, 10 déc.).
   Un niveau à étapes donne la consigne de sa première étape. Ce qui sert à nous va en commentaire dans le code.

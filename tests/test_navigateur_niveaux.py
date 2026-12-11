@@ -14,7 +14,9 @@ def test_galaxie_finie(page):
         const g = P.GALAXIES[0], a = tout(P.creerMonde(g.graine, {}, null, g.rayon)), b = tout(P.creerMonde(g.graine, {}, null, g.rayon));
         const niveaux = P.NIVEAUX.map((n, i) => {
             const e = P.lancerNiveau(i), c = e.cible, o = n.objectif, R = e.g.rayon, L = tout(e.m).concat(e.m.trous);
-            const cible = !o.cible || (!!c && c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - o.cible[0], c.y - o.cible[1]) < 5);
+            const voulues = o.cibles || (o.cible ? [o.cible] : []);
+            const cible = voulues.every(([x, y], k) => { const c = e.cibles[k]; return c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - x, c.y - y) < 5; })
+                && (!voulues.length || c === e.cibles[0]);
             const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= R && L.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > (p.horizon || p.R) + an.r));
             return { id: n.id, ok: cible && anneaux && e.m.decollage && e.m.cible === null };
         });
@@ -66,6 +68,27 @@ def test_niveau_cible_et_mort_au_bord(page):
     assert r["vivant"] and r["mort"] == {"reussi": False, "raison": "bord"}
     assert r["etoiles"] == [3, 2, 1, 1] and r["vite"] == [3, 2, 1]  # plus petit vaut mieux, sauf la vitesse
     assert r["textes"] == ["vol ≤ 4,0 s", "pointe ≥ 130 km/s", "1 saut"]
+
+
+def test_niveau_plusieurs_cibles(page):
+    """Plusieurs cibles : chacune une fois, dans l'ordre qu'on veut ; la photo garde le plus grand écart."""
+    r = run(
+        page,
+        NIV
+        + """
+        const i = P.NIVEAUX.findIndex((n) => n.galaxie === 0), n = P.NIVEAUX[i], avant = n.objectif;
+        const m0 = P.lancerNiveau(i).m, [a, b] = m0.planetes.filter((p) => !p.trou && p !== m0.p0).slice(0, 2);
+        n.objectif = { type: 'cible', cibles: [[a.x, a.y], [b.x, b.y]], distance: 4 * Math.max(a.R, b.R) };
+        const e = P.lancerNiveau(i); partir(e); const B = e.cibles[1], A = e.cibles[0];
+        aller(e, B, 2); const une = { fin: e.fin, texte: P.texteObjectif(e), cible: e.cible === A }; lacher(e);
+        aller(e, B, 3); const encore = e.fin; lacher(e);
+        aller(e, A, 3); n.objectif = avant;
+        return { une, encore, fin: e.fin, precision: Math.round(e.precision / A.R) };
+        """,
+    )
+    assert r["une"]["fin"] is None and r["une"]["cible"]
+    assert r["une"]["texte"].startswith("planètes entourées : 1/2, à moins de ")
+    assert r["encore"] is None and r["fin"]["reussi"] and r["precision"] == 3
 
 
 def test_niveau_orbite_tour_complet(page):
@@ -177,19 +200,19 @@ def test_carriere_amas_friables_etapes(page):
         page,
         NIV
         + """
-        const a = par('g3-1'), c = a.m.cailloux[0]; partir(a);
+        const a = par('g3-11'), c = a.m.cailloux[0]; partir(a);
         Object.assign(a.m.joueur, { x: c.x - c.R - 10, y: c.y, vx: 300, vy: 0 }); suivre(a, 0.1);
         const rebond = [Math.round(a.m.joueur.vx), Math.round(a.m.joueur.vy)], prise = P.planeteProche(a.m);
-        const f = par('g3-7'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
+        const f = par('g3-12'), q = f.m.planetes.find((p) => p.friable); partir(f); aller(f, q); const tenue = f.m.prise && f.m.prise.p === q;
         lacher(f); const apres = { mu: q.mu, accroche: (aller(f, q), f.m.prise && f.m.prise.p === q) };
         const nc = f.m.cailloux.length, avant = f.m.planetes.includes(q); lacher(f);
         Object.assign(f.m.joueur, { x: q.x + 4 * q.R, y: q.y, vx: 0, vy: 0 }); suivre(f, DT);
         const autour = f.m.cailloux.slice(nc).filter((c) => Math.hypot(c.x - q.x, c.y - q.y) <= 2 * q.R).length;
         const eclat = { avant, apres: f.m.planetes.includes(q), assez: autour >= 5 };
-        const n1 = P.NIVEAUX.find((n) => n.id === 'g3-1'), sauve = n1.objectif; // aucun niveau n'a d'étapes aujourd'hui
+        const n1 = P.NIVEAUX.find((n) => n.id === 'g3-11'), sauve = n1.objectif; // aucun niveau n'a d'étapes aujourd'hui
         n1.objectif = { type: 'etapes', etapes: [{ type: 'cible', cible: [1877, 344], but: 'A' },
             { type: 'anneaux', anneaux: [[-350, -950, 90, 0]], but: 'B' }] };
-        const e = par('g3-1'), etapes = []; let message = ''; partir(e);
+        const e = par('g3-11'), etapes = []; let message = ''; partir(e);
         for (const o of e.n.objectif.etapes) {
             if (o.type === 'cible') aller(e, e.cible);
             else { lacher(e); const an = e.anneaux[0]; Object.assign(e.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(e, DT); }
@@ -197,7 +220,7 @@ def test_carriere_amas_friables_etapes(page):
             if (!e.fin) lacher(e);
         }
         return { rebond, caillou: !!prise && prise.caillou, tenue, apres, eclat, etapes, reussi: e.fin && e.fin.reussi,
-                 texte: (() => { const x = par('g3-1'); n1.objectif = sauve; return P.texteObjectif(x); })(), message };
+                 texte: (() => { const x = par('g3-11'); n1.objectif = sauve; return P.texteObjectif(x); })(), message };
         """,
     )
     assert r["rebond"] == [-300, 0] and not r["caillou"]
@@ -248,8 +271,8 @@ def test_album_objets(page):
         const K = await import('/static/js/orbite/carnet.js');
         const a = par('g1-8'); partir(a); const an = a.anneaux[0]; Object.assign(a.m.joueur, { x: an.x - 5, y: an.y, vx: 200, vy: 0 }); suivre(a, DT);
         const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
-        const c = par('g3-1'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
-        const f = par('g3-7'); partir(f); aller(f, f.m.planetes.find((p) => p.friable), 2);
+        const c = par('g3-11'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
+        const f = par('g3-12'); partir(f); aller(f, f.m.planetes.find((p) => p.friable), 2);
         localStorage.removeItem('orbite-carnet'); const premier = K.noterObjet('trou'), second = K.noterObjet('trou');
         return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, notes: [premier, second, K.objetVu('trou')],
                  propres: [0, 1, 2].map(K.propres), tailles: [0, 1, 2].map(K.tailleAlbum) };

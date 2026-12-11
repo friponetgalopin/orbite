@@ -1,7 +1,8 @@
 // Règles d'un niveau : lancement (posé au décollage), objectif, stats, mort au bord, réussite.
 // L'état e (voir lancerNiveau) est lu par main.js (textes, fiche) et rendu.js (cible, anneaux) ; rien ne part
 // vers le serveur. Objectifs (n.objectif.type) :
-//   cible    : s'accrocher à la planète cible, à moins de `distance` px de son centre si elle est donnée ;
+//   cible    : s'accrocher à la planète cible (`cible`), ou à chacune des `cibles` dans l'ordre qu'on veut, à moins
+//              de `distance` px de leur centre si elle est donnée (photo : la précision est le plus grand écart) ;
 //   orbite   : faire un tour complet accroché à la planète cible ; lâcher remet le tour à zéro (niveau 1) ;
 //   explorer : s'accrocher à `n` planètes différentes (la planète de départ ne compte pas) ;
 //   anneaux  : traverser tous les anneaux [x, y, rayon, angle, vitesse minimale ?], dans n'importe quel ordre ;
@@ -85,7 +86,8 @@ export function lancerNiveau(i, cfg = {}) {
 }
 // Objectif en cours (le seul, ou l'étape en cours) : sa cible, ses anneaux, les planètes visitées depuis son début.
 function charger(e, o) {
-  e.o = o; e.visitees = new Set(); e.cible = o.cible ? planeteVers(e.m, ...o.cible) : null; e.tour = 0; e.a0 = null;
+  e.o = o; e.visitees = new Set(); e.tour = 0; e.a0 = null;
+  e.cibles = (o.cibles || (o.cible ? [o.cible] : [])).map((c) => planeteVers(e.m, ...c)); e.faites = new Set(); e.cible = e.cibles[0] || null;
   e.anneaux = (o.anneaux || []).map(([x, y, r, angle, vmin = 0]) => ({ x, y, r, rot: (angle * Math.PI) / 180, vmin, passe: false, ecart: 1 }));
   return e;
 }
@@ -100,7 +102,8 @@ function texteEtape(e, o) {
   if (o.type === 'explorer') return `planètes : ${e.visitees.size}/${o.n}`;
   if (o.type === 'orbite') return `tour complet : ${Math.round((Math.min(1, Math.abs(e.tour) / (2 * Math.PI))) * 100)} %`;
   if (o.type === 'anneaux') return `anneaux : ${e.anneaux.filter((a) => a.passe).length}/${e.anneaux.length}`;
-  return o.distance ? `planète entourée, à moins de ${km(o.distance)}` : 'planète entourée';
+  const k = e.cibles.length > 1 ? `planètes entourées : ${e.faites.size}/${e.cibles.length}` : 'planète entourée';
+  return o.distance ? `${k}, à moins de ${km(o.distance)}` : k;
 }
 
 
@@ -118,9 +121,12 @@ function accroche(e, p) {
   if (p !== m.p0 && !p.trou) e.visitees.add(p);
   e.accrochees.push(p); // la carte
   if (Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y) <= PHOTO * p.R) { e.photos.push(p); if (p.friable) e.objets.push('friable'); } // l'album
-  if (o.type === 'cible' && p === e.cible) {
+  if (o.type === 'cible' && e.cibles.includes(p) && !e.faites.has(p)) {
     const d = Math.hypot(m.joueur.x - p.x, m.joueur.y - p.y);
-    if (!o.distance || d <= o.distance) { e.precision = d; return true; }
+    if (!o.distance || d <= o.distance) {
+      e.faites.add(p); e.precision = e.faites.size > 1 ? Math.max(e.precision, d) : d; e.cible = e.cibles.find((c) => !e.faites.has(c)) || null;
+      return e.faites.size === e.cibles.length;
+    }
     e.message = 'Trop loin de la cible : entre dans son cercle pointillé avant de t\'accrocher.';
   }
   return o.type === 'explorer' && e.visitees.size >= o.n;
