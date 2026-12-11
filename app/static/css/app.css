@@ -210,8 +210,6 @@
   /* Album : le nombre de planètes visitées, en grand comme la vitesse du jeu. */
   .visites:empty { display: none; }
   .visites { color: var(--color-mute); & b { font: 600 var(--step-3) / 1 var(--font-mono); color: var(--color-ink); font-variant-numeric: tabular-nums; } }
-  /* Album : la carte de la galaxie, carrée, sur toute la largeur. */
-  .carte { width: 100%; max-width: 26rem; aspect-ratio: 1; justify-self: center; &[hidden] { display: none; } }
   /* Album : une planche de vignettes dessinées au trait du jeu ; ce qui manque, en pointillé et en gris. */
   .album {
     list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3) var(--space-2);
