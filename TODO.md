@@ -30,7 +30,6 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 
 ### Décidé, à coder
 
-- [ ] [M] Carte dessinée de chaque galaxie au menu, avec ses fanions (aujourd'hui seulement « 3 sur 23 »)
 - [ ] [S] Distinguer visuellement la planète de départ
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
 - [ ] [M] Trou de ver (gacarrere, 8 déc.) : un anneau qu'on ne traverse que dans un sens et qui renvoie dans une
@@ -101,6 +100,12 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
   (raccourci)
 
 ## Fait
+
+Abandonné
+- [x] ~~Carte dessinée de chaque galaxie dans l'album~~ : maquette faite le 10 déc., écartée par gacarrere (visiter une
+  planète ne rapporte rien, la carte ne servait que de décor ; le compte « 16 sur 40 » suffit). À reprendre seulement
+  si visiter prend un enjeu (planète cachée, mode sans objectif).
+
 
 Galaxies et niveaux
 - [x] [M] Galaxie IV, le Givre : comètes (la queue pousse, la tête casse l'orbite), dix niveaux vérifiés en
