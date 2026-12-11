@@ -6,7 +6,7 @@ from tests.test_navigateur_jeu import run
 
 def test_galaxie_finie(page):
     """Une galaxie garde ses planètes dans son disque, toujours les mêmes ; chaque niveau y trouve sa cible, et ses
-    anneaux sont dans la galaxie sans toucher de planète."""
+    anneaux sont dans la galaxie sans toucher de planète ; une photo ne vise jamais une planète friable."""
     r = run(
         page,
         """
@@ -18,7 +18,8 @@ def test_galaxie_finie(page):
             const cible = voulues.every(([x, y], k) => { const c = e.cibles[k]; return c !== e.m.p0 && Math.hypot(c.x, c.y) + c.R <= R && Math.hypot(c.x - x, c.y - y) < 5; })
                 && (!voulues.length || c === e.cibles[0]);
             const anneaux = e.anneaux.every((an) => Math.hypot(an.x, an.y) + an.r <= R && L.every((p) => Math.hypot(p.x - an.x, p.y - an.y) > (p.horizon || p.R) + an.r));
-            return { id: n.id, ok: cible && anneaux && e.m.decollage && e.m.cible === null };
+            const photo = !o.distance || e.cibles.every((c) => !c.friable); // une friable éclate : un seul essai (gacarrere, 11 déc.)
+            return { id: n.id, ok: cible && anneaux && photo && e.m.decollage && e.m.cible === null };
         });
         return { n: a.length, deborde: Math.max(...a.map((p) => Math.hypot(p.x, p.y) + p.R)) - g.rayon,
                  memes: a.length === b.length && a.every((p, k) => p.x === b[k].x && p.y === b[k].y), niveaux,

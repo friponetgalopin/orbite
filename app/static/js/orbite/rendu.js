@@ -5,6 +5,7 @@ import { anneau, caillou, cometeJeu, corps, dessinerCiel, famille, fanion, fissu
 import { dansAlbum, releve } from "./carnet.js";
 import { COMETE, tete } from "./comete.js";
 import { INCL, PHOTO } from "./niveau.js";
+import { PHYS } from "./gravite.js";
 import { pointOrbite } from "./orbite.js";
 import { remarquable } from "./remarquables.js";
 import { distance, planeteProche, prediction, vitesse, vitesseSortie } from "./physique.js";
@@ -149,7 +150,7 @@ export function dessiner(v) {
   }
   // Ce qu'on choisit (décollage, orbite tenue) au stylo rouge : trajectoire prévue et direction du lâcher ; en vol, à l'encre.
   const vise = m.decollage || (m.prise && v.voirPred);
-  if (vise) tiretsPlume(prediction(m), T.rouge, 2.3);
+  if (vise) tiretsPlume(prediction(m, 1.6, PHYS.dt * 4), T.rouge, 2.3); // pas ×4 : l'aperçu à chaque image coûtait cher sur téléphone
   const vit = m.decollage ? m.force : vitesse(m), ang = Math.atan2(j.vy, j.vx), choisi = m.decollage || m.prise, L = (choisi ? 0.3 : 0.22) * vit;
   const x2 = j.x + L * Math.cos(ang), y2 = j.y + L * Math.sin(ang);
   if (vit > 1) flechePlume(j.x + (16 / s) * Math.cos(ang), j.y + (16 / s) * Math.sin(ang), x2 + (7 / s) * Math.cos(ang), y2 + (7 / s) * Math.sin(ang), choisi ? T.rouge : T.ink, choisi ? 3.6 : 2.2, 11);

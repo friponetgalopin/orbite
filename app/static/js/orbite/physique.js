@@ -11,8 +11,9 @@ export function facteur(m, p) { return m.prise && m.prise.mode !== 'corde' && m.
 export function acceleration(m, x, y) {
   let ax = 0, ay = 0;
   for (const p of m.planetes) {
+    if (!p.mu) continue; // cailloux et friables éclatées : sans gravité
     const dx = p.x - x, dy = p.y - y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2), u = r / p.R;
-    if (u >= PHYS.portee2 || !p.mu) continue;
+    if (u >= PHYS.portee2) continue;
     const a = (facteur(m, p) * p.mu * attenuation(u)) / r2;
     ax += (a * dx) / r; ay += (a * dy) / r;
   }

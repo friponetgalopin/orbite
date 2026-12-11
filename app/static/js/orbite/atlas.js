@@ -39,22 +39,25 @@ function chaqueZone(m, vue, fn) {
   for (let i = Math.floor((j.x - vue) / ZONE); i <= Math.floor((j.x + vue) / ZONE); i++)
     for (let k = Math.floor((j.y - vue) / ZONE); k <= Math.floor((j.y + vue) / ZONE); k++) fn(zone(m, i, k));
 }
-function etoile(x, y, t) { // pastille d'atlas, une croix fine pour les plus brillantes
-  const { ctx, s } = P; ctx.fillStyle = T.ink; ctx.beginPath(); ctx.arc(x, y, t / s, 0, 7); ctx.fill();
-  if (t > 2.2) { ctx.strokeStyle = T.ink; ctx.lineWidth = 0.8 / s; ctx.beginPath(); ctx.moveTo(x - (3 * t) / s, y); ctx.lineTo(x + (3 * t) / s, y); ctx.moveTo(x, y - (3 * t) / s); ctx.lineTo(x, y + (3 * t) / s); ctx.stroke(); }
+function etoiles(L) { // pastilles d'atlas, une croix fine pour les plus brillantes ; un seul tracé (téléphone)
+  const { ctx, s } = P; ctx.fillStyle = T.ink; ctx.beginPath();
+  for (const { x, y, t } of L) { ctx.moveTo(x + t / s, y); ctx.arc(x, y, t / s, 0, 7); }
+  ctx.fill(); ctx.strokeStyle = T.ink; ctx.lineWidth = 0.8 / s; ctx.beginPath();
+  for (const { x, y, t } of L) if (t > 2.2) { ctx.moveTo(x - (3 * t) / s, y); ctx.lineTo(x + (3 * t) / s, y); ctx.moveTo(x, y - (3 * t) / s); ctx.lineTo(x, y + (3 * t) / s); }
+  ctx.stroke();
 }
 
 // Dans le repère du monde, sous les planètes.
 export function dessinerCiel(m, vue) {
   const { ctx, s } = P;
   chaqueZone(m, vue, (Z) => {
-    ctx.globalAlpha = 0.7; for (const e of Z.etoiles) etoile(e.x, e.y, e.t); ctx.globalAlpha = 1;
+    ctx.globalAlpha = 0.7; etoiles(Z.etoiles); ctx.globalAlpha = 1;
     for (const o of Z.objets) {
       if (o.k === 'c') {
         ctx.strokeStyle = T.cr2; ctx.lineWidth = 1 / s; ctx.beginPath(); o.pts.forEach((p, n) => (n ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
-        for (const p of o.pts) etoile(p.x, p.y, p.t);
+        etoiles(o.pts);
       }
-      if (o.k === 'n') { ctx.fillStyle = T.crayon; for (let n = 0; n < o.pts.length; n += 2) ctx.fillRect(o.pts[n], o.pts[n + 1], 1.3 / s, 1.3 / s); }
+      if (o.k === 'n') { ctx.fillStyle = T.crayon; ctx.beginPath(); for (let n = 0; n < o.pts.length; n += 2) ctx.rect(o.pts[n], o.pts[n + 1], 1.3 / s, 1.3 / s); ctx.fill(); }
       if (o.k === 'k') { // tête à l'encre, queue en traits de plume qui s'écartent
         for (let n = -2; n <= 2; n++) {
           const b = o.a + n * 0.06, l = ((110 - Math.abs(n) * 18) / s) * Math.min(1, s * 2.2);
@@ -182,8 +185,9 @@ export function caillou(p, R = p.R, x = p.x, y = p.y, g = p.teinte) {
   for (let k = 0; k <= n; k++) { const a = ((k % n) / n) * 2 * Math.PI, r = R * (0.72 + 0.3 * rngGraine(g * 31 + (k % n))()); pts.push(x + r * Math.cos(a), y + r * Math.sin(a)); }
   ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.fill();
   plume(pts, 1.5, T.ink, g, 0.1, plein);
-  ctx.fillStyle = T.ombre;
-  for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()); ctx.beginPath(); ctx.arc(x + d * Math.cos(a), y + d * Math.sin(a), 0.9 / s, 0, 7); ctx.fill(); }
+  ctx.fillStyle = T.ombre; ctx.beginPath();
+  for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()), cx = x + d * Math.cos(a), cy = y + d * Math.sin(a); ctx.moveTo(cx + 0.9 / s, cy); ctx.arc(cx, cy, 0.9 / s, 0, 7); }
+  ctx.fill();
 }
 
 // Planète friable : fissurée à l'accent ; elle éclate en cailloux une fois lâchée (niveau.js).

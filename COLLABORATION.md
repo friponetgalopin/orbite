@@ -25,6 +25,18 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 
 <!-- entrées -->
 
+## 2026-12-11 — Photos sans friables, dessin allégé sur téléphone (gacarrere + Claude)
+
+- Retour (gacarrere) : une photo sur une planète friable ne laisse qu'un essai (elle éclate au lâcher) ; c'est
+  frustrant. Fait : Au ras du Tas photographie (1960, −1802) au lieu de la friable (2595, −528) ; le test de la
+  carte refuse désormais toute photo sur une friable.
+- Retour (gacarrere) : ça rame sur téléphone au bout de deux ou trois sauts. Mesuré (Chromium sans écran, 390×844,
+  densité 2, la Carrière) : le dessin d'une image prenait 15 à 30 ms ; la moitié venait de la trajectoire prévue,
+  recalculée à chaque image avec le pas de la physique (768 pas × 230 corps, cailloux compris). Fait : l'aperçu
+  prend un pas 4 fois plus long ; l'attraction saute les corps sans gravité avant tout calcul ; étoiles du ciel,
+  points des nébuleuses et ombres des cailloux en un seul tracé chacun. Après : 10 à 19 ms. Pas mesuré sur un vrai
+  téléphone.
+
 ## 2026-12-10 — Galaxies 2 à 4 refaites : objectifs éloignés, obstacles entre eux (gacarrere + Claude)
 
 - Constat (gacarrere, en jouant) : trop court, trop facile, zéro échec ; presque tout se faisait d'un seul tir.

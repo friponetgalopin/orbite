@@ -115,7 +115,7 @@ export const NIVEAUX = [
     but: "Cap sur les planètes entourées." }, // les friables de l'ouest entre elles
   { id: 'g3-13', galaxie: 2, nom: 'Le Gravier', objectif: { type: 'anneaux', anneaux: [[-1300, 2600, 90, 0], [-900, -2400, 90, 0]] },
     etoiles: ['temps', 50, 90], but: "Franchissons les deux anneaux." }, // chacun derrière un amas
-  { id: 'g3-14', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cibles: [[-144, 1472], [-806, -964], [2595, -528]], distance: 100 },
+  { id: 'g3-14', galaxie: 2, nom: 'Au ras du Tas', objectif: { type: 'cible', cibles: [[-144, 1472], [-806, -964], [1960, -1802]], distance: 100 },
     etoiles: ['precision', 75, 95], but: "Photographions les planètes entourées : moins de 20 000 km." }, // chacune au ras d'un amas
   { id: 'g3-15', galaxie: 2, nom: "L'éboulis", objectif: { type: 'cible', cibles: [[990, 1627], [2457, 738], [2542, 1189]] }, etoiles: ['temps', 15, 30],
     but: "Cap sur les planètes entourées." }, // autour du trou noir ; deux sont friables
