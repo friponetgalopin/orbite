@@ -74,7 +74,6 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 
 ### Administratif
 
-- [ ] [XS] Mettre à jour « Version minimale » dans PITCH.md (7 déc.)
 - [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (init)
 - [ ] [XS] Repasser le site en `public = true` dans stack.toml quand le jeu sera montrable (init)
 
@@ -136,6 +135,7 @@ Menus et interface
 - [x] [XS] HUD lisible sur la dérive du bord : cadre papier derrière l'état du niveau (8 déc.)
 
 Socle
+- [x] [XS] « Version minimale » de PITCH.md mise à jour d'après le jeu en ligne (13 déc.)
 - [x] [M] Banc `uv run banc` : ressenti, cible, et par niveau réussites, lancers directs, 3 étoiles
 - [x] [M] Décollage à l'élastique depuis le haut de la planète de départ, 800 px/s au plus (7 déc.)
 - [x] [S] Initialiser le projet et porter le bac à sable d'orbit-hopper ; en ligne sur https://orbite.ebgn.fr

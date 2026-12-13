@@ -27,12 +27,19 @@ première jugée agréable.
 
 ## Version minimale
 
-1. On démarre en orbite autour d'une planète, dans un espace sans bord.
+Mise à jour le 13 déc. d'après le jeu en ligne (la version du 7 déc. décrivait le prototype d'orbit-hopper).
+
+1. On décolle à l'élastique depuis une planète, dans une galaxie finie : au-delà du bord, la dérive fait perdre
+   en 3 s.
 2. Tenir (doigt, clic ou Espace) place sur une orbite qui passe par sa position : ronde si l'on arrive
    perpendiculairement, ovale si l'on arrive en biais ; s'accrocher ne ralentit jamais.
 3. Lâcher fait repartir en vol libre, sous une gravité en 1/r² ; une ligne pointillée montre où l'on va.
-4. Une planète cible, entourée de jaune et signalée par une flèche, est à atteindre en quelques sauts ; la
-   suivante s'allume plus loin.
+4. Chaque niveau donne un ou plusieurs objectifs (planète cible, anneaux, photo, tour complet…) et rapporte
+   1 à 3 étoiles ; réussir un niveau ouvre le suivant.
+5. Quatre galaxies, chacune avec sa nouveauté et son dessin : le Berceau (apprendre), le Gouffre (trous noirs
+   mortels à l'horizon), la Carrière (astéroïdes, planètes friables), le Givre (comètes).
+6. Un album par galaxie (une planète de chaque famille, deux remarquables à photographier) et une page des
+   objets du ciel, gardés dans le navigateur.
 
 ## Fini quand
 
