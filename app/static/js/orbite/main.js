@@ -51,8 +51,10 @@ function demarrer() {
   // À l'entrée : le sommaire, devant le premier niveau sans étoile (ou le premier si tout est fini).
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
+  // Densité de pixels : jusqu'à 2, baissée par paliers si le téléphone n'arrive pas à suivre (voir image()).
+  let densite = Math.min(devicePixelRatio || 1, 2);
   function redim() {
-    v.dpr = Math.min(devicePixelRatio || 1, 2); v.W = innerWidth; v.H = innerHeight;
+    v.dpr = densite; v.W = innerWidth; v.H = innerHeight;
     cv.width = v.W * v.dpr; cv.height = v.H * v.dpr;
     v.echelle = Math.min(v.W, v.H) / 900; // échelle fixe : la vitesse à l'écran est la vraie vitesse
   }
@@ -136,9 +138,15 @@ function demarrer() {
     location.reload();
   });
 
-  let avant = performance.now(), reste = 0, compte = 0;
+  let avant = performance.now(), reste = 0, compte = 0, lentes = 0, mesurees = 0;
   function image(t) {
-    const dt = Math.min((t - avant) / 1000, 0.05); avant = t; reste += dt;
+    const brut = (t - avant) / 1000, dt = Math.min(brut, 0.05); avant = t; reste += dt;
+    // Peindre les pixels coûte plus que le calcul : sur 90 images de jeu, si plus d'une sur deux dépasse 25 ms,
+    // on baisse la densité d'un palier (2 → 1,5 → 1). Une fois baissée, elle ne remonte pas.
+    if (!ouvert() && brut < 0.5 && densite > 1) {
+      mesurees++; if (brut > 0.025) lentes++;
+      if (mesurees === 90) { if (lentes > 45) { densite = Math.max(1, densite - 0.5); redim(); } mesurees = lentes = 0; }
+    }
     if (ouvert()) reste = 0; // menu ouvert : le jeu est en pause
     while (reste >= PHYS.dt && !e.fin) { pas(v.monde); suivreNiveau(e, PHYS.dt); reste -= PHYS.dt; }
     if (e.fin) { reste = 0; if ($('fiche').hidden) finir(); }

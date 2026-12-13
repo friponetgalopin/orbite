@@ -388,7 +388,9 @@ def test_cometes(page):
 def test_trou_de_ver_sens_unique(page):
     """Par le pavillon : ressorti du col, à CORNE.v dans le sens de la corne, quelle que soit l'arrivée ; par le col :
     rien ; une orbite qui passe dans le pavillon est éjectée pareil ; la trajectoire prévue montre l'éjection."""
-    r = run(page, """
+    r = run(
+        page,
+        """
         const essai = (x, y, vx, vy) => {
             const m = P.creerMonde(1, {}, [P.planete(-5000, 0, 30, 0)]); m.cornes = [P.corne([0, 0, 0])];
             Object.assign(m.joueur, { x, y, vx, vy }); m.prise = null;
@@ -403,7 +405,8 @@ def test_trou_de_ver_sens_unique(page):
         const tenue = o.prise && o.prise.mode; let t = 0; for (; t < 20 && o.prise; t += DT) P.pas(o);
         return { pavillon: essai(-160, 50, 300, -100), biais: essai(-130, -60, 150, 200), col: essai(160, 0, -300, 0),
                  prevu: vu, intact: [m.joueur.x, m.joueur.vx, !!m.ejecte], orbite: [tenue, !!o.ejecte, o.casse, Math.round(o.joueur.vx)] };
-    """)
+    """,
+    )
     assert r["pavillon"] == [1200, 0, True] and r["biais"] == [1200, 0, True]
     assert r["col"] == [-300, 0, False]
     assert r["prevu"] and r["intact"] == [-160, 300, False]

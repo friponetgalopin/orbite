@@ -28,6 +28,15 @@ Réussites sur 40 : Sas 37, Bergeries 33, Grand Huit 30, Relais 28, Aller simple
 Dédale 20, Cloisons 19, Fronde noire 14, Contre-courant 13, Canon 8, Ronde 7, Trois Portes 7, Col 3. Seuils : 3★
 vers les 10 % meilleurs, 2★ vers la médiane. Sur un 2e passage (25 essais), un tiers à deux tiers des réussites
 passent par une corne, sauf le Col (aucune : c'est un niveau de trous noirs).
+## 2026-12-13 — Le jeu rame sur téléphone (gacarrere + Claude)
+
+- Mesuré (navigateur du conteneur, téléphone simulé, processeur ×4) : le calcul du dessin coûte 2 à 6 ms par image
+  sur ordinateur ; ce qui coûte, c'est de peindre les pixels (densité 1 au lieu de 2 : images de 50-80 ms à 17-33 ms).
+- Fait : la densité de pixels baisse d'elle-même par paliers (2 → 1,5 → 1) si plus d'une image sur deux dépasse
+  25 ms sur 90 images de jeu ; elle ne remonte pas. Un ordinateur rapide reste à 2.
+- Fait aussi (calcul, de 25 à 35 % en moins) : collisions sans racine carrée, forme des cailloux tirée une fois,
+  grille pliée sans les trous noirs lointains, `plume` sans `Math.hypot`. Dessin identique au pixel près.
+- Pas vérifié : un vrai téléphone. Le rendu logiciel du conteneur exagère sans doute le coût des pixels.
 
 ## 2026-12-13 — PITCH.md : version minimale à jour (gacarrere + Claude)
 

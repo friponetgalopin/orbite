@@ -294,8 +294,9 @@ function quadrillage(j, vue, s, trous, mm) {
     for (let y = Math.floor((j.y - vue) / 20) * 20; y < j.y + vue; y += 20) { ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); }
     ctx.stroke();
   }
-  const pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
-  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.hypot(dx, dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
+  const marge = trous.length ? 400 : 0, pres = trous.filter((t) => Math.abs(t.x - j.x) < vue + marge + 2600 && Math.abs(t.y - j.y) < vue + marge + 2600); // au-delà, le pli fait moins de 3 px
+  const pas = pres.length ? Math.max(20, vue / 50) : 2 * vue; // sans trou proche : lignes droites, deux points
+  const pli = (x, y) => { let px = x, py = y; for (const t of pres) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.sqrt(dx * dx + dy * dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
   ctx.lineWidth = 1 / s;
   for (const vert of [true, false]) {
     const a0 = vert ? j.x : j.y, b0 = vert ? j.y : j.x;
