@@ -30,11 +30,9 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 
 ### Décidé, à coder
 
-- [ ] [S] Distinguer visuellement la planète de départ
-- [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
-- [ ] [M] Trou de ver (gacarrere, 8 déc.) : un anneau qu'on ne traverse que dans un sens et qui renvoie dans une
-  direction donnée à une vitesse donnée, quelles que soient la vitesse et la direction d'entrée. À trancher : ce
-  qui se passe à contresens (bloque, ou traversée sans effet)
+- [ ] [S] Jouer le Dédale à la main et recaler ses seuils d'étoiles (calés sur un joueur simulé, 13 déc.)
+- [ ] [S] Dédale : dessiner ses deux planètes remarquables (planète-écho, planète coupée de la planche) ; aujourd'hui
+  `remarquables: []` (raccourci du 13 déc.)
 - [ ] [M] Objectif poursuite : rester près d'un objet qui s'enfuit pendant X secondes, ou le rattraper
   (gacarrere, 7 déc. : « dur mais ça forme ») ; candidat pour la nouveauté d'une galaxie
 - [ ] [S] Portes de vitesse : un dessin propre, pour la galaxie qui les introduira (aucune porte en jeu depuis le
@@ -101,12 +99,16 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 ## Fait
 
 Abandonné
+- [x] ~~Distinguer visuellement la planète de départ~~ (gacarrere, 11 déc. : pas utile)
+- [x] ~~Objectif « anneaux dans l'ordre »~~ (gacarrere, 11 déc. : n'aime pas l'idée)
 - [x] ~~Carte dessinée de chaque galaxie dans l'album~~ : maquette faite le 10 déc., écartée par gacarrere (visiter une
   planète ne rapporte rien, la carte ne servait que de décor ; le compte « 16 sur 40 » suffit). À reprendre seulement
   si visiter prend un enjeu (planète cachée, mode sans objectif).
 
 
 Galaxies et niveaux
+- [x] [L] Galaxie V, le Dédale : trous de ver en corne (sens unique, éjection à 120 km/s, contresens sans effet,
+  orbite cassée), enclos d'astéroïdes, quinze niveaux (13 déc.)
 - [x] [M] Galaxie IV, le Givre : comètes (la queue pousse, la tête casse l'orbite), dix niveaux vérifiés en
   simulation, la Frileuse et la Craquelée (10 déc.)
 - [x] [L] Galaxie 3 refaite : six niveaux, la planète friable explose en astéroïdes, un trou noir sur la finale (9 déc.)

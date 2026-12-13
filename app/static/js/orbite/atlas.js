@@ -157,6 +157,14 @@ export function vaisseau(x, y, a, type = 'fusee') {
     plume(vers([[1, -5], [1, 5]]), 0.9, T.ombre, 7, 0, plein); plume(vers([[6, 0], [11, -3], [13, -3]]), 1.1, T.ink, 9, 0, plein);
     return;
   }
+  if (type === 'soucoupe') { // vue de profil, toujours à plat : seule la coupole penche vers l'avant
+    const c = vers([[0, 0]]), r = 11 * k; ctx.fillStyle = T.fill;
+    ctx.beginPath(); ctx.ellipse(c[0], c[1] - 1.5 * k, 5 * k, 4.5 * k, 0, Math.PI, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.3 / s; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(c[0], c[1], r, 3.6 * k, 0, 0, 7); ctx.fill(); ctx.lineWidth = 1.7 / s; ctx.stroke();
+    ctx.fillStyle = T.ombre; for (const u of [-6, -2, 2, 6]) { ctx.beginPath(); ctx.arc(c[0] + u * k, c[1] + 0.6 * k, 0.9 * k, 0, 7); ctx.fill(); }
+    plume([c[0] + Math.cos(a) * 6 * k, c[1] + Math.sin(a) * 6 * k, c[0] + Math.cos(a) * 14 * k, c[1] + Math.sin(a) * 14 * k], 1, T.crayon, 5, 0, plein); // le cap
+    return;
+  }
   if (type === 'navette') {
     for (const g of [-1, 1]) forme([[3, g * 2.4], [-6, g * 10], [-7, g * 10], [-5, g * 2.4], [3, g * 2.4]], 1.5);
     forme([[13, 0], [8, -2.6], [-7, -2.6], [-7, 2.6], [8, 2.6], [13, 0]], 1.8);
@@ -213,4 +221,30 @@ export function viseur(p, r) {
     const x = p.x + u * h, y = p.y + w * h;
     plume([x - u * l, y, x, y, x, y - w * l], 1.3, T.crayon, p.teinte + u + 2 * w, 0.1, plein);
   }
+}
+
+// Trou de ver en corne (corne.js ; maquette B, gacarrere 13 déc.) : pavillon creusé en spirale du côté où l'on entre,
+// col étroit du côté où l'on sort, et la flèche rouge de la sortie (ce qui va arriver). R, L, col : CORNE.
+export function corneJeu(c, R, L, col, fleche = 2.2 * L) {
+  const { ctx, s } = P, PERS = 0.38, vx = -c.uy, vy = c.ux, rot = Math.atan2(c.uy, c.ux) + Math.PI / 2;
+  const w = (t) => col + (R - col) * (1 - t) ** 2.4, pt = (t, k) => [c.bx + c.ux * L * t + vx * k * w(t), c.by + c.uy * L * t + vy * k * w(t)];
+  const haut = [], bas = []; for (let i = 0; i <= 30; i++) { haut.push(...pt(i / 30, 1)); bas.push(...pt(i / 30, -1)); }
+  const bouche = (r, x, y) => { ctx.beginPath(); ctx.ellipse(x, y, r, r * PERS, rot, 0, 7); };
+  ctx.save(); ctx.beginPath(); for (let i = 0; i < haut.length; i += 2) ctx.lineTo(haut[i], haut[i + 1]); for (let i = bas.length - 2; i >= 0; i -= 2) ctx.lineTo(bas[i], bas[i + 1]);
+  ctx.closePath(); ctx.fillStyle = T.fill; ctx.fill(); ctx.clip();
+  ctx.beginPath(); for (let i = 0; i < haut.length; i += 2) ctx.lineTo(haut[i], haut[i + 1]); for (let t = 1; t >= 0; t -= 0.05) ctx.lineTo(...pt(t, 0.15)); ctx.clip(); // ombre : un côté
+  ctx.strokeStyle = T.ombre; ctx.lineWidth = 0.9 / s; ctx.beginPath(); const e = 4.5 / s;
+  for (let k = -2 * L; k < 2 * L; k += e) { ctx.moveTo(c.x + k - L, c.y + L); ctx.lineTo(c.x + k + L, c.y - L); }
+  ctx.stroke(); ctx.restore();
+  plume(haut, 1.8, T.ink, 3, 0.2); plume(bas, 1.8, T.ink, 4, 0.2);
+  ctx.save(); bouche(R, c.bx, c.by); ctx.globalAlpha = 0.22; ctx.fillStyle = T.ombre; ctx.fill(); ctx.globalAlpha = 1; ctx.clip();
+  const sp = []; for (let a = 0; a < 14; a += 0.15) { const r = R * (1 - a / 14), x = r * Math.cos(a), y = r * PERS * Math.sin(a); sp.push(c.bx + x * Math.cos(rot) - y * Math.sin(rot), c.by + x * Math.sin(rot) + y * Math.cos(rot)); }
+  plume(sp, 1.1, T.ombre, 9, 0.1); ctx.restore();
+  ctx.strokeStyle = T.ink; ctx.lineWidth = 1.9 / s; bouche(R, c.bx, c.by); ctx.stroke();
+  ctx.lineWidth = 1.4 / s; bouche(col, c.sx, c.sy); ctx.stroke();
+  if (!fleche) return;
+  ctx.strokeStyle = T.rouge; ctx.lineWidth = 1.8 / s; ctx.setLineDash([3 / s, 6 / s]); ctx.beginPath();
+  ctx.moveTo(c.sx + c.ux * 10 / s, c.sy + c.uy * 10 / s); ctx.lineTo(c.sx + c.ux * fleche, c.sy + c.uy * fleche); ctx.stroke(); ctx.setLineDash([]);
+  const bx = c.sx + c.ux * (fleche + 8 / s), by = c.sy + c.uy * (fleche + 8 / s), a = 10 / s; ctx.fillStyle = T.rouge; ctx.beginPath();
+  ctx.moveTo(bx + c.ux * a, by + c.uy * a); ctx.lineTo(bx - vx * a * 0.6, by - vy * a * 0.6); ctx.lineTo(bx + vx * a * 0.6, by + vy * a * 0.6); ctx.fill();
 }

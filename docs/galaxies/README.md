@@ -26,7 +26,7 @@ gacarrere le 8 déc. Ce sont des maquettes : seules les galaxies I à III sont d
 | III | La Carrière | sépia `#8a5a2e` | ceinture de cailloux, planète cabossée, amas ; papier millimétré | sonde | astéroïdes, planètes fissurées (en jeu) |
 | IV | Le Givre | bleu glacier `#2e6b8a` | calotte de glace, planète de cristal, comètes, flocons | atterrisseur | des corps qui traversent la carte |
 | V | Les Jumelles | olive `#5f6f1e` | planètes jumelles, soleil double, orbite en huit, mère et fille | fusée à étages | des planètes qui tournent l'une autour de l'autre |
-| VI | Le Dédale | sarcelle `#1d6e66` | trous de ver jumeaux, planète-écho, planète coupée, enclos | soucoupe | trous de ver : on entre ici, on ressort là-bas |
+| VI | Le Dédale | sarcelle `#1d6e66` | trous de ver en corne, planète-écho, planète coupée, enclos | soucoupe | trous de ver à sens unique : on entre par le pavillon, on ressort du col, toujours pareil (en jeu, galaxie 5 ; le téléporteur par paires a été écarté le 13 déc. : peu lisible) |
 | VII | La Brume | mauve `#6a5f80` | nébuleuse épaisse, planète voilée, géante gazeuse, étoiles naissantes | dirigeable | nébuleuses qui freinent ou cachent la trajectoire |
 | VIII | Le Phare | ocre `#9a7416` | pulsar et ses faisceaux, face brûlée, naine blanche, planète-phare | voilier solaire | des faisceaux qui balaient la carte |
 

@@ -33,8 +33,8 @@ export function photographierFamille(gi, p) {
 }
 // Objets du ciel, une seule page pour tout le jeu (un trou noir reste un trou noir d'une galaxie à l'autre), et le
 // geste qui les y fait entrer (niveau.js, e.objets) : anneau, en franchir un ; trou, passer près de l'horizon ;
-// caillou, rebondir dessus.
-export const OBJETS = { anneau: 'anneau', trou: 'trou noir', caillou: 'astéroïde' };
+// caillou, rebondir dessus ; corne, en ressortir.
+export const OBJETS = { anneau: 'anneau', trou: 'trou noir', caillou: 'astéroïde', corne: 'trou de ver' };
 export const noterObjet = (k) => (noter('objets', 'tous', k) ? OBJETS[k] : null);
 export const objetVu = (k) => (C.objets.tous || []).includes(k);
 // Traits propres à une galaxie, dans son album (gacarrere) : la planète fissurée de la Carrière (s'y accrocher).

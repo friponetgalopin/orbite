@@ -15,6 +15,7 @@ export const PHOTO = 2.5, ALBUM_TROU = 100; // ALBUM_TROU : px de l'horizon pour
 // Planètes friables (galaxie) : une accroche, puis elles éclatent en astéroïdes au lâcher (plus de gravité, plus d'accroche,
 // un tas de cailloux où l'on rebondit). Elles sont neuves à chaque niveau, puisque chaque niveau recrée le monde.
 import { comete } from "./comete.js";
+import { corne } from "./corne.js";
 import { PHYS, amas, trouNoir } from "./gravite.js";
 import { actualiserMonde, planeteVers } from "./monde.js";
 import { creerMonde, poser, vitesse } from "./physique.js";
@@ -74,6 +75,7 @@ export function lancerNiveau(i, cfg = {}) {
   for (const [x, y] of g.friables || []) planeteVers(m, x, y).friable = true;
   m.cometes = (g.cometes || []).map((c, k) => { // tête au départ du niveau : n.tetes[k], ramené sur la ligne de la comète
     const q = comete(c, g.rayon), t = n.tetes && n.tetes[k]; if (t) q.s0 = t[0] * q.ux + t[1] * q.uy; return q; });
+  m.cornes = (g.cornes || []).map(corne);
   const remarquables = (g.remarquables || []).map(({ nom, ou, motif }) => Object.assign(planeteVers(m, ...ou), { remarquable: nom, motif }));
   poser(m);
   m.theme = g.theme || {}; // décor de la galaxie (rendu.js, atlas.js)
@@ -149,6 +151,7 @@ export function suivreNiveau(e, dt) {
     e.prise = m.prise;
   }
   eclater(e);
+  if (m.ejecte) { m.ejecte = false; e.objets.push('corne'); } // passé par un trou de ver
   if (e.o.type === 'orbite') { // angle parcouru autour de la cible depuis l'accroche
     const j = m.joueur, a = m.prise && m.prise.p === e.cible ? Math.atan2(j.y - e.cible.y, j.x - e.cible.x) : null;
     if (a === null) { e.tour = 0; e.a0 = null; }

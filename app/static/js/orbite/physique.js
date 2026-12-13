@@ -1,5 +1,6 @@
 // Un pas de simulation, l'accroche (appuyer / lâcher), les contacts, l'énergie et la trajectoire prédite.
 import { pousser, teteEntre } from "./comete.js";
+import { aspirer } from "./corne.js";
 import { PHYS, attenuation, potentiel } from "./gravite.js";
 import { actualiserMonde, verifierCible } from "./monde.js";
 import { orbiteImposee, suivreOrbite } from "./orbite.js";
@@ -62,8 +63,10 @@ export function collisions(m) {
 export function pas(m, dt = PHYS.dt) {
   actualiserMonde(m);
   if (m.decollage) { m.t += dt; return; } // posé : immobile tant qu'on vise
+  const x0 = m.joueur.x, y0 = m.joueur.y;
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
+    if (aspirer(m, x0, y0)) { m.prise = null; m.casse = 'corne'; m.ejecte = true; m.t += dt; return; } // l'orbite passe par un pavillon
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
     for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
     if (m.prise && teteEntre(m)) { m.prise = null; m.casse = 'comete'; } // une comète la traverse
@@ -78,6 +81,7 @@ export function pas(m, dt = PHYS.dt) {
   j.vx += (ax * dt) / 2; j.vy += (ay * dt) / 2;
   if (m.prise && m.prise.mode === 'corde') tendreCorde(m, dt);
   else if (!m.prise) pousser(m, dt); // queue de comète
+  if (aspirer(m, x0, y0)) { m.prise = null; m.ejecte = true; }
   collisions(m);
   m.t += dt;
 }
@@ -158,7 +162,7 @@ export function decoller(m) {
 
 // Trajectoire en vol libre si l'on lâchait maintenant (s'arrête au premier contact).
 export function prediction(m, duree = 1.6, dt = PHYS.dt) {
-  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage, aspire: m.aspire };
+  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage, aspire: m.aspire, ejecte: m.ejecte, casse: m.casse };
   m.prise = null; m.decollage = false;
   const pts = [];
   for (let t = 0; t < duree; t += dt) {
@@ -166,7 +170,7 @@ export function prediction(m, duree = 1.6, dt = PHYS.dt) {
     if (m.chocs !== sauve.chocs || m.aspire) break; // premier contact, ou l'horizon d'un trou noir
     pts.push(m.joueur.x, m.joueur.y);
   }
-  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire;
+  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire; m.ejecte = sauve.ejecte; m.casse = sauve.casse;
   actualiserMonde(m);
   return pts;
 }
