@@ -274,12 +274,15 @@ def test_album_objets(page):
         const t = par('g2-1'); partir(t); const tr = t.m.trous[0]; Object.assign(t.m.joueur, { x: tr.x, y: tr.y - tr.horizon - 60, vx: 900, vy: 0 }); suivre(t, DT);
         const c = par('g3-11'), k = c.m.cailloux[0]; partir(c); Object.assign(c.m.joueur, { x: k.x - k.R - 10, y: k.y, vx: 300, vy: 0 }); suivre(c, 0.1);
         const f = par('g3-12'); partir(f); aller(f, f.m.planetes.find((p) => p.friable), 2);
+        const w = par('g5-1'), cw = w.m.cornes[0]; partir(w); Object.assign(w.m.joueur, { x: cw.bx - cw.ux * 3, y: cw.by - cw.uy * 3, vx: cw.ux * 400, vy: cw.uy * 400 }); suivre(w, 0.05);
+        const q = par('g4-12'), qc = q.m.cometes[0], qt = P.tete(qc, q.m.t); partir(q); Object.assign(q.m.joueur, { x: qt.x - qc.ux * 200, y: qt.y - qc.uy * 200, vx: 0, vy: 0 }); suivre(q, 0.02);
         localStorage.removeItem('orbite-carnet'); const premier = K.noterObjet('trou'), second = K.noterObjet('trou');
-        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, notes: [premier, second, K.objetVu('trou')],
+        return { anneau: a.objets, trou: t.objets, caillou: c.objets, friable: f.objets, corne: w.objets, comete: q.objets, notes: [premier, second, K.objetVu('trou')],
                  propres: [0, 1, 2].map(K.propres), tailles: [0, 1, 2].map(K.tailleAlbum) };
         """,
     )
     assert "anneau" in r["anneau"] and "trou" in r["trou"] and "caillou" in r["caillou"] and "friable" in r["friable"]
+    assert "corne" in r["corne"] and "comete" in r["comete"]
     assert (
         r["notes"] == ["trou noir", None, True] and r["propres"] == [[], [], ["friable"]] and r["tailles"] == [6, 6, 7]
     )

@@ -31,7 +31,7 @@ export function pousser(m, dt) {
   for (const c of m.cometes) {
     const q = tete(c, m.t); if (!dansQueue(c, q, j.x, j.y)) continue;
     const dv = Math.min(COMETE.pousse * dt, COMETE.courant + (j.vx * c.ux + j.vy * c.uy));
-    if (dv > 0) { j.vx -= dv * c.ux; j.vy -= dv * c.uy; }
+    if (dv > 0) { j.vx -= dv * c.ux; j.vy -= dv * c.uy; m.pousse = true; } // m.pousse : l'album (niveau.js)
   }
 }
 // Orbite tenue : elle casse quand une tête entre dans l'ovale (somme des distances aux deux foyers < 2a, sans marge :

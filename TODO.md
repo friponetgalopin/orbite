@@ -35,8 +35,6 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
   sur les trous quand il y en a plusieurs (un trou à 1 300 px décale celui d'à côté d'environ 190 px), et le coût du
   pli sur téléphone n'est pas mesuré. À reprendre après les performances.
 - [ ] [S] Jouer le Dédale à la main et recaler ses seuils d'étoiles (calés sur un joueur simulé, 13 déc.)
-- [ ] [S] Dédale : dessiner ses deux planètes remarquables (planète-écho, planète coupée de la planche) ; aujourd'hui
-  `remarquables: []` (raccourci du 13 déc.)
 - [ ] [M] Objectif poursuite : rester près d'un objet qui s'enfuit pendant X secondes, ou le rattraper
   (gacarrere, 7 déc. : « dur mais ça forme ») ; candidat pour la nouveauté d'une galaxie
 - [ ] [S] Portes de vitesse : un dessin propre, pour la galaxie qui les introduira (aucune porte en jeu depuis le
@@ -47,7 +45,6 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
   planète remarquable
 - [ ] [S] Givre : planètes propres de la planche (calotte de glace, planète de cristal, planète aux flocons)
   (raccourci du 10 déc.)
-- [ ] [XS] Album : la comète comme objet du ciel (carnet.js, OBJETS)
 - [ ] [S] Écran raté « contrainte non respectée » : à ajouter avec la première contrainte qui fait perdre
   (chrono, planètes interdites) ; aujourd'hui seuls la dérive et le trou noir font perdre
 
@@ -111,6 +108,8 @@ Abandonné
 
 
 Galaxies et niveaux
+- [x] [S] Dédale : l'Écho et la Coupée, ses deux remarquables ; album : comète (poussé par sa queue) et trou de ver
+  (en ressortir) dans les objets du ciel (13 déc.)
 - [x] [L] Galaxie V, le Dédale : trous de ver en corne (sens unique, éjection à 120 km/s, contresens sans effet,
   orbite cassée), enclos d'astéroïdes, quinze niveaux (13 déc.)
 - [x] [M] Galaxie IV, le Givre : comètes (la queue pousse, la tête casse l'orbite), dix niveaux vérifiés en

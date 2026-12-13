@@ -163,7 +163,7 @@ export function decoller(m) {
 
 // Trajectoire en vol libre si l'on lâchait maintenant (s'arrête au premier contact).
 export function prediction(m, duree = 1.6, dt = PHYS.dt) {
-  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage, aspire: m.aspire, ejecte: m.ejecte, casse: m.casse };
+  const sauve = { j: { ...m.joueur }, prise: m.prise, t: m.t, chocs: m.chocs, decollage: m.decollage, aspire: m.aspire, ejecte: m.ejecte, casse: m.casse, pousse: m.pousse };
   m.prise = null; m.decollage = false;
   const pts = [];
   for (let t = 0; t < duree; t += dt) {
@@ -171,7 +171,7 @@ export function prediction(m, duree = 1.6, dt = PHYS.dt) {
     if (m.chocs !== sauve.chocs || m.aspire) break; // premier contact, ou l'horizon d'un trou noir
     pts.push(m.joueur.x, m.joueur.y);
   }
-  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire; m.ejecte = sauve.ejecte; m.casse = sauve.casse;
+  Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire; m.ejecte = sauve.ejecte; m.casse = sauve.casse; m.pousse = sauve.pousse;
   actualiserMonde(m);
   return pts;
 }

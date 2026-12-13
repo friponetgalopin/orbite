@@ -1,7 +1,7 @@
 // Album : page de garde (dialog #garde), puis la page d'une galaxie (dialog #album) : ses entrées (carnet.js), dessinées au trait
 // du jeu avec les couleurs de la galaxie ; celles qui manquent, en pointillé au crayon, nommées « ??? » (gacarrere, 10 déc.).
 // Lit le carnet ; n'écrit rien.
-import { FAMILLES, anneau, caillou, corneJeu, corps, fissures, viseur } from "./atlas.js";
+import { FAMILLES, anneau, caillou, cometeJeu, corneJeu, corps, fissures, viseur } from "./atlas.js";
 import { corne } from "./corne.js";
 import { OBJETS, PROPRES, dansAlbum, nbAlbum, nbPlanetes, nbReleves, objetVu, propres, tailleAlbum } from "./carnet.js";
 import { debloque } from "./menus.js";
@@ -32,9 +32,10 @@ function vignette(teinte, eu, aViser, objet, motif) {
   P.ctx = ctx; P.s = 1;
   if (eu && objet === 'anneau') bague({ x: p.x, y: p.y, r: 44, rot: -0.25, passe: false }, 1, 1);
   else if (eu && objet === 'trou') trou({ x: p.x, y: p.y, horizon: 14 });
+  else if (eu && objet === 'comete') cometeJeu({ ux: 0.6, uy: -0.8 }, { x: p.x + 20, y: p.y - 26, queue: 70 }, 10, [6, 46], 70);
   else if (eu && objet === 'corne') corneJeu(corne([p.x - 4, p.y + 4, -45], 66), 30, 66, 6, 0);
   else if (eu && objet === 'caillou') for (const [dx, dy, r, g] of [[-14, 6, 15, 7], [14, -10, 11, 40], [12, 18, 8, 90]]) caillou(p, r, p.x + dx, p.y + dy, g);
-  else if (eu && motif) remarquable({ ...p, R: motif === 'naine' ? 13 : motif === 'couronnee' ? 20 : R }, motif); // anneaux et lunes dans la vignette
+  else if (eu && motif) remarquable({ ...p, R: motif === 'naine' ? 13 : motif === 'couronnee' ? 20 : motif === 'echo' ? 17 : R }, motif); // anneaux et lunes dans la vignette
   else if (eu) {
     if (aAnneau) anneau(p, Math.PI, 2 * Math.PI);
     corps(p); plume(ptsCercle(p.x, p.y, R, teinte), 1.9, T.ink, teinte, 0.4);

@@ -7,6 +7,14 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — Album à jour : remarquables du Dédale, comète et trou de ver
+
+- Le Dédale a ses deux remarquables, d'après la planche : l'Écho (la planète et deux reprises d'elle au crayon, une
+  onde à l'accent ; (-1534, -1405)) et la Coupée (tranchée en deux moitiés glissées ; (2314, 3920)), loin de tous
+  les objectifs. Capture montrée et validée par gacarrere avant la mise en ligne.
+- Objets du ciel : la comète entre dans l'album quand sa queue nous pousse (m.pousse, comete.js), le trou de ver
+  quand on ressort d'une corne. Les cinq galaxies ont maintenant leurs deux remarquables.
+
 ## 2026-12-13 — Galaxie 5, le Dédale : trous de ver en corne
 
 Décidé avec gacarrere : la galaxie VI de la planche (le Dédale) passe en 5e, avec SON idée du trou de ver (8 déc.) et

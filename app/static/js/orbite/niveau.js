@@ -152,6 +152,7 @@ export function suivreNiveau(e, dt) {
   }
   eclater(e);
   if (m.ejecte) { m.ejecte = false; e.objets.push('corne'); } // passé par un trou de ver
+  if (m.pousse) { m.pousse = false; if (!e.objets.includes('comete')) e.objets.push('comete'); } // poussé par une queue de comète
   if (e.o.type === 'orbite') { // angle parcouru autour de la cible depuis l'accroche
     const j = m.joueur, a = m.prise && m.prise.p === e.cible ? Math.atan2(j.y - e.cible.y, j.x - e.cible.x) : null;
     if (a === null) { e.tour = 0; e.a0 = null; }
