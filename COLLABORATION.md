@@ -7,6 +7,37 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — Galaxie 5, le Dédale : trous de ver en corne
+
+Décidé avec gacarrere : la galaxie VI de la planche (le Dédale) passe en 5e, avec SON idée du trou de ver (8 déc.) et
+pas le téléporteur par paires de la planche, jugé peu lisible. Dessin : la maquette B (corne au pavillon en spirale),
+après une première maquette en ovale refusée (« je veux que ça se voie dès le premier coup d'œil »).
+
+Règles (corne.js, appliquées par physique.js à chaque pas, donc visibles dans la trajectoire prévue) : on entre par le
+pavillon, on ressort du col dans la direction de la corne, toujours à 120 km/s ; à contresens, rien ; une orbite tenue
+qui passe par le pavillon est cassée et éjectée pareil. Ni gravité ni contact. Album : objet du ciel « trou de ver ».
+
+Carte (graine 5, rayon 4 600) : enclos du départ (mur d'amas, rayon 600, ouvert au nord) d'où sortent trois cornes ;
+trois petits enclos ouverts vers l'extérieur, une corne chacun ; deux trous noirs ; quatre cornes en plein champ.
+Quinze niveaux g5-1 à g5-15 (cibles, photos ou anneaux, 2 ou 3 par niveau sauf le premier), rangés du plus ouvert
+au plus exigeant d'après la simulation. Vaisseau : la soucoupe. Remarquables pas encore dessinées (TODO).
+
+Vérification : un « joueur malin » (vise l'objectif le plus proche, lâche quand sa vitesse pointe vers lui, décollage
+au hasard ; 40 essais par niveau, 120 s au plus) réussit chaque niveau, jamais d'un seul lancer, 3★ obtenues partout.
+Réussites sur 40 : Sas 37, Bergeries 33, Grand Huit 30, Relais 28, Aller simple 27, Rebours 27, Volute 24,
+Dédale 20, Cloisons 19, Fronde noire 14, Contre-courant 13, Canon 8, Ronde 7, Trois Portes 7, Col 3. Seuils : 3★
+vers les 10 % meilleurs, 2★ vers la médiane. Sur un 2e passage (25 essais), un tiers à deux tiers des réussites
+passent par une corne, sauf le Col (aucune : c'est un niveau de trous noirs).
+## 2026-12-13 — Le jeu rame sur téléphone (gacarrere + Claude)
+
+- Mesuré (navigateur du conteneur, téléphone simulé, processeur ×4) : le calcul du dessin coûte 2 à 6 ms par image
+  sur ordinateur ; ce qui coûte, c'est de peindre les pixels (densité 1 au lieu de 2 : images de 50-80 ms à 17-33 ms).
+- Fait : la densité de pixels baisse d'elle-même par paliers (2 → 1,5 → 1) si plus d'une image sur deux dépasse
+  25 ms sur 90 images de jeu ; elle ne remonte pas. Un ordinateur rapide reste à 2.
+- Fait aussi (calcul, de 25 à 35 % en moins) : collisions sans racine carrée, forme des cailloux tirée une fois,
+  grille pliée sans les trous noirs lointains, `plume` sans `Math.hypot`. Dessin identique au pixel près.
+- Pas vérifié : un vrai téléphone. Le rendu logiciel du conteneur exagère sans doute le coût des pixels.
+
 ## 2026-12-13 — PITCH.md : version minimale à jour (gacarrere + Claude)
 
 - Fait : « Version minimale » réécrite d'après le jeu en ligne (décollage, galaxie finie, objectifs et étoiles,
@@ -894,14 +925,11 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
   Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
 - Détail : le rapport, §2 à §5.
 
-## 2026-12-13 — Performances sur téléphone
+## 2026-12-13 — Performances sur téléphone : cailloux du voisinage
 
-- Retour de gacarrere : ça rame tout le temps, et surtout au bout de quelques sauts.
-- Mesuré dans la vraie page, processeur ralenti 4 fois : rien ne s'accumule (trace, notes, mémoire stables) ;
-  la lenteur dépend de ce qu'il y a autour (amas de cailloux) et un téléphone qui chauffe ralentit tout seul après
-  quelques minutes. Plus de la moitié du temps est le dessin des pixels du canevas, le reste surtout la trajectoire
-  prévue (192 pas de physique par image, chacun testant tous les cailloux de la galaxie).
-- Corrigé : seuls les cailloux du voisinage sont testés (comme les planètes) ; contacts comparés au carré (sans
-  Math.hypot, lent) ; la gravité ne parcourt que les corps qui attirent ; si les images restent lentes 3 s, le
-  canevas passe en résolution simple (4 fois moins de pixels, un peu moins net). Scène fixe au bord du Mur :
-  69 → 38 ms par image.
+- Mesuré dans la vraie page, processeur ralenti 4 fois : rien ne s'accumule au fil des sauts (trace, notes, mémoire
+  stables) ; la lenteur dépend de ce qu'il y a autour (amas de cailloux), et un téléphone qui chauffe ralentit de
+  lui-même au bout de quelques minutes. Plus de la moitié du temps est le dessin des pixels du canevas.
+- La même correction (densité qui baisse si ça rame, contacts sans racine, grille et plume allégées) est arrivée
+  sur main en parallèle (4f266c9) : gardée telle quelle. En plus : seuls les cailloux du voisinage (±2 500 px, comme
+  les planètes) entrent dans les contacts, au lieu de tous ceux de la galaxie à chaque pas.

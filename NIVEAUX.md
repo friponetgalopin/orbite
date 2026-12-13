@@ -9,7 +9,8 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
   de photo, escales, dérive au bord. Ses niveaux peuvent présenter une seule chose à la fois.
 - Ensuite on joue, on n'apprend plus. Une galaxie apporte **une seule nouveauté**, présentée par son premier
   niveau au plus. Calendrier : G2 les trous noirs, G3 les astéroïdes (et les planètes friables qui éclatent en
-  astéroïdes : un seul phénomène), puis une par galaxie (poursuite, trou de ver, porte de vitesse… : TODO.md).
+  astéroïdes : un seul phénomène), G4 les comètes, G5 les trous de ver en corne, puis une par galaxie (poursuite,
+  porte de vitesse… : TODO.md).
 - Une nouveauté change ce qu'on fait sur le chemin (dévier, frôler, rebondir, se fermer une route), pas un
   nouveau mode de jeu par niveau (collecte, course, golf… ont été écartés).
 - Une galaxie a sa carte fixe (graine, rayon), partagée par tous ses niveaux, pour que le joueur la connaisse ;

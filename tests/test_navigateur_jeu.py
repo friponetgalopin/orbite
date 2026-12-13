@@ -10,7 +10,7 @@ def run(page, body: str):
     return page.evaluate(
         f"""async () => {{
             const mods = await Promise.all(
-                ["comete", "gravite", "monde", "orbite", "physique", "niveau", "niveaux", "unites"].map((m) => import("{JS}" + m + ".js")));
+                ["comete", "corne", "gravite", "monde", "orbite", "physique", "niveau", "niveaux", "unites"].map((m) => import("{JS}" + m + ".js")));
             const P = Object.assign({{}}, ...mods);
             const DT = P.PHYS.dt;
             const run = (m, s) => {{ for (let t = 0; t < s; t += DT) P.pas(m); }};
@@ -35,11 +35,11 @@ def test_menus(page):
     page.locator("#m-niveaux").click()
     lignes = page.locator("#n-galaxies .ligne")
     assert lignes.count() == 9 and lignes.nth(0).is_enabled() and lignes.nth(1).is_disabled()
-    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["??? verrouillée"] * 3
+    assert page.locator("#n-galaxies .ferme").all_inner_texts() == ["??? verrouillée"] * 4
     page.locator("#n-retour").click()
     page.locator("#m-album").click()
     pages = page.locator("#g-grille .page")
-    assert pages.count() == 5 and pages.nth(1).is_enabled() and pages.nth(2).is_disabled()
+    assert pages.count() == 6 and pages.nth(1).is_enabled() and pages.nth(2).is_disabled()
     pages.nth(1).click()
     assert page.locator("#a-titre").inner_text() == "Le Berceau"
     page.locator("#a-retour").click()
@@ -383,3 +383,31 @@ def test_cometes(page):
     assert r["loin"] == {"prise": True, "casse": None}
     assert r["traverse"] == {"prise": False, "casse": "comete"}
     assert r["deja"] == {"prise": True, "casse": None}  # une tête déjà dans l'ovale n'empêche pas de s'accrocher
+
+
+def test_trou_de_ver_sens_unique(page):
+    """Par le pavillon : ressorti du col, à CORNE.v dans le sens de la corne, quelle que soit l'arrivée ; par le col :
+    rien ; une orbite qui passe dans le pavillon est éjectée pareil ; la trajectoire prévue montre l'éjection."""
+    r = run(
+        page,
+        """
+        const essai = (x, y, vx, vy) => {
+            const m = P.creerMonde(1, {}, [P.planete(-5000, 0, 30, 0)]); m.cornes = [P.corne([0, 0, 0])];
+            Object.assign(m.joueur, { x, y, vx, vy }); m.prise = null;
+            for (let k = 0; k < 120; k++) P.pas(m);
+            return [Math.round(m.joueur.vx), Math.round(m.joueur.vy), !!m.ejecte];
+        };
+        const m = P.creerMonde(1, {}, [P.planete(-5000, 0, 30, 0)]); m.cornes = [P.corne([0, 0, 0])];
+        Object.assign(m.joueur, { x: -160, y: 50, vx: 300, vy: -100 }); m.prise = null;
+        const pts = P.prediction(m), vu = pts.some((v, i) => i % 2 === 0 && v > 300);
+        const o = P.creerMonde(1, {}, [P.planete(0, 0, 30, 0)]), p = o.planetes[0]; o.cornes = [P.corne([110, 0, 0])];
+        Object.assign(o.joueur, { x: -1, y: -90, vx: Math.sqrt(p.mu / 90), vy: 0 }); o.prise = null; P.appuyer(o);
+        const tenue = o.prise && o.prise.mode; let t = 0; for (; t < 20 && o.prise; t += DT) P.pas(o);
+        return { pavillon: essai(-160, 50, 300, -100), biais: essai(-130, -60, 150, 200), col: essai(160, 0, -300, 0),
+                 prevu: vu, intact: [m.joueur.x, m.joueur.vx, !!m.ejecte], orbite: [tenue, !!o.ejecte, o.casse, Math.round(o.joueur.vx)] };
+    """,
+    )
+    assert r["pavillon"] == [1200, 0, True] and r["biais"] == [1200, 0, True]
+    assert r["col"] == [-300, 0, False]
+    assert r["prevu"] and r["intact"] == [-160, 300, False]
+    assert r["orbite"] == ["orbite", True, "corne", 1200]

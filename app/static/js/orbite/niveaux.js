@@ -15,6 +15,16 @@
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
 // planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
+// Un enclos : un mur d'amas en cercle de rayon r autour de (x, y), sauf aux angles [angle, demi-largeur] donnés
+// (en degrés : l'ouverture, et la place des cornes qui le traversent).
+const enclos = (x, y, r, sauf = []) => {
+  const n = Math.round((2 * Math.PI * r) / 190), L = [];
+  for (let k = 0; k < n; k++) {
+    const a = (360 * k) / n; if (sauf.some(([b, w]) => Math.abs(((a - b + 540) % 360) - 180) < w)) continue;
+    L.push([x + r * Math.cos((a * Math.PI) / 180), y + r * Math.sin((a * Math.PI) / 180), 85, 7]);
+  }
+  return L;
+};
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
   { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
@@ -57,6 +67,24 @@ export const GALAXIES = [
         'périhélie', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
       constellations: ['le Glaçon', 'la Stalactite', 'le Traîneau', 'la Banquise', 'le Flocon', 'la Luge', 'la Congère',
         'le Phoque', 'la Moufle', 'le Grésil'] } },
+  // Dédale (graine 5, 13 déc.) : des enclos, murs d'amas en cercle (enclos()), et des trous de ver en corne
+  // [x, y, angle de sortie] (corne.js) : on entre par le pavillon, on ressort du col à 120 km/s, toujours pareil.
+  // Le départ est dans un enclos ouvert au nord (on décolle vers le haut) ; trois cornes en sortent : est, sud-ouest,
+  // nord-ouest. Trois petits enclos ouverts vers l'extérieur, une corne chacun ; deux trous noirs ; quatre cornes
+  // en plein champ, dont deux qui crachent à côté d'un trou noir.
+  { nom: 'Le Dédale', graine: 5, rayon: 4600,
+    remarquables: [], // raccourci : planète-écho et planète coupée de la planche, à dessiner (TODO.md)
+    trous: [[1600, -1050], [-1900, 1200]],
+    amas: [...enclos(0, 0, 600, [[-90, 16], [0, 12], [135, 12], [-135, 12]]),
+      ...enclos(-10, -2451, 450, [[-90, 50], [30, 14]]), ...enclos(2240, 2078, 450, [[45, 50], [180, 14]]),
+      ...enclos(-2793, -962, 450, [[180, 50], [-45, 14]])],
+    cornes: [[600, 0, 0], [-424, 424, 135], [-424, -424, -135], [380, -2226, 30], [1790, 2078, 180], [-2475, -1280, -45],
+      [1850, 500, -90], [-1450, 250, 90], [-900, 2500, 0], [2800, -200, 180]],
+    theme: { papier: '#e9efed', g1: '#d3e0dc', g2: '#adc6bf', fill: '#f5f8f7', accent: '#1d6e66', fusee: 'soucoupe',
+      formules: ['entrée : le pavillon', 'sortie : 120 km/s', 'sens unique', "pas d'accroche", 'à contresens : rien',
+        'enclos n° 3', 'F = μ / r²', 'raccourci ?', 'portée : 9 R', 'à revoir !'],
+      constellations: ['le Labyrinthe', 'la Corne', "l'Enclos", 'le Couloir', 'la Trompe', 'le Cornet', 'la Nasse',
+        'le Fil', 'la Volute', 'le Minotaure'] } },
 ];
 
 export const NIVEAUX = [
@@ -143,4 +171,39 @@ export const NIVEAUX = [
     but: "Cap sur les planètes entourées." }, // l'amas du nord et la ligne de C4 entre elles
   { id: 'g4-20', galaxie: 3, nom: 'La Banquise', objectif: { type: 'cible', cibles: [[-2310, 722], [3429, 992]], distance: 100 },
     etoiles: ['precision', 70, 95], but: "Photographions les planètes entourées : moins de 20 000 km." }, // toute la largeur : le départ et le trou de l'est entre elles
+
+  // Dédale : enclos du départ (r 600, ouvert au nord) et ses cornes E (600, 0), SO (-424, 424), NO (-424, -424) ;
+  // enclos N (-10, -2451), SE (2240, 2078), O (-2793, -962) ; trous T1 (1600, -1050), T2 (-1900, 1200) ;
+  // cornes en champ : F1 (1850, 500) vers le nord, à côté de T1 ; F2 (-1450, 250) vers le sud ; F3 (-900, 2500) vers l'est ;
+  // F4 (2800, -200) vers l'ouest, qui ramène au départ.
+  { id: 'g5-1', galaxie: 4, nom: 'Le Sas', objectif: { type: 'anneaux', anneaux: [[1700, -150, 90, 90]] }, etoiles: ['temps', 6, 20],
+    but: "Franchissons l'anneau." }, // facile : la corne de l'est crache droit dessus
+  { id: 'g5-2', galaxie: 4, nom: 'Aller simple', objectif: { type: 'cible', cibles: [[3440, -254], [-3719, 565]] }, etoiles: ['temps', 14, 35],
+    but: "Cap sur les planètes entourées." }, // facile : une par corne (est, puis sud-ouest au retour)
+  { id: 'g5-6', galaxie: 4, nom: 'Les Bergeries', objectif: { type: 'cible', cibles: [[-10, -2451], [2240, 2078]] }, etoiles: ['temps', 18, 37],
+    but: "Cap sur les planètes entourées." }, // au fond de deux enclos ; leur corne aide à repartir
+  { id: 'g5-4', galaxie: 4, nom: 'Le Relais', objectif: { type: 'cible', cibles: [[2841, 2452], [-2884, 2334]] }, etoiles: ['temps', 12, 25],
+    but: "Cap sur les planètes entourées." }, // F3 file de l'une vers l'autre, mais à l'envers ; T2 entre elles
+  { id: 'g5-14', galaxie: 4, nom: 'Le Grand Huit', objectif: { type: 'cible', cibles: [[460, -4323], [254, 4218]] }, etoiles: ['temps', 21, 40],
+    but: "Cap sur les planètes entourées." }, // d'un bord à l'autre, l'enclos du départ entre elles
+  { id: 'g5-9', galaxie: 4, nom: 'Le Rebours', objectif: { type: 'cible', cibles: [[3020, -3263], [-2607, -2741]] }, etoiles: ['temps', 17, 30],
+    but: "Cap sur les planètes entourées." }, // au nord, où aucune corne ne mène ; F4 ramène au départ
+  { id: 'g5-11', galaxie: 4, nom: 'La Volute', objectif: { type: 'cible', cibles: [[523, 3534], [3982, -797], [-305, -3887]] }, etoiles: ['temps', 24, 44],
+    but: "Cap sur les planètes entourées." }, // sud, est, nord : un tour de la galaxie
+  { id: 'g5-8', galaxie: 4, nom: 'Les Cloisons', objectif: { type: 'cible', cibles: [[-10, -2451], [2240, 2078], [-2793, -962]], distance: 100 },
+    etoiles: ['precision', 50, 80], but: "Photographions les planètes entourées : moins de 20 000 km." }, // le fond des trois enclos
+  { id: 'g5-7', galaxie: 4, nom: 'La Fronde noire', objectif: { type: 'anneaux', anneaux: [[2700, -2500, 90, 45], [-2700, 2400, 90, 135]] },
+    etoiles: ['temps', 29, 46], but: "Franchissons les deux anneaux." }, // derrière T1 et T2 : F1 et la corne SO frôlent les trous
+  { id: 'g5-5', galaxie: 4, nom: 'Contre-courant', objectif: { type: 'cible', cibles: [[1553, 430], [-1796, 402]], distance: 100 },
+    etoiles: ['precision', 60, 85], but: "Photographions les planètes entourées : moins de 20 000 km." }, // chacune près d'un pavillon (F1, F2)
+  { id: 'g5-3', galaxie: 4, nom: 'Le Canon', objectif: { type: 'anneaux', anneaux: [[-1700, 1900, 90, 45], [1850, -2300, 90, 0]] },
+    etoiles: ['temps', 18, 30], but: "Franchissons les deux anneaux." }, // sur la ligne de la corne SO, puis de F1 (T1 dévie)
+  { id: 'g5-10', galaxie: 4, nom: 'La Ronde des cornes', objectif: { type: 'anneaux', anneaux: [[0, -4000, 90, 90], [3600, 1700, 90, 45], [-3400, 1800, 90, 135]] },
+    etoiles: ['temps', 40, 60], but: "Franchissons les trois anneaux." }, // tout autour, près du bord
+  { id: 'g5-13', galaxie: 4, nom: 'Les Trois Portes', objectif: { type: 'anneaux', anneaux: [[-200, -3000, 90, 0], [3100, 2600, 90, 45], [-3300, -1300, 90, 90]] },
+    etoiles: ['temps', 60, 80], but: "Franchissons les trois anneaux." }, // derrière les trois petits enclos
+  { id: 'g5-12', galaxie: 4, nom: 'Le Col', objectif: { type: 'cible', cibles: [[1985, -1402], [-2448, 1615]], distance: 100 },
+    etoiles: ['precision', 60, 85], but: "Photographions les planètes entourées : moins de 20 000 km." }, // chacune au bord d'un trou
+  { id: 'g5-15', galaxie: 4, nom: 'Le Dédale', objectif: { type: 'cible', cibles: [[3982, -797], [-2884, 2334], [-1241, -3481]] }, etoiles: ['temps', 29, 40],
+    but: "Cap sur les planètes entourées." }, // la synthèse : trois bouts de la carte
 ];

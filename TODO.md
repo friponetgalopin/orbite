@@ -34,11 +34,9 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
   bord de l'écran. Codé puis retiré (commits 716d526 et 68400b8, sur la branche claude) : les plis ne sont pas centrés
   sur les trous quand il y en a plusieurs (un trou à 1 300 px décale celui d'à côté d'environ 190 px), et le coût du
   pli sur téléphone n'est pas mesuré. À reprendre après les performances.
-- [ ] [S] Distinguer visuellement la planète de départ
-- [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
-- [ ] [M] Trou de ver (gacarrere, 8 déc.) : un anneau qu'on ne traverse que dans un sens et qui renvoie dans une
-  direction donnée à une vitesse donnée, quelles que soient la vitesse et la direction d'entrée. À trancher : ce
-  qui se passe à contresens (bloque, ou traversée sans effet)
+- [ ] [S] Jouer le Dédale à la main et recaler ses seuils d'étoiles (calés sur un joueur simulé, 13 déc.)
+- [ ] [S] Dédale : dessiner ses deux planètes remarquables (planète-écho, planète coupée de la planche) ; aujourd'hui
+  `remarquables: []` (raccourci du 13 déc.)
 - [ ] [M] Objectif poursuite : rester près d'un objet qui s'enfuit pendant X secondes, ou le rattraper
   (gacarrere, 7 déc. : « dur mais ça forme ») ; candidat pour la nouveauté d'une galaxie
 - [ ] [S] Portes de vitesse : un dessin propre, pour la galaxie qui les introduira (aucune porte en jeu depuis le
@@ -105,12 +103,16 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 ## Fait
 
 Abandonné
+- [x] ~~Distinguer visuellement la planète de départ~~ (gacarrere, 11 déc. : pas utile)
+- [x] ~~Objectif « anneaux dans l'ordre »~~ (gacarrere, 11 déc. : n'aime pas l'idée)
 - [x] ~~Carte dessinée de chaque galaxie dans l'album~~ : maquette faite le 10 déc., écartée par gacarrere (visiter une
   planète ne rapporte rien, la carte ne servait que de décor ; le compte « 16 sur 40 » suffit). À reprendre seulement
   si visiter prend un enjeu (planète cachée, mode sans objectif).
 
 
 Galaxies et niveaux
+- [x] [L] Galaxie V, le Dédale : trous de ver en corne (sens unique, éjection à 120 km/s, contresens sans effet,
+  orbite cassée), enclos d'astéroïdes, quinze niveaux (13 déc.)
 - [x] [M] Galaxie IV, le Givre : comètes (la queue pousse, la tête casse l'orbite), dix niveaux vérifiés en
   simulation, la Frileuse et la Craquelée (10 déc.)
 - [x] [L] Galaxie 3 refaite : six niveaux, la planète friable explose en astéroïdes, un trou noir sur la finale (9 déc.)
@@ -139,6 +141,7 @@ Menus et interface
 - [x] [XS] HUD lisible sur la dérive du bord : cadre papier derrière l'état du niveau (8 déc.)
 
 Socle
+- [x] [S] Le jeu rame : densité de pixels qui baisse d'elle-même sur téléphone lent, calculs allégés (13 déc.)
 - [x] [XS] « Version minimale » de PITCH.md mise à jour d'après le jeu en ligne (13 déc.)
 - [x] [M] Banc `uv run banc` : ressenti, cible, et par niveau réussites, lancers directs, 3 étoiles
 - [x] [M] Décollage à l'élastique depuis le haut de la planète de départ, 800 px/s au plus (7 déc.)

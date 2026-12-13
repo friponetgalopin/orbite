@@ -31,11 +31,11 @@ export const plein = () => 1;
 // pts : [x0, y0, x1, y1, …] ; w : épaisseur en px d'écran ; g : graine du bruit ; trem : tremblé en px.
 export function plume(pts, w, coul, g = 0, trem = 0.8, profil = appui) {
   const { ctx, s } = P, n = pts.length / 2; if (n < 2) return;
-  const L = [0]; for (let i = 1; i < n; i++) L.push(L[i - 1] + Math.hypot(pts[2 * i] - pts[2 * i - 2], pts[2 * i + 1] - pts[2 * i - 1]));
+  const L = [0]; for (let i = 1; i < n; i++) { const dx = pts[2 * i] - pts[2 * i - 2], dy = pts[2 * i + 1] - pts[2 * i - 1]; L.push(L[i - 1] + Math.sqrt(dx * dx + dy * dy)); } // sqrt : hypot est lent, et plume tourne des centaines de fois par image
   const tot = L[n - 1]; if (!tot) return;
   const g1 = [], g2 = [];
   for (let i = 0; i < n; i++) {
-    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), tx = pts[2 * b] - pts[2 * a], ty = pts[2 * b + 1] - pts[2 * a + 1], tl = Math.hypot(tx, ty) || 1;
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), tx = pts[2 * b] - pts[2 * a], ty = pts[2 * b + 1] - pts[2 * a + 1], tl = Math.sqrt(tx * tx + ty * ty) || 1;
     const nx = -ty / tl, ny = tx / tl, u = L[i] * s, hw = (w / s) * 0.5 * profil(L[i] / tot) * (1 + 0.2 * N(u / 7, g)), off = (trem / s) * N(u / 26, g + 5);
     const x = pts[2 * i] + nx * off, y = pts[2 * i + 1] + ny * off;
     g1.push(x + nx * hw, y + ny * hw); g2.push(x - nx * hw, y - ny * hw);

@@ -1,9 +1,10 @@
 // Dessin sur canvas 2D, charte « carnet » (8 déc.) : page quadrillée, atlas du ciel, planètes à l'encre, portées de
 // gravité, trace qui pâlit, notes de lâcher, stylo rouge pour ce qui va arriver (cible, direction du lâcher,
 // trajectoire prévue). `v` porte l'état d'affichage partagé avec main.js ; rien n'est lu ni écrit ailleurs.
-import { anneau, caillou, cometeJeu, corps, dessinerCiel, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
+import { anneau, caillou, cometeJeu, corneJeu, corps, dessinerCiel, famille, fanion, fissures, lune, texteCiel, vaisseau, viseur } from "./atlas.js";
 import { dansAlbum, releve } from "./carnet.js";
 import { COMETE, tete } from "./comete.js";
+import { CORNE } from "./corne.js";
 import { INCL, PHOTO } from "./niveau.js";
 import { PHYS } from "./gravite.js";
 import { pointOrbite } from "./orbite.js";
@@ -97,6 +98,7 @@ export function dessiner(v) {
     if (!cibles.includes(p)) { const a = -0.75 - (bague ? 0.5 : 0), x1 = p.x + (p.R + 4 / s) * Math.cos(a), y1 = p.y + (p.R + 4 / s) * Math.sin(a), x2 = x1 + 16 / s, y2 = y1 - 16 / s; plume([x1, y1, x2, y2, x2 + 14 / s, y2], 1, T.crayon, p.teinte, 0.2); }
   }
   for (const c of m.cometes) cometeJeu(c, tete(c, m.t), COMETE.R, COMETE.largeur, COMETE.queue);
+  for (const c of m.cornes) if (Math.abs(c.x - j.x) < vue + 600 && Math.abs(c.y - j.y) < vue + 600) corneJeu(c, CORNE.R, CORNE.L, CORNE.col);
   if (e) objectif(e, s);
   // Cote jusqu'à la planète qui accrocherait si l'on appuyait maintenant.
   let cote = null;
@@ -292,8 +294,9 @@ function quadrillage(j, vue, s, trous, mm) {
     for (let y = Math.floor((j.y - vue) / 20) * 20; y < j.y + vue; y += 20) { ctx.moveTo(j.x - vue, y); ctx.lineTo(j.x + vue, y); }
     ctx.stroke();
   }
-  const pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
-  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.hypot(dx, dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
+  const marge = trous.length ? 400 : 0, pres = trous.filter((t) => Math.abs(t.x - j.x) < vue + marge + 2600 && Math.abs(t.y - j.y) < vue + marge + 2600); // au-delà, le pli fait moins de 3 px
+  const pas = pres.length ? Math.max(20, vue / 50) : 2 * vue; // sans trou proche : lignes droites, deux points
+  const pli = (x, y) => { let px = x, py = y; for (const t of pres) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.sqrt(dx * dx + dy * dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
   ctx.lineWidth = 1 / s;
   for (const vert of [true, false]) {
     const a0 = vert ? j.x : j.y, b0 = vert ? j.y : j.x;
