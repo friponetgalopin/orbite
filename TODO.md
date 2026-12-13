@@ -29,11 +29,11 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 - [ ] [S] Régler la portée de la photo (2,5 rayons, à l'estime le 10 déc.) : l'album se remplit-il trop lentement ?
 
 ### Décidé, à coder
+
 - [ ] [S] Trous noirs visibles sur téléphone (option D, 13 déc.) : pli partout, croix au bout de l'aperçu, flèche au
   bord de l'écran. Codé puis retiré (commits 716d526 et 68400b8, sur la branche claude) : les plis ne sont pas centrés
   sur les trous quand il y en a plusieurs (un trou à 1 300 px décale celui d'à côté d'environ 190 px), et le coût du
   pli sur téléphone n'est pas mesuré. À reprendre après les performances.
-
 - [ ] [S] Distinguer visuellement la planète de départ
 - [ ] [M] Objectif « anneaux dans l'ordre » : numéroter les anneaux, seul le suivant compte (gacarrere, 8 déc.)
 - [ ] [M] Trou de ver (gacarrere, 8 déc.) : un anneau qu'on ne traverse que dans un sens et qui renvoie dans une
