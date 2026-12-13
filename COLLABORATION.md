@@ -7,6 +7,11 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — PITCH.md : version minimale à jour (gacarrere + Claude)
+
+- Fait : « Version minimale » réécrite d'après le jeu en ligne (décollage, galaxie finie, objectifs et étoiles,
+  quatre galaxies, album). « Pour qui » reste à confirmer par gacarrere ; « Fini quand » inchangé.
+
 ## 2026-12-11 — Carte de la galaxie abandonnée
 
 Maquette faite (page de la galaxie dans l'album : planètes visitées à fanion, bord, trous noirs, amas), montrée à
