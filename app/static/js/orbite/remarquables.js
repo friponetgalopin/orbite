@@ -134,5 +134,33 @@ function craquelee(p) {
   contour(p);
 }
 
-export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee, frileuse, craquelee };
+// L'Écho (Dédale) : la planète et deux reprises d'elle-même au crayon, décalées vers l'arrière, de plus en plus pâles,
+// comme si elle venait de ressortir d'un trou de ver.
+function echo(p) {
+  const { ctx } = P;
+  for (const [k, al] of [[2, 0.3], [1, 0.55]]) {
+    const q = { ...p, x: p.x - p.R * 0.55 * k, y: p.y + p.R * 0.4 * k };
+    ctx.globalAlpha = al; plume(ptsCercle(q.x, q.y, p.R, p.teinte + k), 1.2, T.crayon, p.teinte + k, 0.3); ctx.globalAlpha = 1;
+  }
+  corps(p); contour(p);
+  for (const k of [1.35, 1.65]) plume(ovale(p.x, p.y, p.R * k, p.R * k, 0, -1.4, 0.2, 24), 1.1, T.ombre, p.teinte + k * 5, 0.1); // l'onde
+}
+
+// La Coupée (Dédale) : tranchée net en deux, les moitiés glissées l'une contre l'autre ; la coupe est hachurée.
+function coupee(p) {
+  const { ctx, s } = P, d = p.R * 0.22, a = 0.35, ux = Math.cos(a), uy = Math.sin(a); // le plan de coupe, presque vertical
+  for (const g of [-1, 1]) {
+    const q = { ...p, x: p.x - uy * g * d * 0.3 + ux * g * d, y: p.y + ux * g * d * 0.3 + uy * g * d };
+    ctx.save(); ctx.beginPath(); // demi-plan du côté g de la coupe
+    ctx.moveTo(p.x - ux * 3 * p.R, p.y - uy * 3 * p.R); ctx.lineTo(p.x + ux * 3 * p.R, p.y + uy * 3 * p.R);
+    ctx.lineTo(p.x + ux * 3 * p.R - uy * g * 3 * p.R, p.y + uy * 3 * p.R + ux * g * 3 * p.R); ctx.lineTo(p.x - ux * 3 * p.R - uy * g * 3 * p.R, p.y - uy * 3 * p.R + ux * g * 3 * p.R);
+    ctx.closePath(); ctx.translate(q.x - p.x, q.y - p.y); ctx.clip();
+    corps(p); contour(p); plume([p.x - ux * p.R, p.y - uy * p.R, p.x + ux * p.R, p.y + uy * p.R], 2.6, T.ink, p.teinte + g, 0.05, plein); // le bord de la coupe (à moitié dans le clip)
+    ctx.strokeStyle = T.ombre; ctx.lineWidth = 1 / s; ctx.beginPath(); // la face tranchée, en mince bande hachurée
+    for (let k = -p.R; k <= p.R; k += 3 / s) { const x = p.x + ux * k, y = p.y + uy * k; ctx.moveTo(x, y); ctx.lineTo(x - uy * g * 4 / s, y + ux * g * 4 / s); }
+    ctx.stroke(); ctx.restore();
+  }
+}
+
+export const MOTIFS = { oeil, naine, couronnee, sentinelle, vigie, taillee, frileuse, craquelee, echo, coupee };
 export function remarquable(p, motif) { MOTIFS[motif](p); }

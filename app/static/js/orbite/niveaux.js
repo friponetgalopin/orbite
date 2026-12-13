@@ -73,7 +73,7 @@ export const GALAXIES = [
   // nord-ouest. Trois petits enclos ouverts vers l'extérieur, une corne chacun ; deux trous noirs ; quatre cornes
   // en plein champ, dont deux qui crachent à côté d'un trou noir.
   { nom: 'Le Dédale', graine: 5, rayon: 4600,
-    remarquables: [], // raccourci : planète-écho et planète coupée de la planche, à dessiner (TODO.md)
+    remarquables: [{ nom: "l'Écho", ou: [-1534, -1405], motif: 'echo' }, { nom: 'la Coupée', ou: [2314, 3920], motif: 'coupee' }],
     trous: [[1600, -1050], [-1900, 1200]],
     amas: [...enclos(0, 0, 600, [[-90, 16], [0, 12], [135, 12], [-135, 12]]),
       ...enclos(-10, -2451, 450, [[-90, 50], [30, 14]]), ...enclos(2240, 2078, 450, [[45, 50], [180, 14]]),
