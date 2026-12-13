@@ -941,3 +941,11 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 - La même correction (densité qui baisse si ça rame, contacts sans racine, grille et plume allégées) est arrivée
   sur main en parallèle (4f266c9) : gardée telle quelle. En plus : seuls les cailloux du voisinage (±2 500 px, comme
   les planètes) entrent dans les contacts, au lieu de tous ceux de la galaxie à chaque pas.
+
+## 2026-12-13 — Plus de ralenti sur téléphone lent
+
+- Retour de gacarrere : la vitesse semble tendre vers le bas. Cause trouvée : chaque image n'avançait le jeu que de
+  0,05 s au plus ; sous 20 images/s, le jeu tournait au ralenti (temps du jeu / temps réel = 0,52 mesuré, processeur
+  ralenti 8 fois), alors que la vitesse affichée en km/s ne bougeait pas. Le réglage `loin` n'y est pour rien (au
+  banc, médiane en vol 227 → 242 px/s avec loin 0,25).
+- Plafond passé à 0,1 s (main.js) : 0,86 à 0,98 au même essai. Jusqu'à 48 pas de physique par image au lieu de 24.

@@ -140,7 +140,9 @@ function demarrer() {
 
   let avant = performance.now(), reste = 0, compte = 0, lentes = 0, mesurees = 0;
   function image(t) {
-    const brut = (t - avant) / 1000, dt = Math.min(brut, 0.05); avant = t; reste += dt;
+    // Plafond à 0,1 s : à 0,05, un téléphone sous 20 images/s jouait au ralenti (jeu/réel 0,52 mesuré). Au-delà de
+    // 0,1 s (onglet en pause, très gros à-coup), on ne rattrape pas.
+    const brut = (t - avant) / 1000, dt = Math.min(brut, 0.1); avant = t; reste += dt;
     // Peindre les pixels coûte plus que le calcul : sur 90 images de jeu, si plus d'une sur deux dépasse 25 ms,
     // on baisse la densité d'un palier (2 → 1,5 → 1). Une fois baissée, elle ne remonte pas.
     if (!ouvert() && brut < 0.5 && densite > 1) {
