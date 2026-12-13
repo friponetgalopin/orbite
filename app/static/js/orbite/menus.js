@@ -21,13 +21,12 @@ export const ouvert = () => !!document.querySelector('dialog[open]');
 const TOUT = new URLSearchParams(location.search).has('tout');
 export const debloque = (prog, k) => TOUT || k === 0 || !!prog[NIVEAUX[k - 1].id];
 
-// Sommaire : un seul bouton en avant, reprendre au premier niveau sans étoile ; la liste des niveaux et l'album
-// sont derrière leurs boutons (main.js).
-export function remplirSommaire(prog, choisir) {
-  const i = NIVEAUX.findIndex((n) => !prog[n.id]), suite = Math.max(0, i), n = NIVEAUX[suite];
+// Sommaire : un seul bouton en avant, reprendre au niveau i (choisi par main.js) ; la liste des niveaux et l'album
+// sont derrière leurs boutons.
+export function remplirSommaire(prog, i, choisir) {
   const verbe = NIVEAUX.some((q) => prog[q.id]) ? 'Reprendre' : 'Paré au décollage';
-  $('m-continuer').replaceChildren(el('span', '', verbe), el('small', '', titre(n)));
-  $('m-continuer').onclick = () => choisir(suite);
+  $('m-continuer').replaceChildren(el('span', '', verbe), el('small', '', titre(NIVEAUX[i])));
+  $('m-continuer').onclick = choisir;
 }
 
 // Liste des niveaux, galaxie par galaxie. Un niveau verrouillé est grisé et inactif ; une galaxie pas encore

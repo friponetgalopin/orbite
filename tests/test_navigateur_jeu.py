@@ -78,6 +78,29 @@ def test_tout_deverrouiller(page):
     page.goto(page.url.split("?")[0])
 
 
+def test_sommaire_reprend_le_niveau_en_cours(page):
+    """Sommaire ouvert en plein vol dans un niveau éloigné, puis l'album : « Reprendre » rend ce niveau, là où on
+    l'a laissé (avant : le premier niveau sans étoile)."""
+    page.goto(page.url.split("?")[0] + "?tout")
+    page.locator("#m-niveaux").click()
+    page.locator("#n-galaxies .ligne").nth(20).click()
+    titre = page.locator("#niveau").inner_text()
+    if page.locator("#p-entrer").is_visible():
+        page.locator("#p-entrer").click()
+    page.locator("#d-partir").click()
+    for _ in range(8):
+        page.keyboard.press("ArrowUp")
+    page.keyboard.press("Space")
+    page.wait_for_timeout(300)
+    page.locator("#b-menu").click()
+    page.locator("#m-album").click()
+    page.locator("#g-retour").click()
+    assert titre.split(" · ")[-1] in page.locator("#m-continuer").inner_text()
+    page.locator("#m-continuer").click()
+    assert not page.locator("dialog[open]").count() and page.locator("#niveau").inner_text() == titre
+    page.goto(page.url.split("?")[0])
+
+
 def test_entree_de_galaxie(page):
     """Avant le niveau 1 d'une galaxie : « Nouvelle galaxie » la première fois, rien (pas de numéro) une fois ce
     niveau réussi ; le bouton fait ce qu'on lui a donné."""

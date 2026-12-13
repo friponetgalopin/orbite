@@ -42,7 +42,13 @@ function demarrer() {
     const depart = () => { remplirDepart(e.n); ouvrir('depart'); };
     jouer(i); if (rang(e.n)[0] === 1) passage(i, prog, depart); else depart();
   }
-  function menu() { remplirSommaire(prog, presenter); ouvrir('sommaire'); }
+  // Sommaire : reprendre le niveau en cours (au point où on l'a laissé s'il est lancé), le suivant s'il vient d'être
+  // réussi. Au premier chargement, le niveau en cours est le premier sans étoile (plus bas).
+  function menu() {
+    const fini = e.fin && e.fin.reussi, i = fini ? (e.i + 1) % NIVEAUX.length : e.i;
+    remplirSommaire(prog, i, () => (fini || !e.temps ? presenter(i) : $('sommaire').close()));
+    ouvrir('sommaire');
+  }
   const voir = (remplir) => { remplir(); ouvrir('album'); };
   function garde() {
     remplirGarde(e.m.theme, prog, (gi) => voir(() => remplirAlbum(gi, e.m.theme)), () => voir(() => remplirObjets(e.m.theme)));
