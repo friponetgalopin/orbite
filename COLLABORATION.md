@@ -7,6 +7,11 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — Documentation remise à jour (gacarrere + Claude)
+
+- PITCH.md : cinq galaxies avec le Dédale. CLAUDE.md et docs/galaxies : IV (Givre) et VI (Dédale) sont en jeu ;
+  la planche des remarquables, validée le 10 déc., devient `remarquables-1-3.png` (ancien nom : « proposition »).
+
 ## 2026-12-13 — Album à jour : remarquables du Dédale, comète et trou de ver
 
 - Le Dédale a ses deux remarquables, d'après la planche : l'Écho (la planète et deux reprises d'elle au crayon, une
@@ -190,7 +195,7 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 ## 2026-12-10 — Dessins des planètes remarquables (gacarrere + Claude)
 
 - Fait : chaque remarquable a son propre dessin, en jeu et dans l'album, au trait du carnet et à l'accent de sa
-  galaxie (planche validée par gacarrere : docs/galaxies/remarquables-proposition.png). Berceau : l'Œil (géante à
+  galaxie (planche validée par gacarrere : docs/galaxies/remarquables-1-3.png). Berceau : l'Œil (géante à
   bandes et sa tempête en spirale), la Naine aux anneaux (trois anneaux trop grands) ; Gouffre : la Couronnée
   (trois lunes en diadème), la Sentinelle (presque toute dans la nuit) ; Carrière : la Vigie (deux aiguilles et
   un fanion), la Taillée (pierre à facettes).

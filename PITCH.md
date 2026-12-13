@@ -36,8 +36,9 @@ Mise à jour le 13 déc. d'après le jeu en ligne (la version du 7 déc. décriv
 3. Lâcher fait repartir en vol libre, sous une gravité en 1/r² ; une ligne pointillée montre où l'on va.
 4. Chaque niveau donne un ou plusieurs objectifs (planète cible, anneaux, photo, tour complet…) et rapporte
    1 à 3 étoiles ; réussir un niveau ouvre le suivant.
-5. Quatre galaxies, chacune avec sa nouveauté et son dessin : le Berceau (apprendre), le Gouffre (trous noirs
-   mortels à l'horizon), la Carrière (astéroïdes, planètes friables), le Givre (comètes).
+5. Cinq galaxies, chacune avec sa nouveauté et son dessin : le Berceau (apprendre), le Gouffre (trous noirs
+   mortels à l'horizon), la Carrière (astéroïdes, planètes friables), le Givre (comètes), le Dédale (trous de ver
+   à sens unique).
 6. Un album par galaxie (une planète de chaque famille, deux remarquables à photographier) et une page des
    objets du ciel, gardés dans le navigateur.
 
