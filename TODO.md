@@ -135,6 +135,7 @@ Menus et interface
 - [x] [XS] HUD lisible sur la dérive du bord : cadre papier derrière l'état du niveau (8 déc.)
 
 Socle
+- [x] [S] Le jeu rame : densité de pixels qui baisse d'elle-même sur téléphone lent, calculs allégés (13 déc.)
 - [x] [XS] « Version minimale » de PITCH.md mise à jour d'après le jeu en ligne (13 déc.)
 - [x] [M] Banc `uv run banc` : ressenti, cible, et par niveau réussites, lancers directs, 3 étoiles
 - [x] [M] Décollage à l'élastique depuis le haut de la planète de départ, 800 px/s au plus (7 déc.)

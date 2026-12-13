@@ -7,6 +7,16 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — Le jeu rame sur téléphone (gacarrere + Claude)
+
+- Mesuré (navigateur du conteneur, téléphone simulé, processeur ×4) : le calcul du dessin coûte 2 à 6 ms par image
+  sur ordinateur ; ce qui coûte, c'est de peindre les pixels (densité 1 au lieu de 2 : images de 50-80 ms à 17-33 ms).
+- Fait : la densité de pixels baisse d'elle-même par paliers (2 → 1,5 → 1) si plus d'une image sur deux dépasse
+  25 ms sur 90 images de jeu ; elle ne remonte pas. Un ordinateur rapide reste à 2.
+- Fait aussi (calcul, de 25 à 35 % en moins) : collisions sans racine carrée, forme des cailloux tirée une fois,
+  grille pliée sans les trous noirs lointains, `plume` sans `Math.hypot`. Dessin identique au pixel près.
+- Pas vérifié : un vrai téléphone. Le rendu logiciel du conteneur exagère sans doute le coût des pixels.
+
 ## 2026-12-13 — PITCH.md : version minimale à jour (gacarrere + Claude)
 
 - Fait : « Version minimale » réécrite d'après le jeu en ligne (décollage, galaxie finie, objectifs et étoiles,

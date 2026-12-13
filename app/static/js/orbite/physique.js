@@ -40,8 +40,9 @@ export function tendreCorde(m, dt) {
 export function collisions(m) {
   const j = m.joueur;
   for (const p of m.planetes) {
-    const dx = j.x - p.x, dy = j.y - p.y, r = Math.hypot(dx, dy), rmin = (p.trou ? p.horizon : p.R) + PHYS.rJoueur;
-    if (r >= rmin) continue;
+    const dx = j.x - p.x, dy = j.y - p.y, rmin = (p.trou ? p.horizon : p.R) + PHYS.rJoueur;
+    if (dx * dx + dy * dy >= rmin * rmin) continue; // sans racine : la trajectoire prévue teste chaque caillou à chaque pas
+    const r = Math.sqrt(dx * dx + dy * dy);
     if (p.trou) { m.aspire = true; continue; } // pas de surface : on passe l'horizon
     const ux = dx / r, uy = dy / r;
     j.x = p.x + ux * rmin; j.y = p.y + uy * rmin;
@@ -65,7 +66,7 @@ export function pas(m, dt = PHYS.dt) {
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
-    for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
+    for (const q of m.planetes) if (q !== m.prise.p && (m.joueur.x - q.x) ** 2 + (m.joueur.y - q.y) ** 2 < (q.R + PHYS.rJoueur) ** 2) { m.prise = null; m.casse = true; collisions(m); break; }
     if (m.prise && teteEntre(m)) { m.prise = null; m.casse = 'comete'; } // une comète la traverse
     m.t += dt;
     return;

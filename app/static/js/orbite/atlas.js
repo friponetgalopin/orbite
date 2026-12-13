@@ -180,13 +180,20 @@ export function lune(p, now, devant) {
 }
 
 // Un caillou d'amas : un bloc anguleux au trait, des points d'ombre à l'accent. Toujours le même pour sa teinte.
+const formes = new Map(); // forme d'un caillou par teinte et taille : tirée une fois, pas à chaque image (téléphone)
+function forme(R, g) {
+  const cle = `${g}|${R}`; if (formes.has(cle)) return formes.get(cle);
+  const rnd = rngGraine(g * 97 + 5), n = 7 + Math.floor(rnd() * 3), bord = [], points = [];
+  for (let k = 0; k <= n; k++) { const a = ((k % n) / n) * 2 * Math.PI, r = R * (0.72 + 0.3 * rngGraine(g * 31 + (k % n))()); bord.push(r * Math.cos(a), r * Math.sin(a)); }
+  for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()); points.push(d * Math.cos(a), d * Math.sin(a)); }
+  const f = { bord, points }; formes.set(cle, f); return f;
+}
 export function caillou(p, R = p.R, x = p.x, y = p.y, g = p.teinte) {
-  const { ctx, s } = P, rnd = rngGraine(g * 97 + 5), n = 7 + Math.floor(rnd() * 3), pts = [];
-  for (let k = 0; k <= n; k++) { const a = ((k % n) / n) * 2 * Math.PI, r = R * (0.72 + 0.3 * rngGraine(g * 31 + (k % n))()); pts.push(x + r * Math.cos(a), y + r * Math.sin(a)); }
+  const { ctx, s } = P, { bord, points } = forme(R, g), pts = bord.map((u, i) => u + (i % 2 ? y : x));
   ctx.fillStyle = T.fill; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.fill();
   plume(pts, 1.5, T.ink, g, 0.1, plein);
   ctx.fillStyle = T.ombre; ctx.beginPath();
-  for (let k = 0; k < R / 3; k++) { const a = 0.4 + rnd() * 2.4, d = R * 0.6 * Math.sqrt(rnd()), cx = x + d * Math.cos(a), cy = y + d * Math.sin(a); ctx.moveTo(cx + 0.9 / s, cy); ctx.arc(cx, cy, 0.9 / s, 0, 7); }
+  for (let i = 0; i < points.length; i += 2) { const cx = x + points[i], cy = y + points[i + 1]; ctx.moveTo(cx + 0.9 / s, cy); ctx.arc(cx, cy, 0.9 / s, 0, 7); }
   ctx.fill();
 }
 
