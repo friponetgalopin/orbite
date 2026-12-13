@@ -59,7 +59,11 @@ export function actualiserMonde(m) {
   if (ci === m.ci && cj === m.cj) return;
   m.ci = ci; m.cj = cj; const v = MONDE.voisinage, L = [];
   for (let i = ci - v; i <= ci + v; i++) for (let j = cj - v; j <= cj + v; j++) L.push(...planetesZone(m, i, j));
-  m.planetes = L.filter((p) => p.eclatee === undefined).concat(m.trous, m.cailloux); // trous noirs et cailloux sont toujours actifs (gravité, contacts)
+  // Trous noirs toujours actifs (gravité). Cailloux : ceux du voisinage seulement, comme les planètes ; tous, c'était
+  // plus de 200 contacts testés à chaque pas, et 192 pas par image pour la trajectoire prévue (lent sur téléphone).
+  const d = (v + 0.5) * Z, pres = m.cailloux.filter((c) => Math.abs(c.x - ci * Z) <= d && Math.abs(c.y - cj * Z) <= d);
+  m.planetes = L.filter((p) => p.eclatee === undefined).concat(m.trous, pres);
+  m.lourds = m.planetes.filter((p) => p.mu); // ceux qui attirent : la gravité ne parcourt qu'eux
 }
 
 // planetes fourni : monde fixe (tests) ; sinon monde généré, sans bord ou de rayon donné (galaxie),

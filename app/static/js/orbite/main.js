@@ -52,10 +52,11 @@ function demarrer() {
   jouer(Math.max(0, NIVEAUX.findIndex((n) => !prog[n.id]))); menu();
 
   function redim() {
-    v.dpr = Math.min(devicePixelRatio || 1, 2); v.W = innerWidth; v.H = innerHeight;
+    v.dpr = Math.min(devicePixelRatio || 1, dprMax); v.W = innerWidth; v.H = innerHeight;
     cv.width = v.W * v.dpr; cv.height = v.H * v.dpr;
     v.echelle = Math.min(v.W, v.H) / 900; // échelle fixe : la vitesse à l'écran est la vraie vitesse
   }
+  let dprMax = 2, lentes = 0; // dprMax passe à 1 si le téléphone peine (voir image)
   addEventListener('resize', redim); redim();
 
   const dec = (x, n = 2) => x.toFixed(n).replace('.', ',');
@@ -138,6 +139,9 @@ function demarrer() {
 
   let avant = performance.now(), reste = 0, compte = 0;
   function image(t) {
+    // Téléphone qui peine (3 s d'images lentes, une image rapide en retire deux fois sa durée) : on dessine en
+    // résolution simple, 4 fois moins de pixels ; un peu moins net, mais fluide.
+    if (dprMax > 1) { const d = t - avant; lentes = Math.max(0, lentes + (d > 24 ? d : -2 * d)); if (lentes > 3000) { dprMax = 1; redim(); } }
     const dt = Math.min((t - avant) / 1000, 0.05); avant = t; reste += dt;
     if (ouvert()) reste = 0; // menu ouvert : le jeu est en pause
     while (reste >= PHYS.dt && !e.fin) { pas(v.monde); suivreNiveau(e, PHYS.dt); reste -= PHYS.dt; }

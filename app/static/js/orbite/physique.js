@@ -10,7 +10,7 @@ export function facteur(m, p) { return m.prise && m.prise.mode !== 'corde' && m.
 
 export function acceleration(m, x, y) {
   let ax = 0, ay = 0;
-  for (const p of m.planetes) {
+  for (const p of m.lourds || m.planetes) { // monde fixe des tests : pas de liste à part
     if (!p.mu) continue; // cailloux et friables éclatées : sans gravité
     const dx = p.x - x, dy = p.y - y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2), u = r / p.R;
     if (u >= PHYS.portee2) continue;
@@ -40,8 +40,9 @@ export function tendreCorde(m, dt) {
 export function collisions(m) {
   const j = m.joueur;
   for (const p of m.planetes) {
-    const dx = j.x - p.x, dy = j.y - p.y, r = Math.hypot(dx, dy), rmin = (p.trou ? p.horizon : p.R) + PHYS.rJoueur;
-    if (r >= rmin) continue;
+    const dx = j.x - p.x, dy = j.y - p.y, rmin = (p.trou ? p.horizon : p.R) + PHYS.rJoueur, r2 = dx * dx + dy * dy;
+    if (r2 >= rmin * rmin) continue; // au carré : Math.hypot est lent, et c'est la boucle la plus parcourue
+    const r = Math.sqrt(r2);
     if (p.trou) { m.aspire = true; continue; } // pas de surface : on passe l'horizon
     const ux = dx / r, uy = dy / r;
     j.x = p.x + ux * rmin; j.y = p.y + uy * rmin;
@@ -65,7 +66,8 @@ export function pas(m, dt = PHYS.dt) {
   if (m.prise && m.prise.mode === 'orbite') {
     m.prise.tau += dt; suivreOrbite(m, dt);
     // Si l'orbite traverse une autre planète, elle se casse : on repart en vol libre.
-    for (const q of m.planetes) if (q !== m.prise.p && distance(m, q) < q.R + PHYS.rJoueur) { m.prise = null; m.casse = true; collisions(m); break; }
+    const j = m.joueur;
+    for (const q of m.planetes) if (q !== m.prise.p && (q.x - j.x) ** 2 + (q.y - j.y) ** 2 < (q.R + PHYS.rJoueur) ** 2) { m.prise = null; m.casse = true; collisions(m); break; }
     if (m.prise && teteEntre(m)) { m.prise = null; m.casse = 'comete'; } // une comète la traverse
     m.t += dt;
     return;

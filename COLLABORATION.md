@@ -893,3 +893,15 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 - Décision : pas de carburant ; la précision est récompensée par la gravité elle-même, pas par un bonus abstrait.
   Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
 - Détail : le rapport, §2 à §5.
+
+## 2026-12-13 — Performances sur téléphone
+
+- Retour de gacarrere : ça rame tout le temps, et surtout au bout de quelques sauts.
+- Mesuré dans la vraie page, processeur ralenti 4 fois : rien ne s'accumule (trace, notes, mémoire stables) ;
+  la lenteur dépend de ce qu'il y a autour (amas de cailloux) et un téléphone qui chauffe ralentit tout seul après
+  quelques minutes. Plus de la moitié du temps est le dessin des pixels du canevas, le reste surtout la trajectoire
+  prévue (192 pas de physique par image, chacun testant tous les cailloux de la galaxie).
+- Corrigé : seuls les cailloux du voisinage sont testés (comme les planètes) ; contacts comparés au carré (sans
+  Math.hypot, lent) ; la gravité ne parcourt que les corps qui attirent ; si les images restent lentes 3 s, le
+  canevas passe en résolution simple (4 fois moins de pixels, un peu moins net). Scène fixe au bord du Mur :
+  69 → 38 ms par image.
