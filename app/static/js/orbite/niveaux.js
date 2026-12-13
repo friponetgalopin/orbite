@@ -14,7 +14,7 @@
 // s'accrochant tout près, en orbite basse (PHOTO dans niveau.js).
 // Thème (même carnet partout, seul le décor varie) : teinte du papier et du quadrillage, couleur d'accent des ombres
 // et des bandes (jamais le rouge, réservé à ce qui va arriver), fusée, planètes en plus (lunes, doubles anneaux,
-// planètes étirées par un trou noir), annotations du ciel. Le quadrillage se plie près des trous noirs partout.
+// planètes étirées par un trou noir), quadrillage plié près des trous noirs, annotations du ciel.
 export const GALAXIES = [
   // Petite (23 planètes) : on y apprend toutes les mécaniques.
   { nom: 'Le Berceau', graine: 1, rayon: 2100, theme: {},
@@ -23,7 +23,7 @@ export const GALAXIES = [
   { nom: 'Le Gouffre', graine: 2, rayon: 3000, trous: [[450, -600], [-900, -1000], [-1500, -500], [1300, 1400]],
     remarquables: [{ nom: 'la Couronnée', ou: [2464, -502], motif: 'couronnee' }, { nom: 'la Sentinelle', ou: [27, 2928], motif: 'sentinelle' }],
     theme: { papier: '#e7eaee', g1: '#d4dae1', g2: '#bac3ce', fill: '#f4f6f8', accent: '#5b3f8e', fusee: 'navette',
-      lunes: true, doubles: true, etirees: true,
+      plis: true, lunes: true, doubles: true, etirees: true,
       formules: ['r_s = 2GM/c²', 'horizon : ne pas franchir', 'Φ = −μ / r', 'fronde : Δv ≈ 2u', "fronde, pas d'accroche",
         'la grille se plie', 'rayon de non-retour', 'F = μ / r²', 'portée : 9 R', 'à revoir !'],
       constellations: ['le Puits', 'la Spirale', "l'Œil", 'le Siphon', 'la Lanterne', 'le Gouffre', 'la Toupie', 'le Remous',

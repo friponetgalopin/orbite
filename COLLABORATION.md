@@ -888,12 +888,3 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 - Décision : pas de carburant ; la précision est récompensée par la gravité elle-même, pas par un bonus abstrait.
   Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
 - Détail : le rapport, §2 à §5.
-
-## 2026-12-13 — Trous noirs : avertir sur téléphone
-
-- Retour de gacarrere : sur téléphone, les trous noirs se voient trop tard. En portrait, l'écran ne montre que
-  450 px de chaque côté du vaisseau, moins que la portée du trou (~540 px).
-- Décidé sur maquettes (option D) : le quadrillage se plie près des trous dans toutes les galaxies, plus loin et
-  plus fort qu'avant (0,97·e^(−d/700) au lieu de 0,9·e^(−d/380)) ; une croix rouge au bout de la trajectoire prévue
-  quand elle finit dans un trou ; une flèche à l'encre au bord de l'écran, « trou noir : X km », pour un trou hors
-  champ à moins de 1 500 px. Le réglage de thème `plis` (Gouffre seul) disparaît.
