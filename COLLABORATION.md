@@ -7,6 +7,13 @@ La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (
 Format d'une entrée :
 
 ```
+## 2026-12-13 — Fin du projet
+
+Avec gacarrere : le prototype est clos. Cinq galaxies en ligne (Berceau, Gouffre, Carrière, Givre, Dédale),
+album à jour, tests verts. PITCH.md n'est pas retouché (le pitch est le contrat de départ, pas un bilan), le site
+reste en `public = false`, les branches déjà fusionnées restent sur GitHub. REVIEW.md vide : pas de semaine de
+revue. Les lignes ouvertes de TODO.md restent comme pistes si le projet reprend.
+
 ## 2026-12-13 — Documentation remise à jour (gacarrere + Claude)
 
 - PITCH.md : cinq galaxies avec le Dédale. CLAUDE.md et docs/galaxies : IV (Givre) et VI (Dédale) sont en jeu ;
