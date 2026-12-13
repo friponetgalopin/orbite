@@ -165,13 +165,13 @@ def test_trou_noir_regles(page):
         const ignore = proche !== ta && (!a.m.prise || a.m.prise.p !== ta);
         const c = par('g2-1'); partir(c); const tc = c.m.trous[0];
         // Sous le trou noir : la chute évite l'anneau.
-        Object.assign(c.m.joueur, { x: tc.x, y: tc.y + 200, vx: 0, vy: 0 }); P.prediction(c.m); const apresPred = !!c.m.aspire;
+        Object.assign(c.m.joueur, { x: tc.x, y: tc.y + 200, vx: 0, vy: 0 }); const pred = P.prediction(c.m); const apresPred = !!c.m.aspire;
         suivre(c, 3);
-        return { ignore, apresPred, chute: c.fin };
+        return { ignore, apresPred, croix: pred.trou, chute: c.fin };
         """,
     )
     assert r["ignore"]
-    assert not r["apresPred"] and r["chute"] == {"reussi": False, "raison": "trou"}
+    assert not r["apresPred"] and r["croix"] and r["chute"] == {"reussi": False, "raison": "trou"}
 
 
 def test_consigne_et_echecs(page):

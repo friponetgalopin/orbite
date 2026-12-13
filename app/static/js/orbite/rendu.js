@@ -52,7 +52,7 @@ export function dessiner(v) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement).
   const th = m.theme || {}, trous = m.planetes.filter((p) => p.trou);
-  quadrillage(j, vue, s, th.plis ? trous.filter((t) => Math.hypot(t.x - j.x, t.y - j.y) < vue + 3000) : [], th.millimetre);
+  quadrillage(j, vue, s, trous.filter((t) => Math.hypot(t.x - j.x, t.y - j.y) < vue + 3000), th.millimetre);
   dessinerCiel(m, vue);
   if (Number.isFinite(m.rayon) && Math.hypot(j.x, j.y) > m.rayon - vue * 1.5) { // bord de galaxie : papier voilé et hachuré
     const R = m.rayon; ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R + 9000, 0, 7); ctx.moveTo(R, 0); ctx.arc(0, 0, R, 0, 7); ctx.clip('evenodd'); // un arc « à rebours » de 0 à 7 ne fait pas le tour
@@ -150,7 +150,12 @@ export function dessiner(v) {
   }
   // Ce qu'on choisit (décollage, orbite tenue) au stylo rouge : trajectoire prévue et direction du lâcher ; en vol, à l'encre.
   const vise = m.decollage || (m.prise && v.voirPred);
-  if (vise) tiretsPlume(prediction(m, 1.6, PHYS.dt * 4), T.rouge, 2.3); // pas ×4 : l'aperçu à chaque image coûtait cher sur téléphone
+  const pred = vise ? prediction(m, 1.6, PHYS.dt * 4) : []; // pas ×4 : l'aperçu à chaque image coûtait cher sur téléphone
+  tiretsPlume(pred, T.rouge, 2.3);
+  if (pred.trou && pred.length) { // l'aperçu finit dans un trou noir : une croix au bout
+    const x = pred[pred.length - 2], y = pred[pred.length - 1], h = 13 / s;
+    plume([x - h, y - h, x + h, y + h], 3, T.rouge, 1, 0.2); plume([x - h, y + h, x + h, y - h], 3, T.rouge, 2, 0.2);
+  }
   const vit = m.decollage ? m.force : vitesse(m), ang = Math.atan2(j.vy, j.vx), choisi = m.decollage || m.prise, L = (choisi ? 0.3 : 0.22) * vit;
   const x2 = j.x + L * Math.cos(ang), y2 = j.y + L * Math.sin(ang);
   if (vit > 1) flechePlume(j.x + (16 / s) * Math.cos(ang), j.y + (16 / s) * Math.sin(ang), x2 + (7 / s) * Math.cos(ang), y2 + (7 / s) * Math.sin(ang), choisi ? T.rouge : T.ink, choisi ? 3.6 : 2.2, 11);
@@ -188,7 +193,8 @@ export function dessiner(v) {
     else ecrire(`v = ${kms(vit)}`, ax, py - 10, T.ink, 11, o);
   }
   graduations(m, ecran, W, H, s);
-  flecheCible(v, e, cibles, ecran);
+  const a = flecheCible(v, e, cibles, ecran);
+  flechesTrous(v, trous, ecran, a);
 }
 
 // Trou noir : horizon plein d'encre, disque d'accrétion en spirales fines.
@@ -267,6 +273,29 @@ function graduations(m, ecran, W, H, s) {
 }
 
 // Flèche au stylo rouge au bord de l'écran vers la cible ou l'anneau restant le plus proche, quand il est hors champ.
+// Point du bord de l'écran dans la direction d'un objet hors champ : sous le haut de l'écran (état du niveau,
+// boutons), au-dessus du message. Rend [x, y, angle].
+function bord(v, sx, sy) {
+  const { W, H } = v, h = (v.haut || 100) + 30, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
+  const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
+  return [cx + dx * k, cy + dy * k, Math.atan2(dy, dx)];
+}
+
+// Trou noir hors champ à moins de 1 500 px : flèche à l'encre au bord de l'écran. Sur un téléphone en portrait, on ne
+// voit que 450 px de chaque côté, moins que la portée du trou (~540 px). `ac` : angle de la flèche de cible, si elle
+// est tracée ; l'étiquette se décale pour ne pas la chevaucher.
+function flechesTrous(v, trous, ecran, ac) {
+  const { W, H, echelle: s } = v, j = v.monde.joueur;
+  for (const t of trous) {
+    const [sx, sy] = ecran(t.x, t.y), d = Math.hypot(t.x - j.x, t.y - j.y), r = t.horizon * s;
+    if (d > 1500 || (sx > -r && sx < W + r && sy > -r && sy < H + r)) continue;
+    const [x, y, a] = bord(v, sx, sy), dec = ac !== undefined && Math.abs(Math.atan2(Math.sin(a - ac), Math.cos(a - ac))) < 0.5 ? 22 : 0;
+    P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.ink, 2.6, 21); P.s = s;
+    ecrire(`trou noir : ${km(d - t.horizon)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40 - dec, T.ink, 13, { align: 'center' });
+  }
+}
+
+// Rend l'angle de la flèche tracée, ou undefined.
 function flecheCible(v, e, cibles, ecran) {
   const { W, H, echelle: s } = v, j = v.monde.joueur;
   const reste = (e ? e.anneaux.filter((a) => !a.passe).map((a) => ({ x: a.x, y: a.y, R: a.r })) : []).concat(cibles.map((c) => ({ x: c.x, y: c.y, R: c.R, cible: true })));
@@ -274,16 +303,14 @@ function flecheCible(v, e, cibles, ecran) {
   if (!c) return;
   const [sx, sy] = ecran(c.x, c.y), rr = c.R * s;
   if (sx > -rr && sx < W + rr && sy > -rr && sy < H + rr) return;
-  // Cadre où peut se poser la flèche : sous le haut de l'écran (état du niveau, boutons), au-dessus du message.
-  const h = (v.haut || 100) + 30, bas = H - 120, cx = W / 2, cy = (h + bas) / 2, dx = sx - cx, dy = sy - cy;
-  const k = Math.min((dx > 0 ? W - 30 - cx : cx - 30) / Math.abs(dx || 1e-9), (dy > 0 ? bas - cy : cy - h) / Math.abs(dy || 1e-9));
-  const x = cx + dx * k, y = cy + dy * k, a = Math.atan2(dy, dx);
+  const [x, y, a] = bord(v, sx, sy);
   P.s = 1; flechePlume(x - 26 * Math.cos(a), y - 26 * Math.sin(a), x, y, T.rouge, 2.6, 21); P.s = s;
   ecrire(`${c.cible ? 'cible' : 'anneau'} : ${km(Math.hypot(c.x - j.x, c.y - j.y) - c.R)}`, x - Math.cos(a) * 70, y - Math.sin(a) * 40, T.rouge, 13, { align: 'center' });
+  return a;
 }
 
 // Quadrillage du monde : 100 px, plus marqué tous les 500 (la vitesse se lit au défilement). Près d'un trou noir
-// (thème « plis »), chaque point de ligne glisse vers lui, d'autant plus qu'il est proche : la grille se creuse.
+// (toutes les galaxies), chaque point de ligne glisse vers lui, d'autant plus qu'il est proche : la grille se creuse.
 function quadrillage(j, vue, s, trous, mm) {
   const { ctx } = P;
   if (mm) { // papier millimétré : un trait fin tous les 20 px, sous la grille de 100
@@ -293,7 +320,7 @@ function quadrillage(j, vue, s, trous, mm) {
     ctx.stroke();
   }
   const pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
-  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.9 * Math.exp(-Math.hypot(dx, dy) / 380); px += dx * k; py += dy * k; } return [px, py]; };
+  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.97 * Math.exp(-Math.hypot(dx, dy) / 700); px += dx * k; py += dy * k; } return [px, py]; };
   ctx.lineWidth = 1 / s;
   for (const vert of [true, false]) {
     const a0 = vert ? j.x : j.y, b0 = vert ? j.y : j.x;

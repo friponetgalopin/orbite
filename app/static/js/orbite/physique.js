@@ -166,6 +166,7 @@ export function prediction(m, duree = 1.6, dt = PHYS.dt) {
     if (m.chocs !== sauve.chocs || m.aspire) break; // premier contact, ou l'horizon d'un trou noir
     pts.push(m.joueur.x, m.joueur.y);
   }
+  pts.trou = !!m.aspire; // finit dans un trou noir : le rendu y met une croix
   Object.assign(m.joueur, sauve.j); m.prise = sauve.prise; m.t = sauve.t; m.chocs = sauve.chocs; m.decollage = sauve.decollage; m.aspire = sauve.aspire;
   actualiserMonde(m);
   return pts;
