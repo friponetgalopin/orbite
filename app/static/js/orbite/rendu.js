@@ -320,9 +320,7 @@ function quadrillage(j, vue, s, trous, mm) {
     ctx.stroke();
   }
   const pas = trous.length ? Math.max(20, vue / 50) : 2 * vue, marge = trous.length ? 400 : 0;
-  // Un trou après l'autre, chacun depuis le point déjà glissé : chaque glissement garde l'ordre des points, leur
-  // suite aussi, donc deux trous proches ne font pas se croiser les lignes (une somme les croisait).
-  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - px, dy = t.y - py, k = 0.97 * Math.exp(-Math.hypot(dx, dy) / 700); px += dx * k; py += dy * k; } return [px, py]; };
+  const pli = (x, y) => { let px = x, py = y; for (const t of trous) { const dx = t.x - x, dy = t.y - y, k = 0.97 * Math.exp(-Math.hypot(dx, dy) / 700); px += dx * k; py += dy * k; } return [px, py]; };
   ctx.lineWidth = 1 / s;
   for (const vert of [true, false]) {
     const a0 = vert ? j.x : j.y, b0 = vert ? j.y : j.x;
