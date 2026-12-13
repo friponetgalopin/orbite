@@ -1,6 +1,6 @@
 # NIVEAUX — concevoir et documenter une galaxie
 
-Ce qu'on a appris en faisant les galaxies 1 à 3 (décidé avec gacarrere, 8 et 9 déc.). À lire avant de proposer
+Ce qu'on a appris en faisant les galaxies 1 à 5 (décidé avec gacarrere, du 8 au 13 déc.). À lire avant de proposer
 une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
 
 ## Le rôle de chaque galaxie
@@ -34,8 +34,8 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
    plus), un obstacle entre eux (trou noir, amas, ligne de comète) ; le premier souvent sous le départ, pour forcer
    un virage ; des anneaux à des bouts différents de la carte, jamais côte à côte. On peut ajouter un obstacle à la
    carte pour en séparer deux. Seuls les deux ou trois niveaux d'ouverture d'une galaxie restent faciles.
-8. Pas de nombre fixe de niveaux (le Givre en a 10) ; les galaxies grandissent à mesure qu'on avance (carte plus
-   grande, cibles plus loin). Du plus ouvert au plus exigeant ; le dernier fait la synthèse.
+8. Pas de nombre fixe de niveaux (de 7 pour la Carrière à 15 pour le Dédale) ; les galaxies grandissent à mesure
+   qu'on avance (carte plus grande, cibles plus loin). Du plus ouvert au plus exigeant ; le dernier fait la synthèse.
 
 ## Les textes
 
@@ -58,19 +58,20 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
   des anneaux), `frole` (au plus près d'un trou noir), `vitesse` (pointe).
 - Seuils calés sur la simulation : 3★ vers les 10 % meilleures réussites, 2★ vers la médiane. Les 3★ doivent
   avoir été obtenues au moins une fois en simulation.
-- Les seuils sont provisoires tant qu'on n'a pas joué à la main : une ligne dans TODO.md.
+- Les seuils se recalent d'après les retours de partie de gacarrere.
 
 ## Vérifier
 
-- `uv run banc` : pour chaque niveau, un joueur au hasard (150 essais) donne le taux de réussite, les réussites
-  d'un seul lancer, le nombre de 3★ et la meilleure mesure. Visé hors berceau : réussite de quelques % à 30 %,
-  lancers directs rares (moins de 3 % des essais), au moins une 3★. Ce joueur s'accroche à tout et rate souvent
-  les 3★ des niveaux à cible lointaine : les prouver alors par une recherche dédiée (joueur qui ne s'accroche
-  qu'à certaines planètes, plus d'essais) et noter le résultat dans COLLABORATION.md.
-- À 0 % de réussite, prouver la faisabilité autrement (recherche de lancers, joueur plus malin) avant de
-  publier, ou déplacer des éléments de la carte.
+- Un joueur simulé par niveau, plusieurs essais : faisable (au moins une réussite), pas d'un seul lancer (tir direct
+  mesuré à part : décollage puis accroche à la cible seulement, moins de 1 % des tirs hors niveaux d'ouverture), et
+  3★ obtenues au moins une fois. Noter les résultats dans COLLABORATION.md.
+- `uv run banc` (joueur au hasard, 25 s, 150 essais) suffit pour le berceau. À partir de la galaxie 2, les objectifs
+  sont trop loin pour lui (0 % de réussite) : on passe par un joueur qui vise (à chaque saut, il essaie plusieurs
+  instants de lâcher et garde le meilleur ; 10 déc.) ou le « joueur malin » du Dédale (13 déc.). Ces deux joueurs
+  ne sont pas dans le dépôt (TODO.md, Améliorations).
+- Un niveau qu'aucun joueur ne réussit : déplacer des éléments de la carte, ou le prouver autrement avant de publier.
 - `uv run check` vérifie la carte : chaque niveau dans sa galaxie, anneaux hors des planètes et des horizons.
-- Toute modification de la physique (réglages de `gravite.js`) oblige à refaire le banc et les seuils.
+- Toute modification de la physique (réglages de `gravite.js`) oblige à refaire la vérification et les seuils.
 - Un élément visuel nouveau (explosion, porte…) : une capture montrée à gacarrere avant de le coder.
 
 ## Documenter
@@ -82,4 +83,4 @@ une galaxie ou un niveau. Les règles courtes sont reprises dans CLAUDE.md.
   dans `localStorage`, réutiliser un id affiche d'anciennes étoiles sur un autre niveau.
 - **Dans COLLABORATION.md** : une entrée par galaxie faite ou refaite, avec les niveaux, ce qui a été ajouté à
   la carte (trous, amas, friables) et les résultats du banc.
-- **Dans TODO.md** : « jouer la galaxie N à la main », et chaque idée écartée ou reportée.
+- **Dans TODO.md** : chaque idée écartée ou reportée.

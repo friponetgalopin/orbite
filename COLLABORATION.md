@@ -1,18 +1,62 @@
 # COLLABORATION
 
 Journal de tout ce qui est fait sur le projet, en particulier les décisions techniques. Il sert à ne jamais se
-poser deux fois la même question : le lire avant de commencer une session, ajouter une entrée à la fin.
-La plus récente en haut. Une décision qui s'écarte d'un défaut de STACK.md (§5) est obligatoirement notée ici.
+poser deux fois la même question : le lire avant de commencer une session, ajouter une entrée en haut, sous le
+modèle (la plus récente en haut). Une décision qui s'écarte d'un défaut de STACK.md (§5) est obligatoirement notée
+ici.
 
 Format d'une entrée :
 
 ```
+## AAAA-MM-JJ — sujet (qui)
+
+- Fait : ce qui a changé, du point de vue de l'utilisateur puis des données (tables, routes, tâches).
+- Décision : ce qui a été choisi — pourquoi — ce qui a été écarté.
+- Question ouverte : ce qui reste à trancher, et par qui.
+- À suivre : → TODO.md
+```
+
+<!-- entrées -->
+
+## 2026-12-13 — Bilan de clôture (gacarrere + Claude)
+
+- Livré : 49 niveaux en cinq galaxies (Berceau 9, Gouffre 9, Carrière 7, Givre 9, Dédale 15), chacune avec sa
+  nouveauté, son thème et son album ; progression gardée dans le navigateur. Les retours de gacarrere viennent de ses
+  parties, sur ordinateur et sur téléphone : c'est la vérification à la main du projet.
+- Derniers réglages du 13 déc. : « Reprendre » du sommaire rend le niveau en cours (ou le suivant s'il vient d'être
+  réussi) au lieu du premier niveau sans étoile ; plus de ralenti sous 20 images/s ; densité de pixels qui baisse si
+  le téléphone peine ; cailloux testés dans le voisinage seulement.
+- Documentation remise d'aplomb : ce journal (modèle réparé, entrées remises dans l'ordre), NIVEAUX.md (la
+  vérification passe par le joueur qui vise, plus par le banc au hasard), TODO.md (lignes « à jouer à la main »,
+  mesures et administratif retirées), CLAUDE.md et README.md.
+- Si le projet reprend : la ligne des trous noirs sur téléphone dans TODO.md (code dans les commits 716d526 et
+  68400b8 de la branche claude/hopeful-davinci-f6c7bq), les galaxies V, VII et VIII des planches, et les pistes.
+- Connu, pas corrigé : Échap ou le geste retour du téléphone ferme un menu sans passer par « Retour » et laisse
+  voir le niveau chargé derrière.
+
 ## 2026-12-13 — Fin du projet
 
 Avec gacarrere : le prototype est clos. Cinq galaxies en ligne (Berceau, Gouffre, Carrière, Givre, Dédale),
 album à jour, tests verts. PITCH.md n'est pas retouché (le pitch est le contrat de départ, pas un bilan), le site
 reste en `public = false`, les branches déjà fusionnées restent sur GitHub. REVIEW.md vide : pas de semaine de
 revue. Les lignes ouvertes de TODO.md restent comme pistes si le projet reprend.
+
+## 2026-12-13 — Plus de ralenti sur téléphone lent
+
+- Retour de gacarrere : la vitesse semble tendre vers le bas. Cause trouvée : chaque image n'avançait le jeu que de
+  0,05 s au plus ; sous 20 images/s, le jeu tournait au ralenti (temps du jeu / temps réel = 0,52 mesuré, processeur
+  ralenti 8 fois), alors que la vitesse affichée en km/s ne bougeait pas. Le réglage `loin` n'y est pour rien (au
+  banc, médiane en vol 227 → 242 px/s avec loin 0,25).
+- Plafond passé à 0,1 s (main.js) : 0,86 à 0,98 au même essai. Jusqu'à 48 pas de physique par image au lieu de 24.
+
+## 2026-12-13 — Performances sur téléphone : cailloux du voisinage
+
+- Mesuré dans la vraie page, processeur ralenti 4 fois : rien ne s'accumule au fil des sauts (trace, notes, mémoire
+  stables) ; la lenteur dépend de ce qu'il y a autour (amas de cailloux), et un téléphone qui chauffe ralentit de
+  lui-même au bout de quelques minutes. Plus de la moitié du temps est le dessin des pixels du canevas.
+- La même correction (densité qui baisse si ça rame, contacts sans racine, grille et plume allégées) est arrivée
+  sur main en parallèle (4f266c9) : gardée telle quelle. En plus : seuls les cailloux du voisinage (±2 500 px, comme
+  les planètes) entrent dans les contacts, au lieu de tous ceux de la galaxie à chaque pas.
 
 ## 2026-12-13 — Documentation remise à jour (gacarrere + Claude)
 
@@ -48,6 +92,7 @@ Réussites sur 40 : Sas 37, Bergeries 33, Grand Huit 30, Relais 28, Aller simple
 Dédale 20, Cloisons 19, Fronde noire 14, Contre-courant 13, Canon 8, Ronde 7, Trois Portes 7, Col 3. Seuils : 3★
 vers les 10 % meilleurs, 2★ vers la médiane. Sur un 2e passage (25 essais), un tiers à deux tiers des réussites
 passent par une corne, sauf le Col (aucune : c'est un niveau de trous noirs).
+
 ## 2026-12-13 — Le jeu rame sur téléphone (gacarrere + Claude)
 
 - Mesuré (navigateur du conteneur, téléphone simulé, processeur ×4) : le calcul du dessin coûte 2 à 6 ms par image
@@ -76,16 +121,6 @@ expéditions de la galaxie 3, « La fronde », étoiles autres que les sauts, mo
 fixe, niveaux à débloquer : déjà faits ou abandonnés). Doublons fusionnés (carte au menu, sons, pause). Le reste
 est rangé en « À jouer à la main », « Décidé, à coder », « Chantiers à documenter », « Mesures sur un vrai
 téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont dans une rubrique « Fait » en bas.
-
-## AAAA-MM-JJ — sujet (qui)
-
-- Fait : ce qui a changé, du point de vue de l'utilisateur puis des données (tables, routes, tâches).
-- Décision : ce qui a été choisi — pourquoi — ce qui a été écarté.
-- Question ouverte : ce qui reste à trancher, et par qui.
-- À suivre : → TODO.md
-```
-
-<!-- entrées -->
 
 ## 2026-12-11 — Photos sans friables, dessin allégé sur téléphone (gacarrere + Claude)
 
@@ -944,20 +979,3 @@ téléphone », « Administratif », puis « Pistes ». Les lignes cochées vont
 - Décision : pas de carburant ; la précision est récompensée par la gravité elle-même, pas par un bonus abstrait.
   Le geste à garder : plonger près d'une planète pour accélérer puis lâcher.
 - Détail : le rapport, §2 à §5.
-
-## 2026-12-13 — Performances sur téléphone : cailloux du voisinage
-
-- Mesuré dans la vraie page, processeur ralenti 4 fois : rien ne s'accumule au fil des sauts (trace, notes, mémoire
-  stables) ; la lenteur dépend de ce qu'il y a autour (amas de cailloux), et un téléphone qui chauffe ralentit de
-  lui-même au bout de quelques minutes. Plus de la moitié du temps est le dessin des pixels du canevas.
-- La même correction (densité qui baisse si ça rame, contacts sans racine, grille et plume allégées) est arrivée
-  sur main en parallèle (4f266c9) : gardée telle quelle. En plus : seuls les cailloux du voisinage (±2 500 px, comme
-  les planètes) entrent dans les contacts, au lieu de tous ceux de la galaxie à chaque pas.
-
-## 2026-12-13 — Plus de ralenti sur téléphone lent
-
-- Retour de gacarrere : la vitesse semble tendre vers le bas. Cause trouvée : chaque image n'avançait le jeu que de
-  0,05 s au plus ; sous 20 images/s, le jeu tournait au ralenti (temps du jeu / temps réel = 0,52 mesuré, processeur
-  ralenti 8 fois), alors que la vitesse affichée en km/s ne bougeait pas. Le réglage `loin` n'y est pour rien (au
-  banc, médiane en vol 227 → 242 px/s avec loin 0,25).
-- Plafond passé à 0,1 s (main.js) : 0,86 à 0,98 au même essai. Jusqu'à 48 pas de physique par image au lieu de 24.

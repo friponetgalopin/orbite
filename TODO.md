@@ -9,32 +9,21 @@ urgent au moins urgent.
 
 ## Bugs
 
+- [ ] [XS] Échap, ou le geste retour du téléphone, ferme un menu sans passer par « Retour » : on voit le niveau
+  chargé derrière (13 déc.)
 
 ## Prototype en cours (jusqu'au critère « Fini quand » de PITCH.md)
 
+Projet clos le 13 déc. (COLLABORATION.md) : les lignes ouvertes restent comme pistes s'il reprend.
 Méthode décidée le 7 déc. : un document court par chantier (règles, chiffres visés, mesures), tranché par
 gacarrere, puis le code et la mesure. Règles des galaxies et des niveaux : CLAUDE.md et NIVEAUX.md.
-
-### À jouer à la main
-
-Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain dit si c'est dur, long ou injuste.
-
-- [ ] [S] Jouer le Berceau : « Slalom » n'a aucune solution trouvée par la recherche automatique (une seule
-  accroche) ; « Le bon angle » se réussit encore d'un lancer (6 sur 1 800)
-- [ ] [S] Jouer le Gouffre, la Carrière et le Givre refaits le 10 déc. (objectifs éloignés) : assez durs ? trop longs ?
-- [ ] [S] Le banc (joueur au hasard, 25 s) ne mesure plus les galaxies 2 à 4 : y porter le joueur qui vise
-  (scratchpad du 10 déc.) ?
-- [ ] [S] Régler la comète : queue (longueur, largeur, poussée, courant) et vitesse (10 déc.)
-- [ ] [S] Régler les seuils d'étoiles d'après ces parties (raccourci dans niveaux.js)
-- [ ] [S] Régler la portée de la photo (2,5 rayons, à l'estime le 10 déc.) : l'album se remplit-il trop lentement ?
 
 ### Décidé, à coder
 
 - [ ] [S] Trous noirs visibles sur téléphone (option D, 13 déc.) : pli partout, croix au bout de l'aperçu, flèche au
-  bord de l'écran. Codé puis retiré (commits 716d526 et 68400b8, sur la branche claude) : les plis ne sont pas centrés
-  sur les trous quand il y en a plusieurs (un trou à 1 300 px décale celui d'à côté d'environ 190 px), et le coût du
-  pli sur téléphone n'est pas mesuré. À reprendre après les performances.
-- [ ] [S] Jouer le Dédale à la main et recaler ses seuils d'étoiles (calés sur un joueur simulé, 13 déc.)
+  bord de l'écran. Codé puis retiré (commits 716d526 et 68400b8, branche claude/hopeful-davinci-f6c7bq) : les plis
+  ne sont pas centrés sur les trous quand il y en a plusieurs (un trou à 1 300 px décale celui d'à côté d'environ
+  190 px).
 - [ ] [M] Objectif poursuite : rester près d'un objet qui s'enfuit pendant X secondes, ou le rattraper
   (gacarrere, 7 déc. : « dur mais ça forme ») ; candidat pour la nouveauté d'une galaxie
 - [ ] [S] Portes de vitesse : un dessin propre, pour la galaxie qui les introduira (aucune porte en jeu depuis le
@@ -65,17 +54,6 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 - [ ] [S] Pause, et délai avant relance (revue du 1er déc.)
 - [ ] [M] Contrôle au clavier et accessibilité : jouer, relancer, naviguer dans les menus sans souris (7 déc.)
 
-### Mesures sur un vrai téléphone
-
-- [ ] [S] Fluidité du carnet : beaucoup de tracés à la plume par image
-- [ ] [S] Fluidité de la grille pliée du Gouffre ; sinon, élargir le pas des polylignes
-- [ ] [S] Fluidité de la trajectoire prédite : 1,6 s de physique rejouée à chaque image (768 pas)
-
-### Administratif
-
-- [ ] [XS] Confirmer le public dans PITCH.md — brouillon de Claude (init)
-- [ ] [XS] Repasser le site en `public = true` dans stack.toml quand le jeu sera montrable (init)
-
 ## Pistes (à discuter avant d'approfondir)
 
 - [ ] Objectifs du catalogue du 7 déc. pas encore faits : aller-retour ; ramasser des étoiles ; atteindre une
@@ -93,6 +71,8 @@ Tous les seuils d'étoiles sont calés sur un joueur simulé ; seul un humain di
 
 ## Améliorations
 
+- [ ] [S] Banc : y porter le « joueur qui vise » des galaxies 2 à 5 ; le joueur au hasard (25 s) y réussit 0 %
+  (10 déc.)
 - [ ] [XS] Versionner les imports des modules du jeu — `main.js` a une empreinte, les autres modules sont importés
   sans `?v=` : après un déploiement, un navigateur peut mélanger ancienne et nouvelle version un moment
   (raccourci)
@@ -140,6 +120,8 @@ Menus et interface
 - [x] [XS] HUD lisible sur la dérive du bord : cadre papier derrière l'état du niveau (8 déc.)
 
 Socle
+- [x] [XS] « Reprendre » du sommaire rend le niveau en cours, pas le premier sans étoile (13 déc.)
+- [x] [XS] Plus de ralenti sous 20 images/s : une image avance le jeu de 0,1 s au plus (13 déc.)
 - [x] [S] Le jeu rame : densité de pixels qui baisse d'elle-même sur téléphone lent, calculs allégés (13 déc.)
 - [x] [XS] « Version minimale » de PITCH.md mise à jour d'après le jeu en ligne (13 déc.)
 - [x] [M] Banc `uv run banc` : ressenti, cible, et par niveau réussites, lancers directs, 3 étoiles

@@ -79,7 +79,7 @@ barreau qui marche entièrement :
 
 - La galaxie 1, le berceau, est la seule qui apprend. Ensuite on joue, on n'apprend plus.
 - Une seule nouveauté par galaxie : G2 les trous noirs, G3 les astéroïdes (les planètes friables explosent en
-  astéroïdes après l'escale, c'est le même phénomène), puis une par galaxie (poursuite, trou de ver…).
+  astéroïdes après l'escale, c'est le même phénomène), G4 les comètes, G5 les trous de ver en corne.
 - Les niveaux combinent ce qui est déjà connu ; aucun niveau n'apporte sa propre mécanique.
 - Plusieurs routes possibles, pas une solution unique à trouver ; le danger de la galaxie est sur le chemin.
 - Un seul type d'objectif par niveau, plusieurs fois (2-3 cibles, photos ou anneaux), loin l'un de l'autre avec un
