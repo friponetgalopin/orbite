@@ -27,4 +27,8 @@ Format d'une semaine :
 ### Le critère « Fini quand » est-il atteint ? oui / non, pourquoi
 ```
 
+## Retours autres utilisateurs
+
+- [ ] Il faut absolument un tutoriel, une explication du jeu et du but du jeu.
+
 <!-- semaines -->
